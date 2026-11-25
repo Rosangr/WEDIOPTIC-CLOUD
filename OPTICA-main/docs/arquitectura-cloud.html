@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óptica Falcón — Arquitectura y Especificación Cloud</title>
+    <style>
+        :root {
+            --primary: #0f4c5c;
+            --accent: #3ecf8e;
+            --bg: #f4f7f8;
+            --text: #1f2933;
+            --muted: #52606d;
+            --border: #d9e2ec;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.55;
+            color: var(--text);
+            background: var(--bg);
+            margin: 0;
+            padding: 24px;
+        }
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 48px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .cover {
+            border-bottom: 4px solid var(--accent);
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        h1 { color: var(--primary); margin: 12px 0 6px; font-size: 26px; }
+        h2 {
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 20px;
+        }
+        h3 { color: #243b53; margin-top: 22px; font-size: 16px; }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px 20px;
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 20px;
+            font-size: 13.5px;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 9px 11px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #eef6f6;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .callout {
+            background: #f0fbf6;
+            border: 1px solid #b7ebd4;
+            border-left: 4px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin: 14px 0;
+        }
+        .diagram-box {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+            background: #fafcfd;
+            text-align: center;
+        }
+        .diagram-caption {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+        }
+        ul, ol { padding-left: 22px; }
+        li { margin-bottom: 6px; }
+        .print-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #16697a; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .page { box-shadow: none; padding: 0; max-width: 100%; }
+            .print-btn { display: none; }
+            h2, .diagram-box, table { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+
+<div class="page">
+    <header class="cover">
+        <span class="badge">Documentación Técnica — Arquitectura Cloud</span>
+        <h1>Óptica Falcón: Análisis, Virtualización y Almacenamiento en la Nube</h1>
+        <p><strong>Sistema Base:</strong> Plataforma Web Comercial y de Atención al Cliente <em>Óptica Falcón</em> (<code>OPTICA-main</code>)</p>
+        <div class="meta-grid">
+            <div><strong>Artefacto Maven:</strong> <code>com.mycompany:mavenproject1:1.0-SNAPSHOT</code> (WAR)</div>
+            <div><strong>Stack Base:</strong> Java 11, Jakarta EE 9.1 (JAX-RS), HTML5/CSS3/JS</div>
+            <div><strong>Modelo Seleccionado:</strong> PaaS Gestionado + Supabase (PostgreSQL + Storage)</div>
+            <div><strong>Repositorio:</strong> <code>OPTICA-main</code></div>
+        </div>
+    </header>
+
+    <h2>1. Objetivo General del Proyecto</h2>
+    <div class="callout">
+        Diseñar, migrar, contenedorizar y desplegar una arquitectura en la nube altamente disponible, resiliente y escalable a partir del sistema web empresarial <strong>Óptica Falcón</strong> (<code>OPTICA-main</code>), desarrollado sobre Java / Jakarta EE 9.1 y frontend web HTML5/CSS3/JS, aplicando las mejores prácticas de gestión de infraestructura cloud (desacople de estado, persistencia gestionada en <strong>Supabase</strong>, almacenamiento de objetos desacoplado, observabilidad centralizada, contenedorización y tolerancia a fallos).
+    </div>
+
+    <h2>2. Descripción y Diagnóstico del Sistema Base ("As-Is")</h2>
+    <p><strong>Resumen del software y objetivo del negocio:</strong> <em>Óptica Falcón</em> es una plataforma web orientada a digitalizar la operación comercial y la atención al cliente de una óptica minorista. Sus funcionalidades principales abarcan la exhibición del catálogo óptico (lentes de sol, lectura, descanso, contacto y accesorios en líneas Hombre, Mujer y Kids), carrito de compras en navegador, reserva de citas visuales, solicitud de reparación de gafas, chatbot de preguntas frecuentes, sección institucional/contacto y acceso de usuarios.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Capa / Módulo</th>
+                <th>Archivos en <code>OPTICA-main</code></th>
+                <th>Tecnología</th>
+                <th>Estado Diagnosticado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Presentación (Frontend)</strong></td>
+                <td><code>Index.html</code>, <code>productos.html</code>, <code>servicios.html</code>, <code>acerca.html</code>, <code>contacto.html</code>, <code>login.html</code>, <code>catahombre/</code>, <code>catamujer/</code>, <code>catakids/</code>, <code>servicios/cita.html</code>, <code>servicios/repara.html</code>, <code>barrainferior/</code></td>
+                <td>HTML5, CSS3 embebido, JS Vanilla</td>
+                <td>MPA estática acoplada al WAR; productos y carrito hardcodeados en JS; formularios de cita/reparación sin persistencia en BD.</td>
+            </tr>
+            <tr>
+                <td><strong>Activos Multimedia</strong></td>
+                <td><code>imgproductos/</code>, <code>carousel/</code>, <code>carretehombre/</code>, <code>marcas.jpg</code>, <code>mediopago.png</code></td>
+                <td>PNG / JPEG (~4.9 MB)</td>
+                <td>Empaquetados dentro del mismo WAR, servidos por hilos del servidor Java EE.</td>
+            </tr>
+            <tr>
+                <td><strong>API REST / Backend</strong></td>
+                <td><code>JakartaRestConfiguration.java</code>, <code>JakartaEE91Resource.java</code>, <code>ProductoService.java</code></td>
+                <td>Java 11, Jakarta EE 9.1 (JAX-RS en <code>/resources</code>)</td>
+                <td><code>JakartaEE91Resource</code> provee ping. <code>ProductoService.java</code> estaba vacío (0 B) y fue implementado bajo <code>/resources/productos</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Configuración EE y Logs</strong></td>
+                <td><code>WEB-INF/web.xml</code>, <code>glassfish-web.xml</code>, <code>beans.xml</code>, <code>META-INF/logback.xml</code></td>
+                <td>GlassFish/Payara, SLF4J 2.0, Logback 1.4.11</td>
+                <td>Sesión HTTP en memoria (30 min); logs escritos en disco local (<code>logs/optica.log</code>).</td>
+            </tr>
+            <tr>
+                <td><strong>Persistencia y Dependencias</strong></td>
+                <td><code>META-INF/persistence.xml</code>, <code>pom.xml</code>, <code>.env.example</code></td>
+                <td>JPA 3.0, Driver PostgreSQL JDBC (<code>42.7.3</code>), Guava 32.1.2, JUnit 5</td>
+                <td>Originalmente <code>persistence.xml</code> estaba vacío; configurado para conectar a PostgreSQL gestionado en <strong>Supabase</strong>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Hallazgos clave del diagnóstico técnico:</strong> (1) ausencia inicial de persistencia en BD real; (2) servicio de catálogo originalmente vacío (0 B) frente a <code>logback.xml</code> que ya declaraba el logger <code>ProductoService</code>; (3) mezcla de stack en <code>login.html</code> apuntando a <code>tu_script_de_autenticacion.php</code>; (4) enlaces rotos hacia <code>Menuprincipal.html</code> y desajuste de IDs JS en <code>servicios/cita.html</code>; (5) estado y logs dependientes de disco/memoria local que impiden escalado horizontal.</p>
+
+    <div class="diagram-box">
+        <svg width="760" height="175" viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura Inicial As-Is">
+            <rect x="15" y="55" width="135" height="65" rx="8" fill="#eef6f6" stroke="#0f4c5c" stroke-width="1.5"/>
+            <text x="82" y="83" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c5c">Navegador Web</text>
+            <text x="82" y="102" text-anchor="middle" font-size="11" fill="#52606d">Cliente HTTP</text>
+
+            <line x1="150" y1="88" x2="210" y2="88" stroke="#0f4c5c" stroke-width="2"/>
+
+            <rect x="215" y="18" width="335" height="138" rx="8" fill="#ffffff" stroke="#0f4c5c" stroke-width="2"/>
+            <text x="382" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c5c">Monolito GlassFish / Payara (.war único)</text>
+            <rect x="232" y="50" width="145" height="44" rx="5" fill="#f0fbf6" stroke="#3ecf8e"/>
+            <text x="304" y="69" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2933">Frontend + Imágenes</text>
+            <text x="304" y="84" text-anchor="middle" font-size="10.5" fill="#52606d">HTML/JS + 4.9 MB media</text>
+
+            <rect x="388" y="50" width="145" height="44" rx="5" fill="#f0fbf6" stroke="#3ecf8e"/>
+            <text x="460" y="69" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2933">API JAX-RS</text>
+            <text x="460" y="84" text-anchor="middle" font-size="10.5" fill="#52606d">/resources/* + Logback</text>
+
+            <rect x="232" y="103" width="301" height="38" rx="5" fill="#fff5f5" stroke="#e12d39" stroke-dasharray="4 3"/>
+            <text x="382" y="126" text-anchor="middle" font-size="11" fill="#9b1c1c">Sin Base de Datos conectada originalmente</text>
+
+            <line x1="550" y1="88" x2="605" y2="88" stroke="#0f4c5c" stroke-width="2"/>
+            <rect x="608" y="55" width="135" height="65" rx="8" fill="#fff8eb" stroke="#b45309" stroke-width="1.5"/>
+            <text x="675" y="83" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">Disco Local</text>
+            <text x="675" y="101" text-anchor="middle" font-size="11" fill="#78350f">logs/optica.log (SPOF)</text>
+        </svg>
+        <div class="diagram-caption">Figura 1. Arquitectura Inicial ("As-Is") — Monolito acoplado con almacenamiento local y sin persistencia SQL activa.</div>
+    </div>
+
+    <h2>3. Análisis de Requerimientos Cloud</h2>
+    <p>Dimensionamiento cuantitativo basado en el peso medido de activos (~4.9 MB), sobrecarga real de JVM (Java 11 / Jakarta EE 9.1 + JDBC PostgreSQL) y un perfil de carga de 3,000 usuarios activos mensuales (concurrencia habitual de 15–25 usuarios; picos de campaña de <strong>80 usuarios concurrentes / 35–45 RPS</strong>):</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Capa Aplicación (Jakarta EE)</th>
+                <th>Capa Datos (Supabase PostgreSQL + Storage)</th>
+                <th>Justificación Técnica</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Cómputo (vCPU)</strong></td>
+                <td><strong>1 vCPU dedicado</strong> (escala horizontal a 2–3 en picos)</td>
+                <td><strong>2 vCPU compartidos / 1 vCPU dedicado</strong> (Supabase)</td>
+                <td>La JVM requiere cómputo para JIT, G1GC y pool de 25–50 hilos HTTP; Supabase atiende &lt; 50 conexiones vía Supavisor.</td>
+            </tr>
+            <tr>
+                <td><strong>Memoria RAM</strong></td>
+                <td><strong>2 GB RAM</strong> (Heap <code>512–1024 MB</code>, Metaspace 300 MB, SO 200 MB, margen 20%)</td>
+                <td><strong>1 – 2 GB RAM</strong> (shared buffers + caché de índices + Supavisor)</td>
+                <td>Previene <code>OutOfMemoryError</code> al procesar JSON JAX-RS y pool de conexiones JDBC PostgreSQL.</td>
+            </tr>
+            <tr>
+                <td><strong>Almacenamiento</strong></td>
+                <td>Efímero stateless; logs enviados a <strong>STDOUT / Cloud Logging</strong> (~300 MB/mes)</td>
+                <td><strong>8+ GB SSD escalable</strong> (Supabase DB) + <strong>Supabase Storage</strong> (5 MB iniciales → 15 GB/año)</td>
+                <td>Separa datos relacionales (~50 MB iniciales → 3 GB/año) de imágenes del catálogo (4.9 MB actuales) y backups diarios.</td>
+            </tr>
+            <tr>
+                <td><strong>Red / Ancho de Banda</strong></td>
+                <td>~1.44 GB/mes (HTML + API JSON &lt; 150 ms latencia); &lt; 15 Mbps en origen tras CDN</td>
+                <td>~3.30 GB/mes normal a <strong>~20 GB/mes</strong> en campaña (pico 70.4 Mbps bruto en 80 usuarios)</td>
+                <td>Servir imágenes desde el CDN de Supabase Storage reduce en &gt; 80% el tráfico y consumo de hilos en la JVM.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Estrategia de Virtualización y Almacenamiento</h2>
+    <p><strong>1) Modelo de Despliegue Seleccionado — PaaS Gestionado orientado a Runtime/Contenedores + Supabase (DBaaS/BaaS):</strong> Se descarta <strong>IaaS puro</strong> (VMs tradicionales con GlassFish y PostgreSQL instalados manualmente) porque perpetúa la carga operativa de parcheo de SO, gestión manual de TLS, backups y punto único de fallo en disco local para <code>logs/optica.log</code>. También se descarta un modelo <strong>Híbrido On-Premise</strong> por inexistencia de datacenter o ERP físico local que justifique túneles VPN. El modelo <strong>PaaS gestionado + Supabase</strong> ejecuta el runtime Java/Jakarta EE de forma <em>stateless</em> sobre virtualización por hipervisor gestionado + aislamiento ligero (contenedores OCI/JVM Linux x86_64), con escalado rápido y alta disponibilidad.</p>
+
+    <p><strong>2) Estrategia de Almacenamiento Cloud:</strong></p>
+    <ul>
+        <li><strong>Supabase PostgreSQL (SQL gestionado) — SELECCIONADO para núcleo transaccional:</strong> Exigido por la integridad referencial entre <code>categorias</code>, <code>productos</code>, <code>usuarios</code>, <code>citas_visuales</code>, <code>reparaciones</code> y <code>pedidos/pedido_detalle</code>, transacciones ACID sobre stock, compatibilidad nativa con JDBC/JPA (<code>org.postgresql.Driver</code>) e integración con Supabase Auth. El esquema DDL se encuentra en <code>docs/sql/optica_cloud_schema.sql</code>.</li>
+        <li><strong>Supabase Storage (Object Storage + CDN) — SELECCIONADO para multimedia:</strong> Almacena <code>imgproductos/</code>, <code>carousel/</code>, <code>carretehombre/</code> (~4.9 MB actuales) en el bucket <code>optica-media</code> con entrega CDN HTTP directa sin saturar la JVM.</li>
+        <li><strong>Cloud Spanner y Datastore/Firestore — DESCARTADOS para el núcleo:</strong> Spanner introduce sobrecosto multi-región innecesario para una óptica regional; Datastore/Firestore carece de integridad referencial SQL para pedidos/stock (aunque podría evaluarse en el futuro para sesiones o historial del chatbot).</li>
+    </ul>
+
+    <div class="diagram-box">
+        <svg width="760" height="190" viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura Conceptual Objetivo con Supabase">
+            <rect x="15" y="65" width="125" height="60" rx="8" fill="#eef6f6" stroke="#0f4c5c" stroke-width="1.5"/>
+            <text x="77" y="92" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f4c5c">Clientes Web</text>
+            <text x="77" y="109" text-anchor="middle" font-size="11" fill="#52606d">HTTPS / TLS</text>
+
+            <line x1="140" y1="80" x2="225" y2="45" stroke="#0f4c5c" stroke-width="1.8"/>
+            <line x1="140" y1="108" x2="225" y2="122" stroke="#0f4c5c" stroke-width="1.8"/>
+
+            <rect x="230" y="16" width="265" height="54" rx="8" fill="#f0fbf6" stroke="#3ecf8e" stroke-width="1.8"/>
+            <text x="362" y="39" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f4c5c">Supabase Storage (+ CDN)</text>
+            <text x="362" y="56" text-anchor="middle" font-size="11" fill="#52606d">Bucket optica-media (imgproductos, carousel)</text>
+
+            <rect x="230" y="92" width="265" height="72" rx="8" fill="#ffffff" stroke="#0f4c5c" stroke-width="2"/>
+            <text x="362" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f4c5c">PaaS Gestionado (Stateless)</text>
+            <text x="362" y="134" text-anchor="middle" font-size="11" fill="#1f2933">Java 11/17 + Jakarta EE 9.1 JAX-RS</text>
+            <text x="362" y="150" text-anchor="middle" font-size="10.5" fill="#52606d">1 vCPU | 2 GB RAM | /resources/productos</text>
+
+            <line x1="495" y1="112" x2="555" y2="62" stroke="#0f4c5c" stroke-width="1.8"/>
+            <line x1="495" y1="140" x2="555" y2="145" stroke="#0f4c5c" stroke-width="1.8"/>
+
+            <rect x="558" y="25" width="185" height="64" rx="8" fill="#f0fbf6" stroke="#0f4c5c" stroke-width="1.8"/>
+            <text x="650" y="49" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f4c5c">Supabase PostgreSQL</text>
+            <text x="650" y="66" text-anchor="middle" font-size="11" fill="#52606d">JDBC SSL :5432 | Supavisor</text>
+            <text x="650" y="80" text-anchor="middle" font-size="10" fill="#52606d">ACID + Integridad Referencial</text>
+
+            <rect x="558" y="110" width="185" height="58" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="650" y="135" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#334155">Cloud Logging</text>
+            <text x="650" y="152" text-anchor="middle" font-size="11" fill="#64748b">STDOUT centralizado (sin disco local)</text>
+        </svg>
+        <div class="diagram-caption">Figura 2. Arquitectura Conceptual Objetivo — Cómputo stateless en PaaS integrado con Supabase PostgreSQL y Supabase Storage.</div>
+    </div>
+</div>
+</body>
+</html>
