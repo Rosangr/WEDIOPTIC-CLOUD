@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +15,7 @@
             height: 100vh;
             margin: 0;
         }
+
         .login-container {
             background-color: #fff;
             padding: 20px;
@@ -23,10 +25,12 @@
             max-width: 100%;
             text-align: center;
         }
+
         .login-container h2 {
             margin-bottom: 20px;
             color: #5DC1B9;
         }
+
         .login-container input {
             width: calc(100% - 20px);
             padding: 10px;
@@ -34,9 +38,11 @@
             border: 1px solid #ccc;
             border-radius: 4px;
         }
+
         .login-container input:focus {
             border-color: #5DC1B9;
         }
+
         .login-container button {
             width: calc(100% - 20px);
             padding: 10px;
@@ -46,9 +52,11 @@
             border-radius: 4px;
             cursor: pointer;
         }
+
         .login-container button:hover {
             background-color: #45a99f;
         }
+
         @media (max-width: 600px) {
             .login-container {
                 width: 90%;
@@ -56,18 +64,20 @@
         }
     </style>
 </head>
+
 <body>
     <div class="login-container">
         <h2>Iniciar Sesión</h2>
         <form action="tu_script_de_autenticacion.php" method="POST">
             <label for="usuario"></label>
             <input type="text" id="usuario" name="usuario" placeholder="Usuario" required>
-            
+
             <label for="contrasena"></label>
             <input type="password" id="contrasena" name="contrasena" placeholder="Contraseña" required>
-            
+
             <button type="submit">Iniciar Sesión</button>
         </form>
     </div>
 </body>
+
 </html>
