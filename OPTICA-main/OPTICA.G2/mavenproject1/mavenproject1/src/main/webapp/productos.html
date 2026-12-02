@@ -1,613 +1,232 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Producto-OpticaFalcon</title>
-    <link rel="icon" href="lenteicon.ico" type="image/x-icon">
-    <style>
-        /* Estilos generales */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f0f0;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background-color: #5DC1B9;
-            color: #fff;
-            padding: 10px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        nav {
-            background-color: #444;
-            padding: 10px;
-            text-align: center;
-        }
-
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        nav ul li {
-            display: inline-block;
-            margin-right: 20px;
-        }
-
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            padding: 10px 15px;
-            display: block;
-        }
-
-        nav ul li a:hover {
-            background-color: #666;
-        }
-
-        .content {
-            padding: 20px;
-        }
-
-        footer {
-            background-color: #5DC1B9;
-            color: #fff;
-            text-align: center;
-            padding: 10px;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-
-        footer a {
-            color: #fff;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        /* Estilos para el grid de productos */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .product-card {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s ease-in-out;
-        }
-
-        .product-card:hover {
-            transform: scale(1.05);
-        }
-
-        .product-image img {
-            width: 100%;
-            border-radius: 8px;
-            max-height: 200px;
-            object-fit: cover;
-        }
-
-        .product-info h2 {
-            margin: 10px 0 5px;
-            font-size: 1.2em;
-        }
-
-        .product-info p {
-            margin: 5px 0;
-        }
-
-        /* Estilos para los botones */
-        .btn {
-            background-color: #5DC1B9;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            cursor: pointer;
-            border-radius: 5px;
-            margin-top: 10px;
-            transition: background-color 0.3s;
-        }
-
-        .btn:hover {
-            background-color: #4DAF9D;
-        }
-
-        /* Estilos para el carrito */
-        .cart {
-            display: flex;
-            align-items: center;
-            margin-top: 20px;
-            padding: 10px;
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            position: relative;
-        }
-
-        .cart-info {
-            flex: 1;
-        }
-
-        .cart-button {
-            background-color: #FF5733;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        .cart-button:hover {
-            background-color: #C70039;
-        }
-
-        .cart-dropdown {
-            display: none;
-            position: absolute;
-            background-color: white;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 10px;
-            top: 100%;
-            left: 0;
-            z-index: 100;
-        }
-
-        .cart-dropdown.visible {
-            display: block;
-        }
-
-
-
-        .product-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .product-card {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            margin: 1rem;
-            padding: 1rem;
-            width: 200px;
-            text-align: center;
-        }
-
-        .product-card img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-        }
-
-        .product-card h2 {
-            font-size: 1.2rem;
-            margin: 0.5rem 0;
-        }
-
-        .product-card p {
-            font-size: 1rem;
-            color: #555;
-        }
-
-        .product-card .price {
-            font-size: 1.2rem;
-            color: #5DC1B9;
-            margin: 0.5rem 0;
-        }
-
-        .product-card button {
-            background-color: #5DC1B9;
-            border: none;
-            border-radius: 4px;
-            color: #fff;
-            cursor: pointer;
-            padding: 0.5rem 1rem;
-        }
-
-        .product-card button:hover {
-            background-color: #d35400;
-        }
-    </style>
-    <style>
-        .carousel {
-            position: relative;
-            width: 100%;
-            max-width: 600px;
-            margin: auto;
-            overflow: hidden;
-        }
-
-        .carousel-inner {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .carousel-item {
-            min-width: 100%;
-            box-sizing: border-box;
-        }
-
-        .carousel-item img {
-            width: 100%;
-            height: auto;
-        }
-
-        .carousel-controls {
-            position: absolute;
-            top: 50%;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            transform: translateY(-50%);
-        }
-
-        .carousel-control-prev,
-        .carousel-control-next {
-            background-color: rgba(0, 0, 0, 0.5);
-            color: white;
-            border: none;
-            padding: 10px;
-            cursor: pointer;
-        }
-
-        .carousel-control-prev {
-            border-radius: 0 5px 5px 0;
-        }
-
-        .carousel-control-next {
-            border-radius: 5px 0 0 5px;
-        }
-
-        .lachata {
-            background-color: #5DC1B9;
-            /* Color base */
-            text-align: center;
-            padding: 10px 0;
-        }
-
-        .lachata ul {
-            list-style-type: none;
-        }
-
-        .lachata ul li {
-            display: inline;
-            margin: 0 20px;
-        }
-
-        .lachata ul li a {
-            text-decoration: none;
-            color: white;
-            font-size: 18px;
-            transition: color 0.3s ease;
-        }
-
-        .lachata ul li a:hover {
-            color: #333;
-        }
-    </style>
-
+    <meta name="description" content="Explora el catálogo de lentes y accesorios de Óptica Falcón.">
+    <title>Catálogo | Óptica Falcón</title>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body>
-    <header>
-        <h1>OPTICA FALCON</h1>
-        <p>Cuidamos tu mirada como en familia</p>
+    <div class="promo-strip">Envíos a todo el país · <strong>Examen visual gratuito</strong> por la compra de tu montura + lunas</div>
+
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="Index.html" class="brand"><span class="brand-mark">◉</span><span>Óptica Falcón</span></a>
+            <ul class="nav-links">
+                <li><a href="productos.html?segmento=HOMBRE">Hombres</a></li>
+                <li><a href="productos.html?segmento=MUJER">Mujeres</a></li>
+                <li><a href="productos.html?segmento=KIDS">Niños</a></li>
+                <li><a href="productos.html" class="highlight" aria-current="page">Catálogo</a></li>
+                <li><a href="servicios/cita.html">Examen de Vista</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="backButton" type="button" class="icon-btn back-button">← Volver</button>
+                <a href="login.html" class="icon-btn">Perfil</a>
+                <button id="cartToggle" type="button" class="icon-btn cart-pill" aria-expanded="false" aria-controls="cartDrawer">
+                    Carrito <span class="cart-badge" data-cart-count>0</span>
+                </button>
+            </div>
+        </div>
     </header>
-    <nav>
-        <!-- Menú principal -->
-        <ul>
-            <li><a href="">Inicio</a></li>
-            <li><a href="productos.html">Productos</a></li>
-            <li><a href="servicios.html">Servicios</a></li>
-            <li><a href="acerca.html">Acerca de</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-    </nav>
-    <div class="content">
-        <!-- Información de contacto -->
-        <h1>LO MAS VENDIDO</h1>
 
-        <main>
-            <div id="product-container" class="product-container">
-                <!-- Los productos se añadirán aquí dinámicamente -->
+    <main class="catalog-page">
+        <div class="container">
+            <div class="catalog-heading">
+                <span class="hero-eyebrow catalog-label">Catálogo Supabase</span>
+                <h1 id="catalogTitle">Encuentra tus próximos lentes</h1>
+                <p id="catalogDescription">Productos consultados en el catálogo de Óptica Falcón.</p>
             </div>
-        </main>
-        <script>
-            const products = [
-                { id: 1, name: 'Limpiador NewEyes', description: 'Nuevo limpiador de gafas NewEyes de 350 ml', price: 'S/40', imageUrl: 'imgproductos/multimax.jpeg' },
-
-                { id: 2, name: 'Gafas sol-NewVision', description: 'Lo nuevo de la coleccion NewVision verano-2024', price: 'S/120', imageUrl: 'imgproductos/sol.jpeg' },
-
-                { id: 3, name: 'Lente de contacto estético', description: 'Lente de contacto color marrón', price: 'S/90', imageUrl: 'imgproductos/airoptix.jpg' },
-                // Agrega más productos aquí
-            ];
-
-            function createProductCard(product) {
-                const card = document.createElement('div');
-                card.className = 'product-card';
-
-                const img = document.createElement('img');
-                img.src = product.imageUrl;
-                img.alt = product.name;
-
-                const title = document.createElement('h2');
-                title.textContent = product.name;
-
-                const description = document.createElement('p');
-                description.textContent = product.description;
-
-                const price = document.createElement('p');
-                price.className = 'price';
-                price.textContent = product.price;
-
-                const button = document.createElement('button');
-                button.textContent = ' Añadir al carrito';
-                button.onclick = () => {
-                    alert(`Añadido ${product.name} al carrito`);
-                };
-
-                card.appendChild(img);
-                card.appendChild(title);
-                card.appendChild(description);
-                card.appendChild(price);
-                card.appendChild(button);
-
-                return card;
-            }
-
-            function loadProducts() {
-                const productContainer = document.getElementById('product-container');
-                products.forEach(product => {
-                    const productCard = createProductCard(product);
-                    productContainer.appendChild(productCard);
-                });
-            }
-
-            document.addEventListener('DOMContentLoaded', loadProducts);
-
-        </script>
-    </div>
-
-    <div class="carousel">
-        <div class="carousel-inner">
-            <div class="carousel-item">
-                <img src="carretehombre/hombre1.jpg" alt="First slide">
+            <div class="catalog-toolbar">
+                <label class="sr-only" for="productSearch">Buscar productos</label>
+                <input id="productSearch" type="search" placeholder="Buscar por nombre o descripción">
+                <label class="sr-only" for="categoryFilter">Filtrar por categoría</label>
+                <select id="categoryFilter">
+                    <option value="">Todas las categorías</option>
+                </select>
             </div>
-            <div class="carousel-item">
-                <img src="carretehombre/hombre2.jpg" alt="Second slide">
-            </div>
-            <div class="carousel-item">
-                <img src="carretehombre/hombre3.jpg" alt="Third slide">
-            </div>
+            <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite">Consultando productos en Supabase...</p>
+            <div id="productGrid" class="products-grid"></div>
         </div>
-        <div class="carousel-controls">
-            <button class="carousel-control-prev" onclick="prevSlide()">&#10094;</button>
-            <button class="carousel-control-next" onclick="nextSlide()">&#10095;</button>
-        </div>
-    </div>
+    </main>
 
-    <script>
-        let currentSlide = 0;
-
-        function showSlide(index) {
-            const slides = document.querySelectorAll('.carousel-item');
-            if (index >= slides.length) {
-                currentSlide = 0;
-            } else if (index < 0) {
-                currentSlide = slides.length - 1;
-            } else {
-                currentSlide = index;
-            }
-            document.querySelector('.carousel-inner').style.transform = `translateX(-${currentSlide * 100}%)`;
-        }
-
-        function prevSlide() {
-            showSlide(currentSlide - 1);
-        }
-
-        function nextSlide() {
-            showSlide(currentSlide + 1);
-        }
-
-        // Optional: Auto-slide every 3 seconds
-        setInterval(nextSlide, 3000);
-    </script>
-
-
-    <br>
-    </br>
-
-    <div class="lachata">
-        <ul>
-            <li><a href="catahombre/catahombre.html">HOMBRE</a></li>
-            <li><a href="catamujer/catamujer.html">MUJER</a></li>
-            <li><a href="catakids/catakids.html">KIDS</a></li>
-        </ul>
-    </div>
-
-    <br>
-    </br>
-
-    <div class="product-grid">
-        <!-- Producto 1 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen1.png" alt="Producto 1">
-            </div>
-            <div class="product-info">
-                <h2>Producto 1</h2>
-                <p><strong>Categoría:</strong> Categoría 1</p>
-                <p><strong>Lentes de lectura</strong></p>
-                <p><strong>Precio:</strong> S/50.00</p> <!-- Aquí agregamos el precio -->
-                <button class="btn" onclick="addToCart('Producto 1')">Agregar al carrito</button>
-            </div>
-
-        </div>
-        <!-- Producto 2 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen2.jpeg" alt="Producto 2">
-            </div>
-            <div class="product-info">
-                <h2>Producto 2</h2>
-                <p><strong>Categoría:</strong> Categoría 2</p>
-                <p><strong>Lentes de sol</strong> </p>
-                <p><strong>Precio:</strong> S/60.00</p>
-                <button class="btn" onclick="addToCart('Producto 2')">Agregar al carrito</button>
-            </div>
-        </div>
-        <!-- Producto 3 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen3.jpeg" alt="Producto 3">
-            </div>
-            <div class="product-info">
-                <h2>Producto 3</h2>
-                <p><strong>Categoría:</strong> Categoría 3</p>
-                <p><strong>Lentes de lectura</strong> Breve descripción del producto 3.</p>
-                <p><strong>Precio:</strong> S/85.00</p>
-                <button class="btn" onclick="addToCart('Producto 3')">Agregar al carrito</button>
-            </div>
-        </div>
-        <!-- Producto 4 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen4.png" alt="Producto 4">
-            </div>
-            <div class="product-info">
-                <h2>Producto 4</h2>
-                <p><strong>Categoría:</strong> Categoría 4</p>
-                <p><strong>Lentes de descanso</strong> </p>
-                <p><strong>Precio:</strong> S/45.00</p>
-                <button class="btn" onclick="addToCart('Producto 4')">Agregar al carrito</button>
-            </div>
-        </div>
-        <!-- Producto 5 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen5.jpeg" alt="Producto 5">
-            </div>
-            <div class="product-info">
-                <h2>Producto 5</h2>
-                <p><strong>Categoría:</strong> Categoría 5</p>
-                <p><strong>Información:</strong> Breve descripción del producto 5.</p>
-                <p><strong>Precio:</strong> S/50.00</p>
-                <button class="btn" onclick="addToCart('Producto 5')">Agregar al carrito</button>
-            </div>
-        </div>
-        <!-- Producto 6 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen6.jpeg" alt="Producto 6">
-            </div>
-            <div class="product-info">
-                <h2>Producto 6</h2>
-                <p><strong>Categoría:</strong> Categoría 6</p>
-                <p><strong>Información:</strong> Breve descripción del producto 6.</p>
-                <p><strong>Precio:</strong> S/50.00</p>
-                <button class="btn" onclick="addToCart('Producto 6')">Agregar al carrito</button>
-            </div>
-        </div>
-        <!-- Producto 7 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen7.jpeg" alt="Producto 7">
-            </div>
-            <div class="product-info">
-                <h2>Producto 7</h2>
-                <p><strong>Categoría:</strong> Categoría 7</p>
-                <p><strong>Información:</strong> Breve descripción del producto 7.</p>
-                <p><strong>Precio:</strong> S/50.00</p>
-                <button class="btn" onclick="addToCart('Producto 7')">Agregar al carrito</button>
-            </div>
-        </div>
-        <!-- Producto 8 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen7.jpeg" alt="Producto 8">
-            </div>
-            <div class="product-info">
-                <h2>Producto 8</h2>
-                <p><strong>Categoría:</strong> Categoría 8</p>
-                <p><strong>Información:</strong> Breve descripción del producto 8.</p>
-                <p><strong>Precio:</strong> S/50.00</p>
-                <button class="btn" onclick="addToCart('Producto 8')">Agregar al carrito</button>
-            </div>
-        </div>
-        <!-- Producto 9 -->
-        <div class="product-card">
-            <div class="product-image">
-                <img src="imgproductos/imagen7.jpeg" alt="Producto 9">
-            </div>
-            <div class="product-info">
-                <h2>Producto 9</h2>
-                <p><strong>Categoría:</strong> Categoría 9</p>
-                <p><strong>Información:</strong> Breve descripción del producto 9.</p>
-                <p><strong>Precio:</strong> S/50.00</p>
-                <button class="btn" onclick="addToCart('Producto 9')">Agregar al carrito</button>
-            </div>
-        </div>
-    </div>
-    <script>
-        function addToCart(product) {
-            alert(product + " agregado al carrito.");
-        }
-    </script>
-
-
-    </div>
-
-
-    <div class="cart">
-        <div class="cart-info">
-            <strong>Productos en el carrito:</strong> <span id="cart-count">0</span>
-        </div>
-        <button class="cart-button" onclick="toggleCartDropdown()">Ver contenido del carrito</button>
-        <div class="cart-dropdown" id="cart-dropdown">
-            <h4>Contenido del carrito:</h4>
-            <ul id="cart-items-list"></ul>
-        </div>
-    </div>
-    </div>
-    <b>
-    </b>
-    <b>
-    </b><b>
-    </b>
-    <footer>
-
-
-        <!-- Barra final con contenido seleccionable -->
-        <a href="#">Cupones</a>
-        <a href="#">Términos y Condiciones</a>
-        <a href="#">Política de Privacidad</a>
-        <a href="#">Aviso Legal</a>
+    <footer class="site-footer">
+        <div class="container footer-bottom">© 2026 Óptica Falcón — Todos los derechos reservados.</div>
     </footer>
 
-</body>
+    <!-- Mismo carrito persistente que se usa en la página de inicio. -->
+    <button id="cartBackdrop" class="cart-backdrop" type="button" aria-label="Cerrar carrito" hidden></button>
+    <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" inert>
+        <div class="cart-drawer-header">
+            <h2 id="cartTitle">Tu carrito</h2>
+            <button class="cart-close" type="button" aria-label="Cerrar carrito">×</button>
+        </div>
+        <p id="cartError" class="cart-error" role="alert" hidden></p>
+        <p id="cartEmpty" class="cart-empty">Aún no agregas productos.</p>
+        <div id="cartLines" class="cart-lines" aria-live="polite"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <strong>Total estimado</strong>
+                <strong id="cartTotal">S/ 0.00</strong>
+            </div>
+            <a class="btn btn-primary" href="contacto.html">Consultar mi pedido</a>
+            <p class="cart-note">El carrito se guarda en este navegador. El pedido se confirma con la óptica.</p>
+            <button class="cart-clear" type="button" data-cart-action="clear">Vaciar carrito</button>
+        </div>
+    </aside>
 
+    <script src="js/carrito.js"></script>
+    <script>
+        const grid = document.getElementById("productGrid");
+        const status = document.getElementById("catalogStatus");
+        const search = document.getElementById("productSearch");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const segmentParam = new URLSearchParams(window.location.search).get("segmento");
+        const segmentLabels = {
+            HOMBRE: "Hombres",
+            MUJER: "Mujeres",
+            KIDS: "Niños"
+        };
+        const selectedSegment = Object.prototype.hasOwnProperty.call(segmentLabels, segmentParam)
+            ? segmentParam
+            : "";
+        let products = [];
+
+        document.getElementById("backButton").addEventListener("click", function () {
+            const appRoot = new URL(".", window.location.href);
+            const previousPage = document.referrer ? new URL(document.referrer) : null;
+            if (previousPage
+                    && previousPage.origin === window.location.origin
+                    && previousPage.pathname.startsWith(appRoot.pathname)) {
+                window.history.back();
+                return;
+            }
+            window.location.assign(new URL("Index.html", appRoot).href);
+        });
+
+        if (selectedSegment) {
+            document.getElementById("catalogTitle").textContent = `Colección ${segmentLabels[selectedSegment]}`;
+            document.getElementById("catalogDescription").textContent =
+                "Productos de esta línea y opciones generales disponibles en el catálogo.";
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement("article");
+            card.className = "product-card";
+
+            const thumb = document.createElement("div");
+            thumb.className = "product-thumb";
+            const tag = document.createElement("span");
+            tag.className = "product-tag";
+            tag.textContent = product.categoria;
+            const image = document.createElement("img");
+            image.src = product.imagenRuta;
+            image.alt = product.nombre;
+            thumb.append(tag, image);
+
+            const body = document.createElement("div");
+            body.className = "product-body";
+            const title = document.createElement("h3");
+            title.textContent = product.nombre;
+            const description = document.createElement("p");
+            description.textContent = product.descripcion;
+            const footer = document.createElement("div");
+            footer.className = "product-footer";
+            const price = document.createElement("span");
+            price.className = "product-price";
+            price.textContent = OpticaCart.formatPrice(Number(product.precioSoles));
+            const addButton = document.createElement("button");
+            addButton.type = "button";
+            addButton.className = "btn-add";
+            addButton.textContent = "+ Carrito";
+            addButton.addEventListener("click", () => {
+                try {
+                    OpticaCart.add(product);
+                } catch (error) {
+                    console.error("No se pudo añadir el producto al carrito.", error);
+                    status.textContent = "No se pudo guardar el carrito en este navegador.";
+                    OpticaCart.showError(error);
+                }
+            });
+            footer.append(price, addButton);
+            body.append(title, description, footer);
+            card.append(thumb, body);
+            return card;
+        }
+
+        function renderProducts() {
+            const query = search.value.trim().toLocaleLowerCase("es");
+            const category = categoryFilter.value;
+            const visible = products.filter((product) => {
+                const searchable = `${product.nombre} ${product.descripcion}`.toLocaleLowerCase("es");
+                const productSegment = String(product.segmento || "GENERAL").toUpperCase();
+                const matchesSegment = !selectedSegment
+                    || productSegment === selectedSegment
+                    || productSegment === "GENERAL";
+                return matchesSegment
+                    && searchable.includes(query)
+                    && (!category || product.categoria === category);
+            });
+            grid.replaceChildren();
+
+            if (visible.length === 0) {
+                const empty = document.createElement("p");
+                empty.className = "catalog-message";
+                empty.textContent = products.length
+                    ? "No se encontraron productos con esos filtros."
+                    : "No hay productos activos para mostrar.";
+                grid.append(empty);
+                return;
+            }
+            visible.forEach((product) => grid.append(createProductCard(product)));
+        }
+
+        function loadProducts() {
+            status.textContent = "Consultando productos en Supabase...";
+            status.classList.remove("catalog-message", "is-error");
+            grid.replaceChildren();
+            categoryFilter.replaceChildren(new Option("Todas las categorías", ""));
+            fetch("resources/productos")
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`El servicio de catálogo respondió ${response.status}.`);
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    if (!Array.isArray(data)) {
+                        throw new Error("La respuesta del catálogo no tiene el formato esperado.");
+                    }
+                    products = data;
+                    const categories = [...new Set(products.map((product) => product.categoria).filter(Boolean))].sort();
+                    categories.forEach((name) => {
+                        const option = document.createElement("option");
+                        option.value = name;
+                        option.textContent = name;
+                        categoryFilter.append(option);
+                    });
+                    status.textContent = `${products.length} productos cargados desde Supabase.`;
+                    renderProducts();
+                })
+                .catch((error) => {
+                    console.error("No se pudo cargar el catálogo.", error);
+                    products = [];
+                    status.textContent = "No se pudo consultar el catálogo. Verifica la conexión a Supabase.";
+                    status.classList.add("catalog-message", "is-error");
+                    const retry = document.createElement("button");
+                    retry.type = "button";
+                    retry.className = "btn btn-secondary";
+                    retry.textContent = "Reintentar";
+                    retry.addEventListener("click", loadProducts);
+                    status.append(" ", retry);
+                });
+        }
+
+        search.addEventListener("input", renderProducts);
+        categoryFilter.addEventListener("change", renderProducts);
+        loadProducts();
+    </script>
+</body>
 </html>

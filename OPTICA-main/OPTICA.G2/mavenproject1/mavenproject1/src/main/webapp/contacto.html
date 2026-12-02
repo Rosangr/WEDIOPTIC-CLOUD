@@ -1,156 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Página de contacto de Óptica Falcón. Encuentra nuestra ubicación, horarios y formas de contacto.">
-    <title>Contacto - Óptica Falcón</title>
-    <style>
-        /* Estilos generales */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f0f0;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background-color: #5DC1B9;
-            color: #fff;
-            padding: 10px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        nav {
-            background-color: #444;
-            padding: 10px;
-            text-align: center;
-        }
-
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        nav ul li {
-            display: inline-block;
-            margin-right: 20px;
-        }
-
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            padding: 10px 15px;
-            display: block;
-        }
-
-        nav ul li a:hover {
-            background-color: #666;
-        }
-
-        .content {
-            padding: 20px;
-        }
-
-        footer {
-            background-color: #5DC1B9;
-            color: #fff;
-            text-align: center;
-            padding: 10px;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-
-        footer a {
-            color: #fff;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        @media (max-width: 768px) {
-            iframe {
-                width: 100%;
-                height: 250px;
-            }
-
-            footer {
-                font-size: 14px;
-            }
-        }
-    </style>
+    <meta name="description" content="Ubicación y horarios de atención de Óptica Falcón.">
+    <title>Contacto | Óptica Falcón</title>
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body>
-    <header>
-        <h1>ÓPTICA FALCÓN</h1>
-        <p>Tu vista, nuestra prioridad.</p>
-    </header>
-
-    <nav>
-        <ul>
-            <li><a href="">Inicio</a></li>
-            <li><a href="productos.html">Productos</a></li>
-            <li><a href="servicios.html">Servicios</a></li>
-            <li><a href="acerca.html">Acerca de</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-            <li><a href="login.html">Cuenta</a></li>
-        </ul>
-    </nav>
-
-    <div class="container">
-        <div class="content">
-            <h2>Información de Contacto</h2>
-            <p><strong>Dirección:</strong>
-                <a href="https://maps.app.goo.gl/LEAxGE8Xx8iZLyT9A" target="_blank"
-                    aria-label="Ver ubicación en Google Maps">
-                    Ubicación en Google Maps
-                </a>
-            </p>
-
-            <iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;"
-                allowfullscreen="" loading="lazy" title="Ubicación de Óptica Falcón en el mapa"></iframe>
-
-            <p><strong>Horario de Atención:</strong></p>
-            <ul>
-                <li>Lunes a Viernes: 10:00 - 20:30</li>
-                <li>Sábado: 10:00 - 20:30</li>
-                <li>Domingo: 9:00 - 14:00</li>
-            </ul>
-
-            <p><strong>Contacto:</strong></p>
-            <ul>
-                <li>Número de Teléfono: <a href="tel:+999999999">999-999-999</a></li>
-            </ul>
-
-            <p><strong>Redes Sociales:</strong></p>
-            <ul>
-                <li>Facebook: <a href="https://www.facebook.com/tu_pagina" target="_blank"
-                        aria-label="Visita nuestra página de Facebook">Tu Página en Facebook</a></li>
-                <li>Instagram: <a href="https://www.instagram.com/tu_pagina" target="_blank"
-                        aria-label="Visita nuestra página de Instagram">Tu Página en Instagram</a></li>
-            </ul>
+    <div data-site-header data-page="contacto"></div>
+    <main class="content-page">
+        <div class="container">
+            <header class="page-intro">
+                <span class="hero-eyebrow">Estamos para ayudarte</span>
+                <h1>Contacto y atención</h1>
+                <p>Revisa la ubicación y los horarios de la sucursal. También puedes volver al catálogo sin salir del sitio.</p>
+            </header>
+            <div class="info-grid">
+                <section class="info-card">
+                    <h2>Ubicación</h2>
+                    <p>Abre la ubicación de Óptica Falcón en Google Maps para consultar cómo llegar.</p>
+                    <ul class="contact-list">
+                        <li><a href="https://maps.app.goo.gl/LEAxGE8Xx8iZLyT9A" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps</a></li>
+                    </ul>
+                </section>
+                <section class="info-card">
+                    <h2>Horario de atención</h2>
+                    <ul class="contact-list">
+                        <li>Lunes a viernes: 10:00–20:30</li>
+                        <li>Sábado: 10:00–20:30</li>
+                        <li>Domingo: 09:00–14:00</li>
+                    </ul>
+                </section>
+                <section class="info-card">
+                    <h2>Continúa en la tienda</h2>
+                    <p>Consulta productos o revisa los servicios disponibles desde la misma navegación.</p>
+                    <ul class="contact-list">
+                        <li><a href="productos.html">Abrir el catálogo</a></li>
+                        <li><a href="servicios.html">Ver servicios</a></li>
+                    </ul>
+                </section>
+            </div>
         </div>
-    </div>
-    <footer>
-        <!-- Barra final con contenido seleccionable -->
-        <a href="cupones.html" aria-label="Ver cupones de descuento">Cupones</a>
-        <a href="terminos.html" aria-label="Ver términos y condiciones">Términos y Condiciones</a>
-        <a href="politica.html" aria-label="Ver política de privacidad">Política de Privacidad</a>
-        <a href="legal.html" aria-label="Ver aviso legal">Aviso Legal</a>
-
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-bottom">© 2026 Óptica Falcón — Todos los derechos reservados.</div>
     </footer>
+    <script src="js/carrito.js"></script>
+    <script src="js/navegacion.js"></script>
 </body>
-
 </html>
