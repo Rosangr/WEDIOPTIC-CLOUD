@@ -19,9 +19,9 @@
             </a>
 
             <ul class="nav-links">
-                <li><a href="catahombre/catahombre.html">Hombres</a></li>
-                <li><a href="catamujer/CM.html">Mujeres</a></li>
-                <li><a href="catakids/CK.html">Niños</a></li>
+                <li><a href="productos.html?segmento=HOMBRE">Hombres</a></li>
+                <li><a href="productos.html?segmento=MUJER">Mujeres</a></li>
+                <li><a href="productos.html?segmento=KIDS">Niños</a></li>
                 <li><a href="productos.html" class="highlight">Catálogo</a></li>
                 <li><a href="servicios/cita.html">Examen de Vista</a></li>
                 <li><a href="servicios.html">Servicios</a></li>
@@ -30,9 +30,9 @@
 
             <div class="nav-actions">
                 <a href="login.html" class="icon-btn">Perfil</a>
-                <a href="productos.html" class="icon-btn cart-pill">
-                    Carrito <span id="navCartCount" class="cart-badge">0</span>
-                </a>
+                <button id="cartToggle" type="button" class="icon-btn cart-pill" aria-expanded="false" aria-controls="cartDrawer">
+                    Carrito <span id="navCartCount" class="cart-badge" data-cart-count>0</span>
+                </button>
             </div>
         </div>
     </header>
@@ -177,9 +177,9 @@
                     <h4>Catálogo</h4>
                     <ul>
                         <li><a href="productos.html">Ver todos los productos</a></li>
-                        <li><a href="catahombre/catahombre.html">Línea Hombre</a></li>
-                        <li><a href="catamujer/CM.html">Línea Mujer</a></li>
-                        <li><a href="catakids/CK.html">Línea Kids</a></li>
+                        <li><a href="productos.html?segmento=HOMBRE">Línea Hombre</a></li>
+                        <li><a href="productos.html?segmento=MUJER">Línea Mujer</a></li>
+                        <li><a href="productos.html?segmento=KIDS">Línea Kids</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -206,6 +206,27 @@
         </div>
     </footer>
 
+    <!-- Panel compartido del carrito: cantidades, eliminación y total del pedido. -->
+    <button id="cartBackdrop" class="cart-backdrop" type="button" aria-label="Cerrar carrito" hidden></button>
+    <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" inert>
+        <div class="cart-drawer-header">
+            <h2 id="cartTitle">Tu carrito</h2>
+            <button class="cart-close" type="button" aria-label="Cerrar carrito">×</button>
+        </div>
+        <p id="cartError" class="cart-error" role="alert" hidden></p>
+        <p id="cartEmpty" class="cart-empty">Aún no agregas productos.</p>
+        <div id="cartLines" class="cart-lines" aria-live="polite"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <strong>Total estimado</strong>
+                <strong id="cartTotal">S/ 0.00</strong>
+            </div>
+            <a class="btn btn-primary" href="contacto.html">Consultar mi pedido</a>
+            <p class="cart-note">El carrito se guarda en este navegador. El pedido se confirma con la óptica.</p>
+            <button class="cart-clear" type="button" data-cart-action="clear">Vaciar carrito</button>
+        </div>
+    </aside>
+
     <button id="chatButton" type="button" aria-label="Abrir asistente óptico">💬</button>
 
     <div id="chatContainer" aria-labelledby="chatButton">
@@ -222,49 +243,105 @@
         </div>
     </div>
 
+    <script src="js/carrito.js"></script>
     <script>
-        const fallbackProductos = [
-            { id: 1, nombre: "Limpiador NewEyes", categoria: "Accesorios", descripcion: "Limpiador especializado de gafas de 350 ml", precioSoles: 40.00, imagenRuta: "imgproductos/multimax.jpeg" },
-            { id: 2, nombre: "Gafas Sol NewVision", categoria: "Lentes de sol", descripcion: "Colección verano con protección UV400", precioSoles: 120.00, imagenRuta: "imgproductos/sol.jpeg" },
-            { id: 3, nombre: "Lente de Contacto Estético", categoria: "Lentes de contacto", descripcion: "Acabado natural color marrón confortable", precioSoles: 90.00, imagenRuta: "imgproductos/airoptix.jpg" },
-            { id: 4, nombre: "Montura Clásica Lectura", categoria: "Lentes de lectura", descripcion: "Armazón ergonómico ligero para uso diario", precioSoles: 50.00, imagenRuta: "imgproductos/imagen1.png" }
-        ];
-
-        let cartCount = 0;
-
+        // Catálogo destacado: los errores de Supabase se muestran, no se ocultan con datos ficticios.
         function renderProductos(lista) {
             const container = document.getElementById("featuredProducts");
-            container.innerHTML = "";
-            lista.slice(0, 4).forEach(prod => {
+            container.replaceChildren();
+            if (lista.length === 0) {
+                const message = document.createElement("p");
+                message.className = "catalog-message";
+                message.textContent = "No hay productos activos para mostrar.";
+                container.append(message);
+                return;
+            }
+            lista.slice(0, 4).forEach((prod) => {
                 const card = document.createElement("article");
                 card.className = "product-card";
-                card.innerHTML = `
-                    <div class="product-thumb">
-                        <span class="product-tag">${prod.categoria}</span>
-                        <img src="${prod.imagenRuta}" alt="${prod.nombre}">
-                    </div>
-                    <div class="product-body">
-                        <h3>${prod.nombre}</h3>
-                        <p>${prod.descripcion}</p>
-                        <div class="product-footer">
-                            <span class="product-price">S/ ${Number(prod.precioSoles).toFixed(2)}</span>
-                            <button type="button" class="btn-add" onclick="agregarAlCarrito('${prod.nombre.replace(/'/g, "\\'")}')">+ Carrito</button>
-                        </div>
-                    </div>`;
-                container.appendChild(card);
+
+                const thumb = document.createElement("div");
+                thumb.className = "product-thumb";
+                const tag = document.createElement("span");
+                tag.className = "product-tag";
+                tag.textContent = prod.categoria;
+                const image = document.createElement("img");
+                image.src = prod.imagenRuta;
+                image.alt = prod.nombre;
+                thumb.append(tag, image);
+
+                const body = document.createElement("div");
+                body.className = "product-body";
+                const title = document.createElement("h3");
+                title.textContent = prod.nombre;
+                const description = document.createElement("p");
+                description.textContent = prod.descripcion;
+                const footer = document.createElement("div");
+                footer.className = "product-footer";
+                const price = document.createElement("span");
+                price.className = "product-price";
+                price.textContent = OpticaCart.formatPrice(Number(prod.precioSoles));
+                const addButton = document.createElement("button");
+                addButton.type = "button";
+                addButton.className = "btn-add";
+                addButton.textContent = "+ Carrito";
+                addButton.addEventListener("click", () => {
+                    try {
+                        OpticaCart.add(prod);
+                    } catch (error) {
+                        console.error("No se pudo añadir el producto al carrito.", error);
+                        OpticaCart.showError(error);
+                    }
+                });
+                footer.append(price, addButton);
+                body.append(title, description, footer);
+                card.append(thumb, body);
+                container.append(card);
             });
         }
 
-        function agregarAlCarrito(nombre) {
-            cartCount++;
-            document.getElementById("navCartCount").textContent = cartCount;
-            alert(`"${nombre}" fue añadido a tu carrito.`);
+        function mostrarErrorCatalogo() {
+            const container = document.getElementById("featuredProducts");
+            const message = document.createElement("p");
+            message.className = "catalog-message is-error";
+            message.setAttribute("role", "alert");
+            message.textContent = "No se pudo consultar el catálogo. Verifica la conexión a Supabase e inténtalo de nuevo.";
+            const retry = document.createElement("button");
+            retry.type = "button";
+            retry.className = "btn btn-secondary";
+            retry.textContent = "Reintentar";
+            retry.addEventListener("click", cargarProductos);
+            message.append(document.createElement("br"), retry);
+            container.replaceChildren(message);
         }
 
-        fetch("resources/productos")
-            .then(res => res.ok ? res.json() : Promise.reject())
-            .then(data => renderProductos(Array.isArray(data) && data.length ? data : fallbackProductos))
-            .catch(() => renderProductos(fallbackProductos));
+        function cargarProductos() {
+            const container = document.getElementById("featuredProducts");
+            const loading = document.createElement("p");
+            loading.className = "catalog-message";
+            loading.textContent = "Consultando productos en Supabase...";
+            container.replaceChildren(loading);
+
+            fetch("resources/productos")
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`El servicio de catálogo respondió ${response.status}.`);
+                    }
+                    return response.json();
+                })
+                .then((products) => {
+                    if (!Array.isArray(products)) {
+                        throw new Error("La respuesta del catálogo no tiene el formato esperado.");
+                    }
+                    renderProductos(products);
+                })
+                .catch((error) => {
+                    console.error("No se pudo cargar el catálogo.", error);
+                    mostrarErrorCatalogo();
+                });
+        }
+
+        cargarProductos();
 
         // Carrusel
         let carruselIndex = 0;

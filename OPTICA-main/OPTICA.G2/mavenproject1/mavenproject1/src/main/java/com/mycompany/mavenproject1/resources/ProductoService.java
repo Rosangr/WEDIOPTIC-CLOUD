@@ -6,67 +6,139 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import java.math.BigDecimal;
-import java.util.Arrays;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Recurso REST base para la consulta del catálogo de productos de Óptica Falcón.
- * Expone los artículos iniciales del módulo web bajo /resources/productos.
- */
+/** Consulta el catálogo activo en Supabase PostgreSQL mediante JDBC. */
 @Path("productos")
 public class ProductoService {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger("ProductoService");
-
-    private static final List<ProductoDTO> CATALOGO_BASE = Arrays.asList(
-            new ProductoDTO(1L, "Limpiador NewEyes", "Accesorios", "Nuevo limpiador de gafas NewEyes de 350 ml", new BigDecimal("40.00"), "imgproductos/multimax.jpeg"),
-            new ProductoDTO(2L, "Gafas sol-NewVision", "Lentes de sol", "Lo nuevo de la colección NewVision verano-2024", new BigDecimal("120.00"), "imgproductos/sol.jpeg"),
-            new ProductoDTO(3L, "Lente de contacto estético", "Lentes de contacto", "Lente de contacto color marrón", new BigDecimal("90.00"), "imgproductos/airoptix.jpg"),
-            new ProductoDTO(4L, "Producto 1 - Lentes de lectura", "Lentes de lectura", "Montura clásica para lectura diaria", new BigDecimal("50.00"), "imgproductos/imagen1.png"),
-            new ProductoDTO(5L, "Producto 2 - Lentes de sol", "Lentes de sol", "Protección UV400 para uso urbano", new BigDecimal("60.00"), "imgproductos/imagen2.jpeg"),
-            new ProductoDTO(6L, "Producto 3 - Lentes de lectura", "Lentes de lectura", "Armazón ligero ergonómico", new BigDecimal("85.00"), "imgproductos/imagen3.jpeg"),
-            new ProductoDTO(7L, "Producto 4 - Lentes de descanso", "Lentes de descanso", "Filtro de luz azul para pantallas", new BigDecimal("45.00"), "imgproductos/imagen4.png")
-    );
+    private static final Logger LOGGER = LoggerFactory.getLogger(ProductoService.class);
+    private static final String PRODUCT_QUERY =
+            "SELECT p.id_producto, p.nombre, c.nombre AS categoria, c.segmento AS segmento, "
+                    + "COALESCE(p.descripcion, '') AS descripcion, p.precio_soles, p.imagen_object_key "
+                    + "FROM public.productos p "
+                    + "JOIN public.categorias c ON c.id_categoria = p.id_categoria "
+                    + "WHERE p.activo = TRUE";
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public Response listarProductos() {
-        LOGGER.debug("Consultando catálogo base de productos ({} registros)", CATALOGO_BASE.size());
-        return Response.ok(CATALOGO_BASE).build();
+        try (Connection connection = openConnection();
+                PreparedStatement statement = connection.prepareStatement(
+                        PRODUCT_QUERY + " ORDER BY p.id_producto");
+                ResultSet rows = statement.executeQuery()) {
+            List<ProductoDTO> products = new ArrayList<>();
+            while (rows.next()) {
+                products.add(toProduct(rows));
+            }
+            return Response.ok(products).build();
+        } catch (SQLException | IllegalStateException exception) {
+            return databaseUnavailable(exception);
+        }
     }
 
     @GET
     @Path("{id}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response obtenerPorId(@PathParam("id") Long id) {
-        LOGGER.debug("Buscando producto con id={}", id);
-        return CATALOGO_BASE.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst()
-                .map(producto -> Response.ok(producto).build())
-                .orElseGet(() -> {
-                    LOGGER.info("Producto no encontrado para id={}", id);
-                    return Response.status(Response.Status.NOT_FOUND)
-                            .entity("{\"error\":\"Producto no encontrado\"}")
-                            .build();
-                });
+        try (Connection connection = openConnection();
+                PreparedStatement statement = connection.prepareStatement(
+                        PRODUCT_QUERY + " AND p.id_producto = ?")) {
+            statement.setLong(1, id);
+            try (ResultSet rows = statement.executeQuery()) {
+                if (rows.next()) {
+                    return Response.ok(toProduct(rows)).build();
+                }
+                return Response.status(Response.Status.NOT_FOUND)
+                        .entity(Collections.singletonMap("error", "Producto no encontrado"))
+                        .type(MediaType.APPLICATION_JSON)
+                        .build();
+            }
+        } catch (SQLException | IllegalStateException exception) {
+            return databaseUnavailable(exception);
+        }
+    }
+
+    private static Connection openConnection() throws SQLException {
+        String url = requiredEnvironmentVariable("SUPABASE_JDBC_URL");
+        String username = requiredEnvironmentVariable("SUPABASE_DB_USER");
+        String password = requiredEnvironmentVariable("SUPABASE_DB_PASSWORD");
+        return DriverManager.getConnection(url, username, password);
+    }
+
+    private static String requiredEnvironmentVariable(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalStateException("Falta configurar la variable " + name);
+        }
+        return value;
+    }
+
+    private static ProductoDTO toProduct(ResultSet row) throws SQLException {
+        return new ProductoDTO(
+                row.getLong("id_producto"),
+                row.getString("nombre"),
+                row.getString("categoria"),
+                row.getString("segmento"),
+                row.getString("descripcion"),
+                row.getBigDecimal("precio_soles"),
+                imageUrl(row.getString("imagen_object_key")));
+    }
+
+    private static String imageUrl(String objectKey) {
+        String storageBaseUrl = System.getenv("SUPABASE_STORAGE_PUBLIC_URL");
+        if (storageBaseUrl == null || storageBaseUrl.trim().isEmpty()) {
+            return objectKey;
+        }
+
+        String[] segments = objectKey.split("/");
+        for (int index = 0; index < segments.length; index++) {
+            segments[index] = URLEncoder.encode(segments[index], StandardCharsets.UTF_8)
+                    .replace("+", "%20");
+        }
+        return storageBaseUrl.replaceAll("/+$", "") + "/" + String.join("/", segments);
+    }
+
+    private static Response databaseUnavailable(Exception exception) {
+        LOGGER.error("No se pudo consultar el catálogo en Supabase", exception);
+        return Response.status(Response.Status.SERVICE_UNAVAILABLE)
+                .entity(Collections.singletonMap("error", "Catálogo no disponible. Revisa la conexión a Supabase."))
+                .type(MediaType.APPLICATION_JSON)
+                .build();
     }
 
     public static class ProductoDTO {
         private final Long id;
         private final String nombre;
         private final String categoria;
+        private final String segmento;
         private final String descripcion;
-        private final BigDecimal precioSoles;
+        private final java.math.BigDecimal precioSoles;
         private final String imagenRuta;
 
-        public ProductoDTO(Long id, String nombre, String categoria, String descripcion, BigDecimal precioSoles, String imagenRuta) {
+        public ProductoDTO(
+                Long id,
+                String nombre,
+                String categoria,
+                String segmento,
+                String descripcion,
+                java.math.BigDecimal precioSoles,
+                String imagenRuta) {
             this.id = id;
             this.nombre = nombre;
             this.categoria = categoria;
+            this.segmento = segmento;
             this.descripcion = descripcion;
             this.precioSoles = precioSoles;
             this.imagenRuta = imagenRuta;
@@ -84,11 +156,15 @@ public class ProductoService {
             return categoria;
         }
 
+        public String getSegmento() {
+            return segmento;
+        }
+
         public String getDescripcion() {
             return descripcion;
         }
 
-        public BigDecimal getPrecioSoles() {
+        public java.math.BigDecimal getPrecioSoles() {
             return precioSoles;
         }
 
