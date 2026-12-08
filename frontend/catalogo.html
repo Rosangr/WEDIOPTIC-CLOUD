@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora el catálogo de lentes y accesorios de Óptica Falcón.">
+    <title>Catálogo | Óptica Falcón</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="catalogo">
+    <main id="contenido" class="catalog-page">
+        <div class="container">
+            <div class="catalog-heading">
+                <span class="hero-eyebrow catalog-label">Catálogo</span>
+                <h1 id="catalogTitle">Encuentra tus próximos lentes</h1>
+                <p id="catalogDescription">Monturas, lentes de sol, lentes de contacto y accesorios.</p>
+            </div>
+            <nav class="segment-chips" aria-label="Líneas del catálogo">
+                <a href="catalogo.html" data-segmento="">Todos</a>
+                <a href="catalogo.html?segmento=HOMBRE" data-segmento="HOMBRE">Hombres</a>
+                <a href="catalogo.html?segmento=MUJER" data-segmento="MUJER">Mujeres</a>
+                <a href="catalogo.html?segmento=KIDS" data-segmento="KIDS">Niños</a>
+            </nav>
+            <div class="catalog-toolbar">
+                <label class="sr-only" for="productSearch">Buscar productos</label>
+                <input id="productSearch" type="search" placeholder="Buscar por nombre o descripción">
+                <label class="sr-only" for="categoryFilter">Filtrar por categoría</label>
+                <select id="categoryFilter">
+                    <option value="">Todas las categorías</option>
+                </select>
+            </div>
+            <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite">Consultando productos...</p>
+            <p style="text-align:center;margin-bottom:18px;"><span class="data-source" id="dataSource" hidden></span></p>
+            <div id="productGrid" class="products-grid"></div>
+        </div>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/productos.js" defer></script>
+    <script src="assets/js/catalogo.js" defer></script>
+</body>
+</html>

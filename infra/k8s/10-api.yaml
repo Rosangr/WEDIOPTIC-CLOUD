@@ -1,0 +1,161 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: optica-api
+  namespace: optica-falcon
+  labels:
+    app: optica-api
+    app.kubernetes.io/part-of: optica-falcon
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: optica-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # nunca se baja una réplica antes de que la nueva esté lista
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: optica-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/api/metrics"
+    spec:
+      # La imagen de Payara Micro ya se ejecuta con el usuario no root "payara".
+      # Reparte las réplicas en nodos/zonas distintas (alta disponibilidad)
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: optica-api
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: optica-api
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: optica-falcon-api:2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: optica-api-config
+            - secretRef:
+                name: optica-api-secret
+          env:
+            - name: INSTANCIA_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: MEM_MAX_RAM_PERCENTAGE
+              value: "70.0"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36   # hasta 3 min para el arranque de Payara
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /api/health/ready
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: optica-api
+  namespace: optica-falcon
+  labels:
+    app: optica-api
+spec:
+  selector:
+    app: optica-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+# Escalado horizontal automático (elasticidad): de 2 a 6 réplicas según CPU y memoria
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: optica-api
+  namespace: optica-falcon
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: optica-api
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 85
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 30
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 60
+    scaleDown:
+      stabilizationWindowSeconds: 300   # evita "flapping": espera 5 min antes de reducir
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 120
+---
+# Durante mantenimientos de nodos siempre queda al menos una réplica atendiendo
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: optica-api
+  namespace: optica-falcon
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: optica-api

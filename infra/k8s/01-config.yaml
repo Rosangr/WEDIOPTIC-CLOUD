@@ -1,0 +1,25 @@
+# Configuración no sensible de la API (12-Factor: configuración en el entorno)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: optica-api-config
+  namespace: optica-falcon
+data:
+  SUPABASE_URL: "https://zggbjvshrtwizoffwhvo.supabase.co"
+  CACHE_TTL_SEGUNDOS: "60"
+  HTTP_TIMEOUT_MS: "4000"
+  REINTENTOS: "2"
+  CB_UMBRAL_FALLOS: "3"
+  CB_ESPERA_SEGUNDOS: "20"
+  DEMO_CAOS_HABILITADO: "false"
+---
+# La clave "publishable" de Supabase es pública por diseño (la protege RLS), pero se
+# gestiona como Secret para poder reemplazarla por una clave secreta sin cambiar la imagen.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: optica-api-secret
+  namespace: optica-falcon
+type: Opaque
+stringData:
+  SUPABASE_KEY: "sb_publishable__7hV4Jex66GMgVxpdX2hDQ_8O9TM7JS"

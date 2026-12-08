@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Limpiador Multimax 350 ml",
+    "descripcion": "Solución limpiadora y humectante para lentes de contacto y gafas.",
+    "categoria": "Accesorios",
+    "segmento": "UNISEX",
+    "precio_soles": 40.0,
+    "stock": 35,
+    "imagen_url": "assets/img/productos/limpiador-multimax.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Gafas de sol NewVision Sport",
+    "descripcion": "Montura envolvente con protección UV400, ideal para deporte y uso urbano.",
+    "categoria": "Lentes de sol",
+    "segmento": "HOMBRE",
+    "precio_soles": 120.0,
+    "stock": 18,
+    "imagen_url": "assets/img/productos/gafas-sol-deportivas.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Lentes de contacto Air Optix HydraGlyde",
+    "descripcion": "Lentes mensuales para astigmatismo con hidratación prolongada.",
+    "categoria": "Lentes de contacto",
+    "segmento": "UNISEX",
+    "precio_soles": 90.0,
+    "stock": 24,
+    "imagen_url": "assets/img/productos/lentes-contacto-airoptix.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Montura clásica redonda",
+    "descripcion": "Armazón ligero de acetato para lectura y uso diario.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 50.0,
+    "stock": 15,
+    "imagen_url": "assets/img/productos/montura-redonda.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Gafas de sol Vintage Steampunk",
+    "descripcion": "Lentes redondos polarizados con protectores laterales.",
+    "categoria": "Lentes de sol",
+    "segmento": "UNISEX",
+    "precio_soles": 60.0,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/gafas-sol-vintage.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Montura metálica ejecutiva",
+    "descripcion": "Montura rectangular de metal ultraliviana con plaquetas ajustables.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 85.0,
+    "stock": 12,
+    "imagen_url": "assets/img/productos/montura-metalica.jpg"
+  },
+  {
+    "id": 7,
+    "nombre": "Lentes de descanso con filtro azul",
+    "descripcion": "Lunas con filtro de luz azul para pantallas y trabajo de oficina.",
+    "categoria": "Lentes de descanso",
+    "segmento": "MUJER",
+    "precio_soles": 45.0,
+    "stock": 22,
+    "imagen_url": "assets/img/productos/montura-redonda.jpg"
+  },
+  {
+    "id": 8,
+    "nombre": "Montura flexible Kids",
+    "descripcion": "Montura resistente y flexible pensada para niños en edad escolar.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 55.0,
+    "stock": 16,
+    "imagen_url": "assets/img/productos/montura-metalica.jpg"
+  }
+]

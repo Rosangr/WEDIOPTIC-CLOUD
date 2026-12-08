@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Óptica Falcón: monturas, lentes de sol, lentes de contacto y examen visual en Lima.">
+    <title>Óptica Falcón — Lentes, salud visual y estilo</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="inicio">
+    <main id="contenido">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="hero-eyebrow">Nueva colección 2026</span>
+                    <h1>Lentes diseñados para cuidar tu mirada</h1>
+                    <p>Descubre monturas ligeras, lentes de sol con protección UV400 y lunas con filtro azul a un precio justo.</p>
+                    <div class="hero-ctas">
+                        <a href="catalogo.html" class="btn btn-primary">Ver catálogo</a>
+                        <a href="cita.html" class="btn btn-secondary">Reservar cita visual</a>
+                    </div>
+                </div>
+                <div class="hero-showcase" aria-hidden="true">
+                    <a class="showcase-card" href="catalogo.html" tabindex="-1">
+                        <img src="assets/img/productos/gafas-sol-vintage.jpg" alt="">
+                        <span>Sol UV400</span><strong>desde S/ 60.00</strong>
+                    </a>
+                    <a class="showcase-card" href="catalogo.html" tabindex="-1">
+                        <img src="assets/img/productos/montura-redonda.jpg" alt="">
+                        <span>Monturas</span><strong>desde S/ 45.00</strong>
+                    </a>
+                    <a class="showcase-card" href="catalogo.html" tabindex="-1">
+                        <img src="assets/img/productos/lentes-contacto-airoptix.jpg" alt="">
+                        <span>De contacto</span><strong>desde S/ 90.00</strong>
+                    </a>
+                    <a class="showcase-card" href="catalogo.html" tabindex="-1">
+                        <img src="assets/img/productos/limpiador-multimax.jpg" alt="">
+                        <span>Accesorios</span><strong>desde S/ 40.00</strong>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-strip" aria-label="Por qué elegirnos">
+            <div class="container trust-grid">
+                <div class="trust-item"><strong>+ 5,000</strong><span>Lentes entregados</span></div>
+                <div class="trust-item"><strong>180 días</strong><span>De garantía</span></div>
+                <div class="trust-item"><strong>30 días</strong><span>Cambios y ajustes</span></div>
+                <div class="trust-item"><strong>+ 10 años</strong><span>Cuidando tu visión</span></div>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Promociones">
+            <div class="container">
+                <div class="banner-carousel" id="bannerCarousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="assets/img/banners/banner-coleccion.jpg" alt="Nueva colección de monturas"></div>
+                        <div class="carousel-slide"><img src="assets/img/banners/banner-cyber-sol.jpg" alt="Campaña de descuentos en lentes de sol"></div>
+                        <div class="carousel-slide"><img src="assets/img/banners/banner-cyber-oftalmicos.jpg" alt="Campaña de descuentos en lentes oftálmicos y solares"></div>
+                    </div>
+                    <button class="carousel-btn prev" type="button" data-carousel="-1" aria-label="Banner anterior">&#10094;</button>
+                    <button class="carousel-btn next" type="button" data-carousel="1" aria-label="Banner siguiente">&#10095;</button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 10px;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Los lentes que buscabas están aquí</h2>
+                    <p>Consigue tu montura favorita desde <span class="price-accent">S/ 45.00</span></p>
+                </div>
+                <div class="category-grid">
+                    <a href="catalogo.html?categoria=Monturas" class="category-card">
+                        <img src="assets/img/productos/montura-metalica.jpg" alt="">
+                        <span>Monturas</span>
+                    </a>
+                    <a href="catalogo.html?categoria=Lentes%20de%20sol" class="category-card">
+                        <img src="assets/img/productos/gafas-sol-deportivas.jpg" alt="">
+                        <span>Sol UV400</span>
+                    </a>
+                    <a href="catalogo.html?categoria=Lentes%20de%20descanso" class="category-card">
+                        <img src="assets/img/productos/montura-redonda.jpg" alt="">
+                        <span>Descanso</span>
+                    </a>
+                    <a href="catalogo.html?categoria=Lentes%20de%20contacto" class="category-card">
+                        <img src="assets/img/productos/lentes-contacto-airoptix.jpg" alt="">
+                        <span>De contacto</span>
+                    </a>
+                    <a href="catalogo.html?categoria=Accesorios" class="category-card">
+                        <img src="assets/img/productos/limpiador-multimax.jpg" alt="">
+                        <span>Accesorios</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 10px;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Lo más buscado del catálogo</h2>
+                    <p>Selección destacada de monturas, lentes de sol y cuidado óptico.</p>
+                    <span class="data-source" id="dataSource" hidden></span>
+                </div>
+                <div class="products-grid" id="featuredProducts"></div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 10px;">
+            <div class="container exam-banner">
+                <img src="assets/img/examen-visual.jpg" alt="Cliente usando lentes oftálmicos" style="object-position: top;">
+                <div>
+                    <h2>Realiza tu examen visual y estrena lunas a tu medida</h2>
+                    <p>Agenda tu turno presencial en minutos o solicita mantenimiento y reparación especializada para tus monturas actuales.</p>
+                    <div class="hero-ctas">
+                        <a href="cita.html" class="btn btn-emerald">Agendar cita visual</a>
+                        <a href="reparacion.html" class="btn btn-secondary">Reparar mis gafas</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 10px;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Trabajamos con las mejores marcas</h2>
+                    <p>Proveedores reconocidos que garantizan la autenticidad de cada producto.</p>
+                </div>
+                <div class="brands-card">
+                    <img src="assets/img/marcas.jpg" alt="Marcas disponibles: Ray-Ban, Oakley, Polaroid, Carrera, Lacoste, Persol, Prada, Vogue, Dior, Tom Ford y más" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 10px;">
+            <div class="container editorial-split">
+                <div class="editorial-left">
+                    <span>MIRA<br>DIFERENTE.</span>
+                    <small>ÓPTICA FALCÓN · TU VISTA, NUESTRA PRIORIDAD</small>
+                </div>
+                <div class="editorial-right">
+                    <p>Creemos que ver bien no debería ser complicado ni costoso. Seleccionamos monturas resistentes, lunas con filtro digital y asesoría optométrica cercana para cada etapa de tu vida.</p>
+                    <a href="nosotros.html" class="editorial-link">Conoce nuestra historia →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/productos.js" defer></script>
+    <script src="assets/js/inicio.js" defer></script>
+</body>
+</html>

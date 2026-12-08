@@ -1,0 +1,68 @@
+# Segmentación de red (firewall entre capas, equivalente a subredes privadas + security groups)
+# 1) Por defecto se bloquea todo el tráfico entrante en el namespace.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: denegar-todo-entrante
+  namespace: optica-falcon
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]
+---
+# 2) Nginx (web) solo recibe tráfico del Ingress Controller.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-desde-ingress
+  namespace: optica-falcon
+spec:
+  podSelector:
+    matchLabels:
+      app: optica-web
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - port: 80
+---
+# 3) La API solo recibe tráfico de Nginx y de Prometheus (namespace monitoring).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api-desde-web-y-monitoreo
+  namespace: optica-falcon
+spec:
+  podSelector:
+    matchLabels:
+      app: optica-api
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: optica-web
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - port: 8080
+  egress:
+    # DNS del clúster
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    # Solo HTTPS saliente (Supabase); nada más hacia internet
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+      ports:
+        - port: 443
+          protocol: TCP

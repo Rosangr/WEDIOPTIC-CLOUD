@@ -1,0 +1,41 @@
+# Prometheus: base de datos de series temporales que recoge métricas cada 15 s.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    entorno: docker-compose
+
+rule_files:
+  - /etc/prometheus/alertas.yml
+
+scrape_configs:
+  # Métricas de negocio y de la JVM expuestas por cada réplica de la API
+  - job_name: optica-api
+    metrics_path: /api/metrics
+    scrape_timeout: 5s
+    static_configs:
+      - targets: ["backend-1:8080"]
+        labels:
+          replica: api-1
+      - targets: ["backend-2:8080"]
+        labels:
+          replica: api-2
+
+  # CPU, memoria, red y disco de todos los contenedores
+  - job_name: cadvisor
+    scrape_interval: 10s
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    metric_relabel_configs:
+      # Solo se conservan las series de los contenedores del proyecto
+      - source_labels: [name]
+        regex: "optica-.*"
+        action: keep
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: loki
+    static_configs:
+      - targets: ["loki:3100"]

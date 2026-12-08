@@ -1,0 +1,66 @@
+# Reglas de alerta (visibles en http://localhost:9090/alerts)
+groups:
+  - name: optica-falcon
+    rules:
+      - alert: ReplicaApiCaida
+        expr: up{job="optica-api"} == 0
+        for: 30s
+        labels:
+          severidad: critica
+        annotations:
+          resumen: "La réplica {{ $labels.replica }} no responde"
+          descripcion: "Nginx sigue atendiendo con las réplicas restantes. Revisar con: docker compose ps"
+
+      - alert: SinReplicasDisponibles
+        expr: sum(up{job="optica-api"}) == 0
+        for: 30s
+        labels:
+          severidad: critica
+        annotations:
+          resumen: "Ninguna réplica de la API está disponible"
+          descripcion: "El sitio funciona en modo respaldo (catálogo estático / Supabase directo)."
+
+      - alert: CircuitBreakerSupabaseAbierto
+        expr: max(optica_circuit_breaker_estado) == 2
+        for: 0s
+        labels:
+          severidad: alta
+        annotations:
+          resumen: "Supabase no responde: circuit breaker abierto"
+          descripcion: "La API está sirviendo el catálogo desde caché y rechaza escrituras temporalmente."
+
+      - alert: LatenciaP95Alta
+        expr: histogram_quantile(0.95, sum by (le) (rate(optica_http_request_duration_seconds_bucket[5m]))) > 1
+        for: 2m
+        labels:
+          severidad: media
+        annotations:
+          resumen: "La latencia p95 de la API supera 1 s"
+          descripcion: "Considerar escalar horizontalmente (más réplicas) o revisar Supabase."
+
+      - alert: TasaErrores5xxAlta
+        expr: |
+          sum(rate(optica_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(optica_http_requests_total[5m])), 0.001) > 0.05
+        for: 2m
+        labels:
+          severidad: alta
+        annotations:
+          resumen: "Más del 5 % de las respuestas de la API son errores 5xx"
+
+      - alert: CpuAltaContenedorApi
+        expr: sum by (name) (rate(container_cpu_usage_seconds_total{name=~"optica-backend-.*"}[1m])) > 0.8
+        for: 2m
+        labels:
+          severidad: media
+        annotations:
+          resumen: "{{ $labels.name }} usa más del 80 % de 1 vCPU"
+          descripcion: "Umbral de escalado: en Kubernetes el HPA agregaría réplicas al 70 % de CPU."
+
+      - alert: MemoriaAltaContenedorApi
+        expr: container_memory_working_set_bytes{name=~"optica-backend-.*"} / container_spec_memory_limit_bytes{name=~"optica-backend-.*"} > 0.9
+        for: 2m
+        labels:
+          severidad: media
+        annotations:
+          resumen: "{{ $labels.name }} usa más del 90 % de su límite de memoria"

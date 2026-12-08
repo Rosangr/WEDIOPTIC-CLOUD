@@ -1,0 +1,112 @@
+# En Kubernetes el upstream de Nginx apunta al Service "optica-api" (que ya balancea
+# entre los pods). Se reemplaza solo el archivo upstream.conf de la imagen.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: optica-web-upstream
+  namespace: optica-falcon
+data:
+  upstream.conf: |
+    upstream api_backend {
+        zone api_backend 64k;
+        resolver kube-dns.kube-system.svc.cluster.local valid=10s ipv6=off;
+        server optica-api.optica-falcon.svc.cluster.local:8080 resolve max_fails=2 fail_timeout=15s;
+        keepalive 16;
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: optica-web
+  namespace: optica-falcon
+  labels:
+    app: optica-web
+    app.kubernetes.io/part-of: optica-falcon
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: optica-web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: optica-web
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: optica-web
+      containers:
+        - name: web
+          image: optica-falcon-web:2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          volumeMounts:
+            - name: upstream
+              mountPath: /etc/nginx/conf.d/upstream.conf
+              subPath: upstream.conf
+              readOnly: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+      volumes:
+        - name: upstream
+          configMap:
+            name: optica-web-upstream
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: optica-web
+  namespace: optica-falcon
+spec:
+  selector:
+    app: optica-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: optica-web
+  namespace: optica-falcon
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: optica-web
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

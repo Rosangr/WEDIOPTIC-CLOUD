@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Envía tu pedido a Óptica Falcón.">
+    <title>Solicitar pedido | Óptica Falcón</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="pedido">
+    <main id="contenido" class="content-page">
+        <div class="container">
+            <header class="page-intro">
+                <span class="hero-eyebrow">Tu pedido</span>
+                <h1>Solicita tu pedido</h1>
+                <p>Revisa tu carrito y déjanos tus datos. Confirmamos stock, pago y entrega por teléfono o correo.</p>
+            </header>
+            <div class="form-layout">
+                <section class="info-card">
+                    <h2>Resumen del carrito</h2>
+                    <div class="order-summary" id="orderSummary"></div>
+                    <ul class="contact-list">
+                        <li><a href="catalogo.html">Seguir comprando</a></li>
+                    </ul>
+                </section>
+                <form class="form-card" data-tipo="pedidos" novalidate>
+                    <h2>Datos de contacto</h2>
+                    <div class="form-grid">
+                        <div class="form-field form-field-full">
+                            <label for="pedNombre">Nombre completo</label>
+                            <input id="pedNombre" name="nombre_cliente" type="text" autocomplete="name" minlength="3" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="pedTelefono">Teléfono</label>
+                            <input id="pedTelefono" name="telefono" type="tel" autocomplete="tel" pattern="[0-9+ ()-]{6,20}" maxlength="20" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="pedCorreo">Correo electrónico</label>
+                            <input id="pedCorreo" name="correo" type="email" autocomplete="email" maxlength="150" required>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="pedNotas">Notas (opcional)</label>
+                            <textarea id="pedNotas" name="notas" maxlength="500" placeholder="Dirección de entrega, medida de tus lunas, etc."></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Enviar pedido</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                    <p class="form-note">No se realiza ningún cobro en línea. El pago se coordina con la óptica.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/formularios.js" defer></script>
+    <script src="assets/js/pedido.js" defer></script>
+</body>
+</html>

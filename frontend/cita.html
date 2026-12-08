@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reserva tu examen de vista en Óptica Falcón.">
+    <title>Examen de vista | Óptica Falcón</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="cita">
+    <main id="contenido" class="content-page">
+        <div class="container">
+            <header class="page-intro">
+                <span class="hero-eyebrow">Salud visual</span>
+                <h1>Solicita tu examen de vista</h1>
+                <p>Elige una fecha y un turno. Registramos tu solicitud y te contactamos para confirmar la hora exacta.</p>
+            </header>
+            <div class="form-layout">
+                <section class="info-card">
+                    <h2>Antes de continuar</h2>
+                    <p>El examen visual es gratuito por la compra de tu montura + lunas. Dura aproximadamente 20 minutos y lo realiza un optometrista.</p>
+                    <ul class="contact-list">
+                        <li><a href="contacto.html">Consultar ubicación y horarios</a></li>
+                        <li><a href="servicios.html">Ver todos los servicios</a></li>
+                    </ul>
+                </section>
+                <form class="form-card" data-tipo="citas" novalidate>
+                    <h2>Datos de la solicitud</h2>
+                    <div class="form-grid">
+                        <div class="form-field form-field-full">
+                            <label for="citaNombre">Nombre completo</label>
+                            <input id="citaNombre" name="nombre_paciente" type="text" autocomplete="name" minlength="3" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="citaCorreo">Correo electrónico</label>
+                            <input id="citaCorreo" name="correo" type="email" autocomplete="email" maxlength="150" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="citaTelefono">Teléfono</label>
+                            <input id="citaTelefono" name="telefono" type="tel" autocomplete="tel" pattern="[0-9+ ()-]{6,20}" maxlength="20" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="citaFecha">Fecha preferida</label>
+                            <input id="citaFecha" name="fecha_cita" type="date" data-min-hoy="1" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="citaTurno">Turno preferido</label>
+                            <select id="citaTurno" name="turno" required>
+                                <option value="">Selecciona un turno</option>
+                                <option value="MANANA">Mañana (10:00 – 13:00)</option>
+                                <option value="TARDE">Tarde (14:00 – 17:00)</option>
+                                <option value="NOCHE">Noche (17:00 – 20:30)</option>
+                            </select>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="citaIdioma">Idioma preferido</label>
+                            <select id="citaIdioma" name="idioma" required>
+                                <option value="ES">Español</option>
+                                <option value="EN">Inglés</option>
+                                <option value="FR">Francés</option>
+                            </select>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="citaMotivo">Motivo o comentarios (opcional)</label>
+                            <textarea id="citaMotivo" name="motivo" maxlength="500" placeholder="Ej.: veo borroso de lejos, necesito renovar mi medida..."></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Reservar cita</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                    <p class="form-note">Tus datos se guardan de forma segura en nuestra base de datos y solo se usan para coordinar la cita.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/formularios.js" defer></script>
+</body>
+</html>

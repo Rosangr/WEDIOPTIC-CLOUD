@@ -1,0 +1,4 @@
+# Contexto de la imagen del frontend (raíz del repo): solo se necesitan frontend/ e infra/nginx/
+*
+!frontend/
+!infra/nginx/

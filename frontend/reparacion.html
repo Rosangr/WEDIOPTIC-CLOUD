@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicita la reparación o mantenimiento de tus gafas en Óptica Falcón.">
+    <title>Reparación de gafas | Óptica Falcón</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="reparacion">
+    <main id="contenido" class="content-page">
+        <div class="container">
+            <header class="page-intro">
+                <span class="hero-eyebrow">Mantenimiento</span>
+                <h1>Solicita una revisión de tus gafas</h1>
+                <p>Cuéntanos qué le pasa a tu montura o lentes y elige una fecha para traerlos a la tienda.</p>
+            </header>
+            <div class="form-layout">
+                <section class="info-card">
+                    <h2>¿Qué reparamos?</h2>
+                    <p>Ajuste y alineación de monturas, cambio de plaquetas y tornillos, soldadura de monturas metálicas y cambio de lunas.</p>
+                    <ul class="contact-list">
+                        <li><a href="contacto.html">Consultar ubicación y horarios</a></li>
+                        <li><a href="servicios.html">Ver todos los servicios</a></li>
+                    </ul>
+                </section>
+                <form class="form-card" data-tipo="reparaciones" novalidate>
+                    <h2>Datos de la solicitud</h2>
+                    <div class="form-grid">
+                        <div class="form-field form-field-full">
+                            <label for="repNombre">Nombre completo</label>
+                            <input id="repNombre" name="nombre_cliente" type="text" autocomplete="name" minlength="3" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="repTelefono">Teléfono</label>
+                            <input id="repTelefono" name="telefono" type="tel" autocomplete="tel" pattern="[0-9+ ()-]{6,20}" maxlength="20" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="repCorreo">Correo electrónico</label>
+                            <input id="repCorreo" name="correo" type="email" autocomplete="email" maxlength="150" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="repProducto">Producto a revisar</label>
+                            <input id="repProducto" name="producto" type="text" maxlength="120" placeholder="Ej.: montura metálica Ray-Ban" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="repFecha">Fecha preferida</label>
+                            <input id="repFecha" name="fecha_preferida" type="date" data-min-hoy="1" required>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="repDescripcion">Descripción del problema</label>
+                            <textarea id="repDescripcion" name="descripcion_falla" minlength="10" maxlength="1000" required></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                    <p class="form-note">Te contactaremos para confirmar la fecha y el costo estimado antes de cualquier trabajo.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/formularios.js" defer></script>
+</body>
+</html>

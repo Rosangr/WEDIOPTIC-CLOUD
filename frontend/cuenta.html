@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inicia sesión o crea tu cuenta en Óptica Falcón.">
+    <title>Mi cuenta | Óptica Falcón</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="cuenta">
+    <main id="contenido" class="content-page">
+        <div class="container">
+            <div class="auth-layout">
+                <aside class="auth-aside">
+                    <span class="hero-eyebrow">Mi cuenta</span>
+                    <h1>Tu salud visual, en un solo lugar</h1>
+                    <p>Crea tu cuenta para agilizar tus citas y pedidos.</p>
+                    <ul>
+                        <li>Reserva exámenes visuales más rápido</li>
+                        <li>Recibe cupones exclusivos</li>
+                        <li>Acceso seguro con Supabase Auth</li>
+                    </ul>
+                </aside>
+                <section class="auth-panel">
+                    <div class="auth-tabs" role="tablist" aria-label="Acceso a la cuenta" id="authTabs">
+                        <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="loginForm">Iniciar sesión</button>
+                        <button type="button" role="tab" id="tabRegistro" aria-selected="false" aria-controls="registroForm">Crear cuenta</button>
+                    </div>
+                    <form class="auth-form" id="loginForm" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+                        <div class="form-field">
+                            <label for="loginEmail">Correo electrónico</label>
+                            <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="loginPassword">Contraseña</label>
+                            <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="6" required>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+                    </form>
+                    <form class="auth-form" id="registroForm" role="tabpanel" aria-labelledby="tabRegistro" hidden novalidate>
+                        <div class="form-field">
+                            <label for="registroNombre">Nombre completo</label>
+                            <input id="registroNombre" name="nombre" type="text" autocomplete="name" minlength="3" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="registroEmail">Correo electrónico</label>
+                            <input id="registroEmail" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="registroPassword">Contraseña (mínimo 8 caracteres)</label>
+                            <input id="registroPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Crear cuenta</button>
+                    </form>
+                    <div class="auth-session" id="authSession" hidden>
+                        <div class="info-card">
+                            <h2 id="sessionGreeting">Hola</h2>
+                            <p id="sessionEmail"></p>
+                        </div>
+                        <a class="btn btn-emerald" href="cita.html">Reservar examen de vista</a>
+                        <a class="btn btn-secondary" href="catalogo.html">Ir al catálogo</a>
+                        <button class="btn btn-secondary" type="button" id="logoutButton">Cerrar sesión</button>
+                    </div>
+                    <p class="form-status" id="authStatus" role="status" aria-live="polite"></p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="assets/js/cuenta.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+# =============================================================================
+# Óptica Falcón — Orquestación multi-contenedor (Docker Compose)
+#
+#   docker compose up -d --build        levanta todo
+#   http://localhost:8080               tienda (Nginx -> 2 réplicas de la API)
+#   http://localhost:3000               Grafana (tablero "Óptica Falcón")
+#   http://localhost:9090               Prometheus (métricas y alertas)
+#
+# Topología de red (equivalente a subredes en la nube):
+#   publica     -> solo Nginx expone un puerto (subred pública + balanceador)
+#   aplicacion  -> red interna sin salida a internet: Nginx <-> API <-> Prometheus
+#   salida      -> salida a internet de la API hacia Supabase (equivale a NAT Gateway)
+#   monitoreo   -> red interna: Prometheus, Loki, Alloy, cAdvisor, Grafana
+#   gestion     -> consolas de administración publicadas solo en 127.0.0.1
+# =============================================================================
+
+name: optica-falcon
+
+x-backend: &backend
+  build:
+    context: ./backend
+  image: optica-falcon-api:2.0.0
+  restart: unless-stopped
+  environment: &backend-env
+    SUPABASE_URL: ${SUPABASE_URL:-https://zggbjvshrtwizoffwhvo.supabase.co}
+    SUPABASE_KEY: ${SUPABASE_KEY:-sb_publishable__7hV4Jex66GMgVxpdX2hDQ_8O9TM7JS}
+    CACHE_TTL_SEGUNDOS: ${CACHE_TTL_SEGUNDOS:-60}
+    HTTP_TIMEOUT_MS: ${HTTP_TIMEOUT_MS:-4000}
+    REINTENTOS: ${REINTENTOS:-2}
+    CB_UMBRAL_FALLOS: ${CB_UMBRAL_FALLOS:-3}
+    CB_ESPERA_SEGUNDOS: ${CB_ESPERA_SEGUNDOS:-20}
+    DEMO_CAOS_HABILITADO: ${DEMO_CAOS_HABILITADO:-true}
+  networks:
+    - aplicacion
+    - salida
+  deploy:
+    resources:
+      limits:
+        cpus: "1.0"
+        memory: 768M
+      reservations:
+        memory: 384M
+  logging: &logging
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  # ---------------------------------------------------------------- Aplicación
+  backend-1:
+    <<: *backend
+    container_name: optica-backend-1
+    environment:
+      <<: *backend-env
+      INSTANCIA_ID: api-1
+
+  backend-2:
+    <<: *backend
+    container_name: optica-backend-2
+    environment:
+      <<: *backend-env
+      INSTANCIA_ID: api-2
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+    image: optica-falcon-web:2.0.0
+    container_name: optica-web
+    restart: unless-stopped
+    ports:
+      - "${PUERTO_WEB:-8080}:80"
+    depends_on:
+      - backend-1
+      - backend-2
+    networks:
+      - publica
+      - aplicacion
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+    logging: *logging
+
+  # ---------------------------------------------------------------- Monitoreo
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: optica-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-lifecycle
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/monitoring/alertas.yml:/etc/prometheus/alertas.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - aplicacion
+      - monitoreo
+      - gestion
+    logging: *logging
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: optica-cadvisor
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/kmsg
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=10s
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks:
+      - monitoreo
+    logging: *logging
+
+  loki:
+    image: grafana/loki:3.3.2
+    container_name: optica-loki
+    restart: unless-stopped
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - loki-data:/loki
+    networks:
+      - monitoreo
+    logging: *logging
+
+  alloy:
+    image: grafana/alloy:v1.5.1
+    container_name: optica-alloy
+    restart: unless-stopped
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./infra/monitoring/alloy-config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy/data
+    depends_on:
+      - loki
+    networks:
+      - monitoreo
+    logging: *logging
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    container_name: optica-grafana
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USUARIO:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/optica-falcon.json
+      GF_USERS_DEFAULT_LANGUAGE: es-ES
+    volumes:
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - monitoreo
+      - gestion
+    logging: *logging
+
+  # ---------------------------------------------------------------- Pruebas
+  # Prueba de carga/elasticidad:  docker compose --profile pruebas run --rm k6
+  k6:
+    image: grafana/k6:0.55.0
+    profiles: ["pruebas"]
+    command: run /scripts/carga.js
+    environment:
+      BASE_URL: http://web
+    volumes:
+      - ./infra/loadtest:/scripts:ro
+    depends_on:
+      - web
+    networks:
+      - publica
+
+networks:
+  publica:
+    driver: bridge
+  aplicacion:
+    driver: bridge
+    internal: true
+  salida:
+    driver: bridge
+  monitoreo:
+    driver: bridge
+    internal: true
+  gestion:
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:
+  loki-data:
+  alloy-data:
