@@ -10,6 +10,7 @@ import jakarta.json.JsonException;
 import jakarta.json.JsonReader;
 import jakarta.json.JsonValue;
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
@@ -26,7 +27,7 @@ import java.util.logging.Logger;
  * Registra solicitudes de clientes en Supabase:
  * POST /api/citas, /api/reparaciones, /api/pedidos y /api/suscripciones.
  */
-@Path("{tipo: citas|reparaciones|pedidos|suscripciones}")
+@Path("{tipo: citas|reparaciones|pedidos|suscripciones|soporte}")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class SolicitudResource {
@@ -39,16 +40,20 @@ public class SolicitudResource {
             "citas", "citas_visuales",
             "reparaciones", "reparaciones",
             "pedidos", "pedidos",
-            "suscripciones", "suscriptores");
+            "suscripciones", "suscriptores",
+            "soporte", "mensajes_soporte");
 
     private static final Map<String, String> MENSAJES = Map.of(
             "citas", "Solicitud de examen visual registrada.",
             "reparaciones", "Solicitud de reparación registrada.",
             "pedidos", "Pedido registrado.",
-            "suscripciones", "Suscripción registrada.");
+            "suscripciones", "Suscripción registrada.",
+            "soporte", "Mensaje enviado a soporte técnico.");
 
     @POST
-    public Response registrar(@PathParam("tipo") String tipo, String cuerpo) {
+    public Response registrar(@PathParam("tipo") String tipo,
+                              @HeaderParam("Authorization") String autorizacion,
+                              String cuerpo) {
         if (cuerpo == null || cuerpo.isBlank()) {
             return Respuestas.error(Response.Status.BAD_REQUEST, "El cuerpo de la solicitud está vacío.");
         }
@@ -76,7 +81,8 @@ public class SolicitudResource {
 
         Contexto ctx = Contexto.get();
         try {
-            ctx.supabase().insertar(TABLAS.get(tipo), Json.escribir(resultado.datos()));
+            String token = autorizacion != null && autorizacion.startsWith("Bearer ") ? autorizacion.substring(7).trim() : null;
+            ctx.supabase().insertar(TABLAS.get(tipo), Json.escribir(resultado.datos()), token);
         } catch (SupabaseException e) {
             if ("suscripciones".equals(tipo) && e.esConflicto()) {
                 return Respuestas.json(Response.Status.OK, Json.objeto("ok", true, "mensaje", "Este correo ya estaba suscrito."));

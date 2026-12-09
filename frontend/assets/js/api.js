@@ -13,8 +13,23 @@
         citas: "citas_visuales",
         reparaciones: "reparaciones",
         pedidos: "pedidos",
-        suscripciones: "suscriptores"
+        suscripciones: "suscriptores",
+        soporte: "mensajes_soporte"
     };
+
+    /** Token de la sesión iniciada (si hay): vincula pedidos y citas a la cuenta del cliente. */
+    function tokenUsuario() {
+        try {
+            const ref = new URL(cfg.supabaseUrl).hostname.split(".")[0];
+            const sesion = JSON.parse(window.localStorage.getItem(`sb-${ref}-auth-token`) || "null");
+            if (sesion && sesion.access_token && (!sesion.expires_at || sesion.expires_at * 1000 > Date.now() + 30000)) {
+                return sesion.access_token;
+            }
+        } catch (error) {
+            /* sin sesión */
+        }
+        return null;
+    }
 
     class ApiError extends Error {
         constructor(message, status) {
@@ -111,7 +126,9 @@
         const tabla = tablas[tipo];
         const response = await conTiempoLimite(`${cfg.supabaseUrl}/rest/v1/${tabla}`, {
             method: "POST",
-            headers: supabaseHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+            headers: supabaseHeaders(Object.assign(
+                { "Content-Type": "application/json", Prefer: "return=minimal" },
+                tokenUsuario() ? { Authorization: `Bearer ${tokenUsuario()}` } : {})),
             body: JSON.stringify(datos)
         });
         // 409 en suscripciones = el correo ya estaba registrado: se considera éxito.
@@ -129,7 +146,8 @@
         try {
             response = await conTiempoLimite(`${cfg.apiBase}/${tipo}`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                headers: Object.assign({ "Content-Type": "application/json", Accept: "application/json" },
+                    tokenUsuario() ? { Authorization: `Bearer ${tokenUsuario()}` } : {}),
                 body: JSON.stringify(datos)
             });
         } catch (error) {
@@ -191,5 +209,5 @@
         return response.json();
     }
 
-    window.OpticaApi = { getProductos, enviar, getInfo, getPedido, ApiError };
+    window.OpticaApi = { getProductos, enviar, getInfo, getPedido, tokenUsuario, ApiError };
 })();

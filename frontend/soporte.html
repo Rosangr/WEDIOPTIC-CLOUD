@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ayuda y soporte técnico de Óptica Falcón.">
+    <title>Soporte técnico | Óptica Falcón</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="soporte">
+    <main id="contenido" class="content-page">
+        <div class="container">
+            <header class="page-intro">
+                <span class="hero-eyebrow">Centro de ayuda</span>
+                <h1>Soporte técnico</h1>
+                <p>Encuentra respuestas rápidas o escríbenos: respondemos en menos de 24 horas en horario de atención.</p>
+            </header>
+            <div class="form-layout">
+                <section class="info-card">
+                    <h2>Preguntas frecuentes</h2>
+                    <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>¿Cómo veo el estado de mi pedido?</summary>
+                        <p>Entra a <a href="seguimiento.html">Seguimiento de pedido</a> y escribe tu código (por ejemplo OF-7K2MPX9Q). Si tienes una cuenta, también lo ves en <a href="cuenta.html#pedidos">Mi cuenta → Mis pedidos</a>.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Perdí mi código de seguimiento</summary>
+                        <p>Si hiciste el pedido con tu sesión iniciada, está en <a href="cuenta.html#pedidos">Mis pedidos</a>. Si no, escríbenos con el formulario de abajo indicando tu nombre y la fecha del pedido.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Qué métodos de pago aceptan?</summary>
+                        <p>Tarjetas de crédito y débito (Visa, Mastercard, American Express y Diners), Yape y efectivo al recoger o recibir tu pedido.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Cómo descargo mi comprobante?</summary>
+                        <p>En la página de seguimiento o en Mis pedidos, pulsa "Descargar comprobante (PDF)".</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Puedo cambiar o cancelar mi cita de examen visual?</summary>
+                        <p>Sí. Escríbenos con el asunto «Cita» o llámanos al 999-999-999 con al menos 24 horas de anticipación.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>No me llegó el correo para confirmar mi cuenta</summary>
+                        <p>Revisa las carpetas Spam y Promociones. En la página «Confirma tu correo» puedes pedir que te lo reenvíen después de 60 segundos.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Olvidé mi contraseña</summary>
+                        <p>Entra a <a href="cuenta.html">Mi cuenta</a> y pulsa «¿Olvidaste tu contraseña?». Te enviaremos un enlace para crear una nueva.</p>
+                    </details>
+                    </div>
+                    <h3 style="margin: 22px 0 8px; color: var(--emerald-900);">Otros canales</h3>
+                    <ul class="contact-list">
+                        <li><a href="mailto:opticafalconbusiness@gmail.com">opticafalconbusiness@gmail.com</a></li>
+                        <li><a href="tel:+51999999999">999-999-999</a></li>
+                        <li><a href="contacto.html">Horarios y ubicación</a></li>
+                    </ul>
+                </section>
+                <form class="form-card" data-tipo="soporte" novalidate>
+                    <h2>Escríbenos</h2>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="sopNombre">Nombre completo</label>
+                            <input id="sopNombre" name="nombre" type="text" autocomplete="name" minlength="3" maxlength="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="sopCorreo">Correo electrónico</label>
+                            <input id="sopCorreo" name="correo" type="email" autocomplete="email" maxlength="150" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="sopAsunto">Asunto</label>
+                            <select id="sopAsunto" name="asunto" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="PEDIDO">Mi pedido</option>
+                                <option value="PAGO">Pagos y comprobantes</option>
+                                <option value="CITA">Citas de examen visual</option>
+                                <option value="REPARACION">Reparaciones</option>
+                                <option value="CUENTA">Mi cuenta</option>
+                                <option value="WEB">Problema con la página web</option>
+                                <option value="OTRO">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="sopCodigo">Código de pedido (opcional)</label>
+                            <input id="sopCodigo" name="codigo_pedido" type="text" placeholder="OF-XXXXXXXX" maxlength="11" pattern="[Oo][Ff]-[A-Za-z0-9]{8}" style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="sopMensaje">¿En qué te ayudamos?</label>
+                            <textarea id="sopMensaje" name="mensaje" minlength="10" maxlength="1500" required placeholder="Cuéntanos qué pasó con el mayor detalle posible."></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/formularios.js" defer></script>
+    <script src="assets/js/soporte.js" defer></script>
+</body>
+</html>

@@ -14,7 +14,7 @@ alter table public.pedidos
 
 grant insert (metodo_pago, pago_detalle, estado_pago) on public.pedidos to anon, authenticated;
 
--- Consulta de un pedido por su código
+-- Consulta de un pedido por su código, ahora con el pago
 create or replace function public.consultar_pedido(p_codigo text)
 returns json
 language sql

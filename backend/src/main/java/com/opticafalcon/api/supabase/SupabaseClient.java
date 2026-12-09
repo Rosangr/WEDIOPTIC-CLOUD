@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
 public final class SupabaseClient {
 
     private static final Logger LOG = Logger.getLogger(SupabaseClient.class.getName());
+    private static final Pattern JWT = Pattern.compile("[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}");
     private static final Pattern IDENTIFICADOR = Pattern.compile("[a-z_][a-z0-9_]{0,62}");
 
     private final Configuracion config;
@@ -57,9 +58,21 @@ public final class SupabaseClient {
 
     /** INSERT sin devolver la fila (la clave publishable no tiene permiso de lectura sobre datos personales). */
     public void insertar(String tabla, String json) {
+        insertar(tabla, json, null);
+    }
+
+    /**
+     * INSERT en nombre del cliente con sesión iniciada: se reenvía su token (JWT de Supabase Auth)
+     * para que la base de datos vincule la fila a su cuenta (usuario_id = auth.uid()).
+     */
+    public void insertar(String tabla, String json, String tokenUsuario) {
         URI uri = construirUri("/rest/v1/" + validarIdentificador(tabla), null);
         protegido("POST " + tabla, false, () -> {
-            HttpRequest request = base(uri)
+            HttpRequest.Builder builder = base(uri);
+            if (tokenUsuario != null && JWT.matcher(tokenUsuario).matches()) {
+                builder.setHeader("Authorization", "Bearer " + tokenUsuario);
+            }
+            HttpRequest request = builder
                     .header("Content-Type", "application/json")
                     .header("Prefer", "return=minimal")
                     .POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8))

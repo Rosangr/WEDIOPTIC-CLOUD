@@ -34,9 +34,8 @@
         <div class="promo-strip">Envíos a todo el país · <strong>Examen visual gratuito</strong> por la compra de tu montura + lunas</div>
         <header class="site-header">
             <div class="container nav-bar">
-                <a href="${href("index.html")}" class="brand">
-                    <span class="brand-mark" aria-hidden="true">◉</span>
-                    <span>Óptica Falcón</span>
+                <a href="${href("index.html")}" class="brand" aria-label="Óptica Falcón, ir al inicio">
+                    <img src="${href("assets/img/logo.svg")}" alt="Óptica Falcón" class="brand-logo" width="174" height="40">
                 </a>
                 <nav aria-label="Navegación principal">
                     <ul class="nav-links">
@@ -44,7 +43,13 @@
                     </ul>
                 </nav>
                 <div class="nav-actions">
-                    <a href="${href("cuenta.html")}" class="icon-btn" id="accountLink"${page === "cuenta" ? ' aria-current="page"' : ""}>Mi cuenta</a>
+                    <div class="account-menu">
+                        <button type="button" class="icon-btn" id="accountLink" aria-haspopup="true" aria-expanded="false" aria-controls="accountDropdown">Mi cuenta</button>
+                        <div class="account-dropdown" id="accountDropdown" hidden>
+                            <div class="account-dropdown-head" id="accountHead"></div>
+                            <nav aria-label="Opciones de mi cuenta" id="accountItems"></nav>
+                        </div>
+                    </div>
                     <button id="cartToggle" type="button" class="icon-btn cart-pill" aria-expanded="false" aria-controls="cartDrawer">
                         Carrito <span class="cart-badge" data-cart-count>0</span>
                     </button>
@@ -98,11 +103,15 @@
                         <h4>Atención al cliente</h4>
                         <ul>
                             <li><a href="${href("seguimiento.html")}">Seguimiento de pedido</a></li>
+                            <li><a href="${href("soporte.html")}">Soporte técnico</a></li>
                             <li><a href="${href("contacto.html")}">Sucursal y horarios</a></li>
                             <li><a href="${href("nosotros.html")}">Sobre Óptica Falcón</a></li>
                             <li><a href="${href("cuenta.html")}">Mi cuenta</a></li>
                         </ul>
                     </div>
+                </div>
+                <div class="footer-brand-row">
+                    <img src="${href("assets/img/logo-claro.svg")}" alt="Óptica Falcón" height="36">
                 </div>
                 <div class="footer-bottom">
                     © ${new Date().getFullYear()} Óptica Falcón — Todos los derechos reservados.
@@ -163,16 +172,68 @@
         }
     }
 
+    const opcionesConSesion = [
+        ["👤", "Mi perfil", "cuenta.html#resumen"],
+        ["📦", "Mis pedidos", "cuenta.html#pedidos"],
+        ["👓", "Mis citas", "cuenta.html#citas"],
+        ["🚚", "Seguimiento de pedido", "seguimiento.html"],
+        ["⚙️", "Configuración", "cuenta.html#configuracion"],
+        ["💬", "Soporte técnico", "soporte.html"],
+        ["↪", "Cerrar sesión", "cuenta.html#salir"]
+    ];
+    const opcionesSinSesion = [
+        ["🔑", "Iniciar sesión", "cuenta.html"],
+        ["✨", "Crear cuenta", "cuenta.html#registro"],
+        ["🚚", "Seguimiento de pedido", "seguimiento.html"],
+        ["💬", "Soporte técnico", "soporte.html"]
+    ];
+
     function pintarUsuario() {
-        const enlace = document.getElementById("accountLink");
+        const boton = document.getElementById("accountLink");
         const usuario = usuarioGuardado();
         const nombre = usuario && usuario.user_metadata && usuario.user_metadata.nombre
             ? String(usuario.user_metadata.nombre).split(" ")[0]
             : "";
-        enlace.textContent = usuario ? `👤 ${nombre || "Mi cuenta"}` : "Mi cuenta";
-        enlace.classList.toggle("is-logged", Boolean(usuario));
-        enlace.title = usuario ? `Sesión iniciada: ${usuario.email}` : "Iniciar sesión o crear cuenta";
+        boton.textContent = `${usuario ? "👤 " + (nombre || "Mi cuenta") : "Mi cuenta"} ▾`;
+        boton.classList.toggle("is-logged", Boolean(usuario));
+
+        const cabecera = document.getElementById("accountHead");
+        cabecera.replaceChildren();
+        const titulo = document.createElement("strong");
+        const detalle = document.createElement("span");
+        titulo.textContent = usuario ? `Hola, ${nombre || "cliente"}` : "Bienvenido a Óptica Falcón";
+        detalle.textContent = usuario ? usuario.email : "Inicia sesión para ver tus pedidos y citas";
+        cabecera.append(titulo, detalle);
+
+        const items = (usuario ? opcionesConSesion : opcionesSinSesion).map(([icono, texto, ruta]) => {
+            const a = document.createElement("a");
+            a.href = href(ruta);
+            a.className = texto === "Cerrar sesión" ? "is-danger" : "";
+            const i = document.createElement("span");
+            i.setAttribute("aria-hidden", "true");
+            i.textContent = icono;
+            a.append(i, document.createTextNode(texto));
+            return a;
+        });
+        document.getElementById("accountItems").replaceChildren(...items);
     }
+
+    function setMenuCuenta(abierto) {
+        document.getElementById("accountDropdown").hidden = !abierto;
+        document.getElementById("accountLink").setAttribute("aria-expanded", String(abierto));
+    }
+
+    document.getElementById("accountLink").addEventListener("click", (event) => {
+        event.stopPropagation();
+        setMenuCuenta(document.getElementById("accountDropdown").hidden);
+    });
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".account-menu")) setMenuCuenta(false);
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setMenuCuenta(false);
+    });
+    document.getElementById("accountItems").addEventListener("click", () => setMenuCuenta(false));
 
     pintarUsuario();
     window.addEventListener("storage", (event) => {
@@ -226,7 +287,7 @@
         horarios: "Atendemos de lunes a sábado de 10:00 a 20:30 y domingos de 9:00 a 14:00.",
         cita: "Puedes reservar tu examen visual en la sección «Examen de Vista» del menú.",
         servicios: "Ofrecemos exámenes visuales, venta de monturas, lentes de contacto y reparación de gafas.",
-        precios: "Tenemos monturas y accesorios desde S/ 40.00. Revisa el catálogo para ver todos los precios.",
+        precios: "Tenemos accesorios desde S/ 9.90, monturas desde S/ 94.90 y gafas de sol desde S/ 79.90. Revisa el catálogo para ver todos los precios.",
         reparacion: "Solicita la revisión de tus gafas en Servicios → Reparación de gafas.",
         pagos: "Aceptamos tarjetas Visa, Mastercard, American Express, Diners y billeteras como Yape y Plin.",
         ubicacion: "Estamos en Av. Lindbergh Mz. L lote 26, Villa Alejandro, Lima. Mira el mapa en Contacto.",

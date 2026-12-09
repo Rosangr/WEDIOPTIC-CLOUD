@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Inicia sesión o crea tu cuenta en Óptica Falcón.">
+    <meta name="description" content="Tu cuenta en Óptica Falcón: pedidos, citas, configuración y soporte.">
     <title>Mi cuenta | Óptica Falcón</title>
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/estilos.css">
@@ -11,15 +11,16 @@
 <body data-page="cuenta">
     <main id="contenido" class="content-page">
         <div class="container">
-            <div class="auth-layout">
+            <!-- Sin sesión: iniciar sesión / crear cuenta -->
+            <div class="auth-layout" id="authLayout">
                 <aside class="auth-aside">
                     <span class="hero-eyebrow">Mi cuenta</span>
                     <h1>Tu salud visual, en un solo lugar</h1>
                     <p>Crea tu cuenta para agilizar tus citas y pedidos.</p>
                     <ul>
-                        <li>Reserva exámenes visuales más rápido</li>
+                        <li>Revisa todos tus pedidos y descarga tus comprobantes</li>
+                        <li>Consulta tus citas de examen visual</li>
                         <li>Recibe cupones exclusivos</li>
-                        <li>Acceso seguro con Supabase Auth</li>
                     </ul>
                 </aside>
                 <section class="auth-panel">
@@ -37,6 +38,7 @@
                             <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="6" required>
                         </div>
                         <button class="btn btn-primary" type="submit">Iniciar sesión</button>
+                        <button class="link-btn" type="button" id="olvideClave">¿Olvidaste tu contraseña?</button>
                     </form>
                     <form class="auth-form" id="registroForm" role="tabpanel" aria-labelledby="tabRegistro" hidden novalidate>
                         <div class="form-field">
@@ -53,17 +55,107 @@
                         </div>
                         <button class="btn btn-primary" type="submit">Crear cuenta</button>
                     </form>
-                    <div class="auth-session" id="authSession" hidden>
-                        <div class="info-card">
-                            <h2 id="sessionGreeting">Hola</h2>
-                            <p id="sessionEmail"></p>
-                        </div>
-                        <a class="btn btn-emerald" href="cita.html">Reservar examen de vista</a>
-                        <a class="btn btn-secondary" href="catalogo.html">Ir al catálogo</a>
-                        <button class="btn btn-secondary" type="button" id="logoutButton">Cerrar sesión</button>
-                    </div>
                     <p class="form-status" id="authStatus" role="status" aria-live="polite"></p>
                 </section>
+            </div>
+
+            <!-- Con sesión: panel del cliente -->
+            <div class="dashboard" id="dashboard" hidden>
+                <aside class="dash-nav">
+                    <div class="dash-user">
+                        <span class="dash-avatar" id="dashAvatar">?</span>
+                        <div>
+                            <strong id="dashNombre"></strong>
+                            <span id="dashEmail"></span>
+                        </div>
+                    </div>
+                    <nav aria-label="Secciones de mi cuenta">
+                        <a href="#resumen" data-panel="resumen">👤 Mi perfil</a>
+                        <a href="#pedidos" data-panel="pedidos">📦 Mis pedidos</a>
+                        <a href="#citas" data-panel="citas">👓 Mis citas</a>
+                        <a href="seguimiento.html">🚚 Seguimiento de pedido</a>
+                        <a href="#configuracion" data-panel="configuracion">⚙️ Configuración</a>
+                        <a href="soporte.html">💬 Soporte técnico</a>
+                        <a href="#salir" class="is-danger">↪ Cerrar sesión</a>
+                    </nav>
+                </aside>
+
+                <div class="dash-main">
+                    <section class="dash-panel" id="panel-resumen" hidden>
+                        <p class="welcome-banner" id="bienvenidaBanner" hidden>🎉 ¡Tu correo fue confirmado! Bienvenido a Óptica Falcón.</p>
+                        <h1 id="saludo">Hola</h1>
+                        <p class="dash-sub">Desde aquí gestionas tus compras, citas y datos.</p>
+                        <div class="stat-grid">
+                            <a class="stat-card" href="#pedidos"><strong id="statPedidos">0</strong><span>Pedidos</span></a>
+                            <a class="stat-card" href="#pedidos"><strong id="statEnCurso">0</strong><span>En curso</span></a>
+                            <a class="stat-card" href="#citas"><strong id="statCitas">0</strong><span>Citas</span></a>
+                        </div>
+                        <div class="quick-grid">
+                            <a class="quick-card" href="catalogo.html"><span>🛍️</span><strong>Ir al catálogo</strong><small>Monturas, lentes de sol y más</small></a>
+                            <a class="quick-card" href="cita.html"><span>👁️</span><strong>Reservar examen</strong><small>Elige fecha y turno</small></a>
+                            <a class="quick-card" href="reparacion.html"><span>🔧</span><strong>Reparar mis gafas</strong><small>Solicita una revisión</small></a>
+                            <a class="quick-card" href="soporte.html"><span>💬</span><strong>Soporte técnico</strong><small>Te ayudamos en 24 h</small></a>
+                        </div>
+                    </section>
+
+                    <section class="dash-panel" id="panel-pedidos" hidden>
+                        <h2>Mis pedidos</h2>
+                        <p class="dash-sub">Todos los pedidos hechos con tu cuenta. Descarga tu comprobante o revisa el estado.</p>
+                        <p class="form-status" id="pedidosEstado" role="status" aria-live="polite"></p>
+                        <div class="order-list" id="listaPedidos"></div>
+                    </section>
+
+                    <section class="dash-panel" id="panel-citas" hidden>
+                        <h2>Mis citas</h2>
+                        <p class="dash-sub">Tus solicitudes de examen visual y de reparación.</p>
+                        <p class="form-status" id="citasEstado" role="status" aria-live="polite"></p>
+                        <div class="order-list" id="listaCitas"></div>
+                        <a class="btn btn-emerald" href="cita.html" style="justify-self:start;">Reservar nueva cita</a>
+                    </section>
+
+                    <section class="dash-panel" id="panel-configuracion" hidden>
+                        <h2>Configuración</h2>
+                        <form class="config-block" id="perfilForm" novalidate>
+                            <h3>Datos personales</h3>
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="perfilNombre">Nombre completo</label>
+                                    <input id="perfilNombre" type="text" autocomplete="name" minlength="3" maxlength="120" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="perfilTelefono">Teléfono</label>
+                                    <input id="perfilTelefono" type="tel" autocomplete="tel" pattern="[0-9+ ()-]{6,20}" maxlength="20">
+                                </div>
+                                <div class="form-field form-field-full">
+                                    <label for="perfilEmail">Correo electrónico</label>
+                                    <input id="perfilEmail" type="email" disabled>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Guardar cambios</button>
+                            <p class="form-status" id="perfilEstado" role="status" aria-live="polite"></p>
+                        </form>
+                        <form class="config-block" id="claveForm" novalidate>
+                            <h3 id="claveTitulo">Cambiar contraseña</h3>
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="claveNueva">Nueva contraseña</label>
+                                    <input id="claveNueva" type="password" autocomplete="new-password" minlength="8" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="claveRepetir">Repite la contraseña</label>
+                                    <input id="claveRepetir" type="password" autocomplete="new-password" minlength="8" required>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" type="submit">Actualizar contraseña</button>
+                            <p class="form-status" id="claveEstado" role="status" aria-live="polite"></p>
+                        </form>
+                        <div class="config-block">
+                            <h3>Sesión</h3>
+                            <p class="form-note">Cierra tu sesión en este navegador.</p>
+                            <a class="btn btn-secondary" href="#salir" style="justify-self:start;">Cerrar sesión</a>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
     </main>
@@ -73,6 +165,8 @@
     <script src="assets/js/carrito.js" defer></script>
     <script src="assets/js/layout.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+    <script src="assets/js/comprobante.js" defer></script>
     <script src="assets/js/cuenta.js" defer></script>
 </body>
 </html>

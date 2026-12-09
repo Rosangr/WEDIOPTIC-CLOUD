@@ -9,7 +9,8 @@
     const mensajesExito = {
         citas: "¡Listo! Registramos tu solicitud de examen visual. Te contactaremos para confirmar la hora.",
         reparaciones: "¡Listo! Registramos tu solicitud de reparación. Te contactaremos para coordinar la revisión.",
-        pedidos: "¡Pedido registrado! Te contactaremos para confirmar stock, pago y entrega."
+        pedidos: "¡Pedido registrado! Te contactaremos para confirmar stock, pago y entrega.",
+        soporte: "¡Mensaje enviado! Te responderemos a tu correo en menos de 24 horas."
     };
 
     function hoyISO(diasExtra) {
@@ -78,6 +79,9 @@
             }
 
             const datos = datosDelFormulario(form);
+            if (datos.codigo_pedido) {
+                datos.codigo_pedido = datos.codigo_pedido.toUpperCase();
+            }
             if (tipo === "pedidos") {
                 const items = window.OpticaCart.items();
                 if (items.length === 0) {

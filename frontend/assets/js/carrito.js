@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    const storageKey = "optica-falcon-cart-v2";
+    const storageKey = "optica-falcon-cart-v3";
     const siteRoot = new URL("../../", document.currentScript.src);
     const state = { items: [], error: null };
     const listeners = [];
@@ -37,6 +37,9 @@
         }
         if (/^https?:\/\//i.test(value)) {
             return value;
+        }
+        if (/^assets\/img\/productos\//i.test(value)) {
+            return "";
         }
         if (value.includes(":")) {
             return "";
@@ -103,9 +106,13 @@
         state.items.forEach((item) => {
             const line = document.createElement("article");
             line.className = "cart-line";
-            const img = document.createElement("img");
-            img.src = urlImagen(item.imagen_url);
-            img.alt = "";
+            const imageUrl = urlImagen(item.imagen_url);
+            if (imageUrl) {
+                const img = document.createElement("img");
+                img.src = imageUrl;
+                img.alt = "";
+                line.append(img);
+            }
             const info = document.createElement("div");
             info.className = "cart-line-info";
             const name = document.createElement("strong");

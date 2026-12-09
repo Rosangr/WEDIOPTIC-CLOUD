@@ -458,6 +458,10 @@ img {
     overflow: hidden;
 }
 
+.product-thumb.is-empty {
+    height: 72px;
+}
+
 .product-thumb img {
     width: 100%;
     height: 100%;
@@ -2394,4 +2398,445 @@ body > main {
 #pedidoPago {
     font-weight: 700;
     color: var(--emerald-800);
+}
+
+/* Menú desplegable de "Mi cuenta" */
+.account-menu {
+    position: relative;
+}
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 150;
+    width: 270px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+.account-dropdown-head {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.account-dropdown-head strong {
+    color: var(--emerald-900);
+}
+
+.account-dropdown-head span {
+    color: var(--ink-600);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+.account-dropdown nav {
+    display: grid;
+}
+
+.account-dropdown nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-900);
+}
+
+.account-dropdown nav a:hover,
+.account-dropdown nav a:focus-visible {
+    background: var(--emerald-100);
+    color: var(--emerald-900);
+}
+
+.account-dropdown nav a span {
+    width: 22px;
+    text-align: center;
+}
+
+.account-dropdown nav a.is-danger {
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    color: var(--coral-600);
+}
+
+/* Preguntas frecuentes */
+.faq-list {
+    display: grid;
+    gap: 8px;
+}
+
+.faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--ivory-50);
+}
+
+.faq-item summary {
+    padding: 12px 14px;
+    font-weight: 700;
+    color: var(--emerald-900);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    color: var(--coral-500);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    padding: 0 14px 14px;
+    font-size: 14px;
+}
+
+.faq-item a {
+    color: var(--emerald-800);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Panel del cliente (Mi cuenta) */
+.dashboard {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.dash-nav {
+    position: sticky;
+    top: 96px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    gap: 14px;
+}
+
+.dash-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dash-user div {
+    display: grid;
+    min-width: 0;
+}
+
+.dash-user strong {
+    color: var(--emerald-900);
+}
+
+.dash-user span:not(.dash-avatar) {
+    color: var(--ink-600);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+.dash-avatar {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--emerald-800), var(--emerald-600));
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.dash-nav nav {
+    display: grid;
+    gap: 2px;
+}
+
+.dash-nav nav a {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink-900);
+}
+
+.dash-nav nav a:hover {
+    background: var(--ivory-50);
+}
+
+.dash-nav nav a[aria-current] {
+    background: var(--emerald-100);
+    color: var(--emerald-900);
+    font-weight: 800;
+}
+
+.dash-nav nav a.is-danger {
+    color: var(--coral-600);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    margin-top: 6px;
+}
+
+.dash-panel {
+    display: grid;
+    gap: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.dash-panel h1,
+.dash-panel h2 {
+    color: var(--emerald-900);
+}
+
+.dash-sub {
+    color: var(--ink-600);
+    margin-top: -8px;
+}
+
+.welcome-banner {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: #DFF5EC;
+    color: var(--emerald-900);
+    font-weight: 700;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-card {
+    display: grid;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--emerald-100);
+    text-align: center;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: var(--emerald-800);
+    line-height: 1.1;
+}
+
+.stat-card span {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ink-600);
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.quick-card {
+    display: grid;
+    gap: 2px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.quick-card:hover {
+    border-color: var(--emerald-600);
+    transform: translateY(-2px);
+}
+
+.quick-card span {
+    font-size: 24px;
+}
+
+.quick-card strong {
+    color: var(--emerald-900);
+}
+
+.quick-card small {
+    color: var(--ink-600);
+}
+
+.order-list {
+    display: grid;
+    gap: 12px;
+}
+
+.order-card {
+    display: grid;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--ivory-50);
+}
+
+.order-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.order-card-head strong {
+    color: var(--emerald-900);
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.order-card p {
+    color: var(--ink-600);
+    font-size: 14px;
+}
+
+.order-card-pay {
+    font-weight: 600;
+}
+
+.order-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.order-card-actions .btn {
+    padding: 9px 16px;
+    font-size: 13px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--emerald-100);
+    color: var(--emerald-800);
+}
+
+.badge-creado,
+.badge-pendiente,
+.badge-recibida,
+.badge-en_taller {
+    background: #FFF3E3;
+    color: #8A4B10;
+}
+
+.badge-entregado,
+.badge-atendida,
+.badge-lista {
+    background: #DFF5EC;
+    color: #0F6B4F;
+}
+
+.badge-cancelado,
+.badge-cancelada {
+    background: #FDECE8;
+    color: #A12F20;
+}
+
+.config-block {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.config-block h3 {
+    color: var(--emerald-900);
+}
+
+.config-block .btn {
+    justify-self: start;
+}
+
+.link-btn {
+    justify-self: center;
+    border: none;
+    background: none;
+    color: var(--emerald-800);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 980px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-nav {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .stat-grid,
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-panel {
+        padding: 20px;
+    }
+}
+
+/* Logo */
+.brand-logo {
+    height: 40px;
+    width: auto;
+}
+
+.footer-brand-row {
+    padding: 4px 0 18px;
+}
+
+.footer-brand-row img {
+    height: 36px;
+    width: auto;
+}
+
+@media (max-width: 640px) {
+    .brand-logo {
+        height: 34px;
+    }
 }

@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
  */
 public final class Validador {
 
-    public static final Set<String> TIPOS = Set.of("citas", "reparaciones", "pedidos", "suscripciones");
+    public static final Set<String> TIPOS = Set.of("citas", "reparaciones", "pedidos", "suscripciones", "soporte");
 
     private static final Pattern CORREO = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private static final Pattern TELEFONO = Pattern.compile("^[0-9+ ()-]{6,20}$");
@@ -70,6 +70,20 @@ public final class Validador {
                 break;
             case "suscripciones":
                 correo(r, entrada);
+                break;
+            case "soporte":
+                texto(r, entrada, "nombre", 3, 120, true);
+                correo(r, entrada);
+                opcion(r, entrada, "asunto", Set.of("PEDIDO", "PAGO", "CITA", "REPARACION", "CUENTA", "WEB", "OTRO"), null);
+                texto(r, entrada, "mensaje", 10, 1500, true);
+                String codigo = cadena(entrada, "codigo_pedido").toUpperCase();
+                if (!codigo.isEmpty()) {
+                    if (CODIGO_PEDIDO.matcher(codigo).matches()) {
+                        r.datos.put("codigo_pedido", codigo);
+                    } else {
+                        r.errores.put("codigo_pedido", "Código de seguimiento inválido.");
+                    }
+                }
                 break;
             default:
                 throw new IllegalArgumentException("Tipo de solicitud desconocido: " + tipo);

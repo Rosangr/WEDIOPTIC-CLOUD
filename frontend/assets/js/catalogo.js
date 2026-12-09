@@ -9,9 +9,12 @@
     const categoryFilter = document.getElementById("categoryFilter");
     const params = new URLSearchParams(window.location.search);
 
-    const lineas = { HOMBRE: "Hombres", MUJER: "Mujeres", KIDS: "Niños" };
-    const segmento = Object.prototype.hasOwnProperty.call(lineas, params.get("segmento")) ? params.get("segmento") : "";
+    const lineas = { HOMBRE: "Hombres", MUJER: "Mujeres", KIDS: "Niños", TODOS: "Todos los productos" };
     const categoriaInicial = params.get("categoria") || "";
+    // Sin línea elegida: Catálogo general (UNISEX). Con ?categoria= sin línea: se busca en todas las líneas.
+    const segmento = Object.prototype.hasOwnProperty.call(lineas, params.get("segmento"))
+        ? params.get("segmento")
+        : (categoriaInicial ? "TODOS" : "");
     let productos = [];
 
     document.querySelectorAll(".segment-chips a").forEach((chip) => {
@@ -20,12 +23,19 @@
         }
     });
 
-    if (segmento) {
-        document.getElementById("catalogTitle").textContent = `Colección ${lineas[segmento]}`;
-        document.getElementById("catalogDescription").textContent =
-            "Productos de esta línea y opciones unisex disponibles para todos.";
-        document.title = `Colección ${lineas[segmento]} | Óptica Falcón`;
+    const textos = {
+        "": ["Catálogo general", "Limpiadores, lentes de contacto, monturas unisex y accesorios."],
+        HOMBRE: ["Colección Hombres", "Monturas, gafas de sol, lentes de contacto y cuidado para él."],
+        MUJER: ["Colección Mujeres", "Monturas, gafas de sol, lentes de contacto y cuidado para ella."],
+        KIDS: ["Colección Niños", "Lentes resistentes, flexibles y divertidos para los más pequeños."],
+        TODOS: ["Todos los productos", "Las cuatro líneas de Óptica Falcón en un solo lugar."]
+    };
+    if (categoriaInicial && !params.get("segmento")) {
+        textos.TODOS = [categoriaInicial, "Productos de esta categoría en todas nuestras líneas."];
     }
+    document.getElementById("catalogTitle").textContent = textos[segmento][0];
+    document.getElementById("catalogDescription").textContent = textos[segmento][1];
+    document.title = `${textos[segmento][0]} | Óptica Falcón`;
 
     function render() {
         const query = search.value.trim().toLocaleLowerCase("es");
@@ -33,7 +43,8 @@
         const visibles = productos.filter((p) => {
             const texto = `${p.nombre} ${p.descripcion || ""}`.toLocaleLowerCase("es");
             const seg = String(p.segmento || "UNISEX").toUpperCase();
-            return (!segmento || seg === segmento || seg === "UNISEX")
+            const enLinea = segmento === "TODOS" || seg === (segmento || "UNISEX");
+            return enLinea
                 && texto.includes(query)
                 && (!categoria || p.categoria === categoria);
         });
@@ -51,7 +62,8 @@
                 console.error(error);
             })));
         }
-        status.textContent = `${visibles.length} de ${productos.length} productos`;
+        const total = productos.filter((p) => segmento === "TODOS" || String(p.segmento || "UNISEX").toUpperCase() === (segmento || "UNISEX")).length;
+        status.textContent = `${visibles.length} de ${total} productos`;
     }
 
     function cargar() {
@@ -61,7 +73,8 @@
             .then((resultado) => {
                 productos = resultado.items;
                 window.OpticaProductos.pintarFuente(fuente, resultado);
-                const categorias = [...new Set(productos.map((p) => p.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+                const enVista = productos.filter((p) => segmento === "TODOS" || String(p.segmento || "UNISEX").toUpperCase() === (segmento || "UNISEX"));
+                const categorias = [...new Set(enVista.map((p) => p.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
                 categoryFilter.replaceChildren(new Option("Todas las categorías", ""), ...categorias.map((c) => new Option(c, c)));
                 if (categorias.includes(categoriaInicial)) {
                     categoryFilter.value = categoriaInicial;

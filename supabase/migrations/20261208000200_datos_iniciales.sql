@@ -1,4 +1,4 @@
--- Óptica Falcón — Datos iniciales del catálogo
+﻿-- — Datos iniciales del catálogo
 
 insert into public.categorias (nombre) values
     ('Monturas'),
@@ -12,14 +12,14 @@ insert into public.productos (id, nombre, descripcion, categoria_id, segmento, p
 overriding system value
 select v.id, v.nombre, v.descripcion, c.id, v.segmento, v.precio_soles, v.stock, v.imagen_url
 from (values
-    (1, 'Limpiador Multimax 350 ml', 'Solución limpiadora y humectante para lentes de contacto y gafas.', 'Accesorios', 'UNISEX', 40.00, 35, 'assets/img/productos/limpiador-multimax.jpg'),
-    (2, 'Gafas de sol NewVision Sport', 'Montura envolvente con protección UV400, ideal para deporte y uso urbano.', 'Lentes de sol', 'HOMBRE', 120.00, 18, 'assets/img/productos/gafas-sol-deportivas.jpg'),
-    (3, 'Lentes de contacto Air Optix HydraGlyde', 'Lentes mensuales para astigmatismo con hidratación prolongada.', 'Lentes de contacto', 'UNISEX', 90.00, 24, 'assets/img/productos/lentes-contacto-airoptix.jpg'),
-    (4, 'Montura clásica redonda', 'Armazón ligero de acetato para lectura y uso diario.', 'Monturas', 'MUJER', 50.00, 15, 'assets/img/productos/montura-redonda.jpg'),
-    (5, 'Gafas de sol Vintage Steampunk', 'Lentes redondos polarizados con protectores laterales.', 'Lentes de sol', 'UNISEX', 60.00, 20, 'assets/img/productos/gafas-sol-vintage.jpg'),
-    (6, 'Montura metálica ejecutiva', 'Montura rectangular de metal ultraliviana con plaquetas ajustables.', 'Monturas', 'HOMBRE', 85.00, 12, 'assets/img/productos/montura-metalica.jpg'),
-    (7, 'Lentes de descanso con filtro azul', 'Lunas con filtro de luz azul para pantallas y trabajo de oficina.', 'Lentes de descanso', 'MUJER', 45.00, 22, 'assets/img/productos/montura-redonda.jpg'),
-    (8, 'Montura flexible Kids', 'Montura resistente y flexible pensada para niños en edad escolar.', 'Monturas', 'KIDS', 55.00, 16, 'assets/img/productos/montura-metalica.jpg')
+    (1, 'Limpiador Multimax 350 ml', 'Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.', 'Accesorios', 'UNISEX', 40.00, 35, ''),
+    (2, 'Gafas de sol NewVision Sport', 'Gafas solares con protección UV400 y una silueta cómoda para actividades al aire libre.', 'Lentes de sol', 'HOMBRE', 120.00, 18, ''),
+    (3, 'Lentes de contacto Air Optix HydraGlyde', 'Lentes de contacto cómodos y fáciles de adaptar a tu rutina visual.', 'Lentes de contacto', 'UNISEX', 90.00, 24, ''),
+    (4, 'Montura clásica redonda', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 50.00, 15, ''),
+    (5, 'Gafas de sol Vintage Steampunk', 'Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.', 'Lentes de sol', 'UNISEX', 60.00, 20, ''),
+    (6, 'Montura metálica ejecutiva', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 85.00, 12, ''),
+    (7, 'Lentes de descanso con filtro azul', 'Montura cómoda y femenina con protección contra la luz azul de las pantallas.', 'Lentes de descanso', 'MUJER', 45.00, 22, ''),
+    (8, 'Montura flexible Kids', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 55.00, 16, '')
 ) as v(id, nombre, descripcion, categoria, segmento, precio_soles, stock, imagen_url)
 join public.categorias c on c.nombre = v.categoria
 on conflict (id) do update set
@@ -32,3 +32,5 @@ on conflict (id) do update set
     imagen_url = excluded.imagen_url;
 
 select setval(pg_get_serial_sequence('public.productos', 'id'), (select max(id) from public.productos));
+
+
