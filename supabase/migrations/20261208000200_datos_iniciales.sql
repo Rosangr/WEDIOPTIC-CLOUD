@@ -1,11 +1,4 @@
--- ============================================================================
--- Datos iniciales del catálogo (idempotente: se puede ejecutar varias veces).
--- Las imágenes se sirven desde el frontend (assets/img/productos). Para moverlas
--- a Supabase Storage, sube los archivos al bucket público 'optica-media' y
--- actualiza imagen_url con la URL pública del objeto.
--- El archivo frontend/assets/data/catalogo-respaldo.json es una copia de estos
--- datos usada solo cuando la base de datos no está disponible.
--- ============================================================================
+-- Óptica Falcón — Datos iniciales del catálogo
 
 insert into public.categorias (nombre) values
     ('Monturas'),
@@ -38,5 +31,4 @@ on conflict (id) do update set
     stock = excluded.stock,
     imagen_url = excluded.imagen_url;
 
--- Sincroniza la secuencia de identidad tras insertar ids explícitos.
 select setval(pg_get_serial_sequence('public.productos', 'id'), (select max(id) from public.productos));

@@ -1,17 +1,6 @@
--- ============================================================================
--- Óptica Falcón — Esquema inicial en Supabase (PostgreSQL 15+)
---
--- Aplicar con la CLI:   supabase link --project-ref zggbjvshrtwizoffwhvo
---                       supabase db push
--- o pegar este archivo y luego 20261208000200_datos_iniciales.sql en el
--- SQL Editor del panel de Supabase.
---
--- ATENCIÓN: la sección 0 elimina las tablas de versiones anteriores del
--- proyecto (mismos nombres, columnas distintas) para evitar conflictos.
--- Solo contenían datos de ejemplo. Si ya tienes datos reales, respáldalos antes.
--- ============================================================================
+-- Óptica Falcón — Esquema de base de datos
 
--- 0. Limpieza de esquemas anteriores del proyecto ----------------------------
+-- Limpieza de tablas anteriores
 drop view  if exists public.catalogo_publico;
 drop table if exists public.pedido_detalle cascade;
 drop table if exists public.pedidos cascade;
@@ -22,7 +11,7 @@ drop table if exists public.usuarios cascade;
 drop table if exists public.productos cascade;
 drop table if exists public.categorias cascade;
 
--- 1. Catálogo -----------------------------------------------------------------
+-- Catálogo
 create table public.categorias (
     id          smallint generated always as identity primary key,
     nombre      varchar(80) not null unique
@@ -37,7 +26,6 @@ create table public.productos (
                   check (segmento in ('HOMBRE', 'MUJER', 'KIDS', 'UNISEX')),
     precio_soles  numeric(10,2) not null check (precio_soles >= 0),
     stock         integer       not null default 0 check (stock >= 0),
-    -- Ruta relativa del frontend o URL pública de Supabase Storage (bucket optica-media)
     imagen_url    text          not null,
     activo        boolean       not null default true,
     creado_en     timestamptz   not null default now()
@@ -46,7 +34,7 @@ create table public.productos (
 create index idx_productos_categoria on public.productos (categoria_id);
 create index idx_productos_segmento on public.productos (segmento) where activo;
 
--- Vista de solo lectura que consume la API y el frontend (mismo formato JSON).
+-- Vista del catálogo activo
 create view public.catalogo_publico
 with (security_invoker = on) as
 select p.id,
@@ -61,7 +49,7 @@ from public.productos p
 join public.categorias c on c.id = p.categoria_id
 where p.activo;
 
--- 2. Solicitudes de clientes (solo escritura desde la web) --------------------
+-- Solicitudes de clientes
 create table public.citas_visuales (
     id               bigint generated always as identity primary key,
     nombre_paciente  varchar(120) not null check (char_length(trim(nombre_paciente)) >= 3),
@@ -94,7 +82,6 @@ create table public.pedidos (
     nombre_cliente  varchar(120)  not null check (char_length(trim(nombre_cliente)) >= 3),
     telefono        varchar(20)   not null check (telefono ~ '^[0-9+ ()-]{6,20}$'),
     correo          varchar(150)  not null check (correo ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
-    -- [{ "id": "1", "nombre": "...", "cantidad": 2, "precio_soles": 40.00 }, ...]
     items           jsonb         not null check (
                         case when jsonb_typeof(items) = 'array'
                              then jsonb_array_length(items) between 1 and 50
@@ -116,10 +103,7 @@ create index idx_citas_fecha on public.citas_visuales (fecha_cita, estado);
 create index idx_reparaciones_estado on public.reparaciones (estado);
 create index idx_pedidos_estado on public.pedidos (estado, creado_en desc);
 
--- 3. Seguridad: Row Level Security --------------------------------------------
--- La clave publishable actúa con el rol "anon" (o "authenticated" con sesión).
--- Pueden LEER el catálogo activo y CREAR solicitudes, pero nunca leer,
--- modificar ni borrar datos personales de otros clientes.
+-- Seguridad: lectura del catálogo y registro de solicitudes
 alter table public.categorias     enable row level security;
 alter table public.productos      enable row level security;
 alter table public.citas_visuales enable row level security;
@@ -145,7 +129,7 @@ create policy "Pedidos: cualquier visitante puede solicitar"
 create policy "Suscriptores: cualquier visitante puede suscribirse"
     on public.suscriptores for insert to anon, authenticated with check (true);
 
--- Privilegios mínimos (principio de menor privilegio).
+-- Permisos mínimos
 revoke all on public.categorias, public.productos, public.citas_visuales,
               public.reparaciones, public.pedidos, public.suscriptores,
               public.catalogo_publico
@@ -160,7 +144,7 @@ grant insert (nombre_cliente, telefono, correo, items, total_soles, notas)
     on public.pedidos to anon, authenticated;
 grant insert (correo) on public.suscriptores to anon, authenticated;
 
--- 4. Comprobación de salud usada por la API (readiness probe) -----------------
+-- Verificación de conexión
 create or replace function public.estado_servicio()
 returns json
 language sql
@@ -174,6 +158,3 @@ $$;
 
 revoke all on function public.estado_servicio() from public;
 grant execute on function public.estado_servicio() to anon, authenticated;
-
-comment on view public.catalogo_publico is 'Catálogo activo en el formato JSON que consumen la API Jakarta EE y el frontend.';
-comment on function public.estado_servicio() is 'Verificación de conectividad para /api/health/ready.';
