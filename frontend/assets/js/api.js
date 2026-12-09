@@ -137,13 +137,50 @@
             return insertarEnSupabase(tipo, datos);
         }
         if (response.ok) {
-            return Object.assign({ ok: true, fuente: "api" }, await response.json().catch(() => ({})));
+            // Solo se confía en una respuesta real de la API ({"ok": true}). Un servidor estático
+            // (Live Server, GitHub Pages) podría responder 200 sin guardar nada.
+            const cuerpo = await response.json().catch(() => null);
+            if (cuerpo && cuerpo.ok === true) {
+                return Object.assign({ fuente: "api" }, cuerpo);
+            }
+            console.warn("[api] la respuesta no proviene de la API, se envía directo a Supabase.");
+            return insertarEnSupabase(tipo, datos);
         }
         if (apiNoDisponible(response.status)) {
             console.warn(`[api] respuesta ${response.status}, se envía directo a Supabase.`);
             return insertarEnSupabase(tipo, datos);
         }
         throw new ApiError(await leerError(response), response.status);
+    }
+
+    /** Consulta un pedido por su código de seguimiento. Devuelve null si no existe. */
+    async function getPedido(codigo) {
+        const limpio = String(codigo || "").trim().toUpperCase();
+        try {
+            const response = await conTiempoLimite(`${cfg.apiBase}/seguimiento/${encodeURIComponent(limpio)}`, {
+                headers: { Accept: "application/json" }
+            });
+            // La cabecera X-Instancia confirma que respondió la API (y no un servidor estático).
+            if (response.headers.get("X-Instancia")) {
+                if (response.status === 404) {
+                    return null;
+                }
+                if (response.ok) {
+                    return response.json();
+                }
+            }
+        } catch (error) {
+            console.warn("[api] seguimiento sin API, se consulta Supabase directamente.", error.message);
+        }
+        const response = await conTiempoLimite(`${cfg.supabaseUrl}/rest/v1/rpc/consultar_pedido`, {
+            method: "POST",
+            headers: supabaseHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ p_codigo: limpio })
+        });
+        if (!response.ok) {
+            throw new ApiError(await leerError(response), response.status);
+        }
+        return response.json();
     }
 
     async function getInfo() {
@@ -154,5 +191,5 @@
         return response.json();
     }
 
-    window.OpticaApi = { getProductos, enviar, getInfo, ApiError };
+    window.OpticaApi = { getProductos, enviar, getInfo, getPedido, ApiError };
 })();

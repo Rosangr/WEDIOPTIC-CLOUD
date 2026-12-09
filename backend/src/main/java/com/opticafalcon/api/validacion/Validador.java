@@ -22,6 +22,8 @@ public final class Validador {
 
     private static final Pattern CORREO = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private static final Pattern TELEFONO = Pattern.compile("^[0-9+ ()-]{6,20}$");
+    /** Código de seguimiento de pedidos: OF- y 8 caracteres sin letras ambiguas (I, O, 0, 1). */
+    public static final Pattern CODIGO_PEDIDO = Pattern.compile("^OF-[A-HJ-NP-Z2-9]{8}$");
     private static final int MAX_DIAS_ADELANTE = 180;
 
     /** Resultado de la validación: datos limpios o errores por campo. */
@@ -62,6 +64,7 @@ public final class Validador {
                 telefono(r, entrada);
                 correo(r, entrada);
                 texto(r, entrada, "notas", 0, 500, false);
+                codigoPedido(r, entrada);
                 items(r, entrada);
                 break;
             case "suscripciones":
@@ -139,6 +142,15 @@ public final class Validador {
             return;
         }
         r.datos.put(campo, v);
+    }
+
+    private static void codigoPedido(Resultado r, Map<String, Object> e) {
+        String v = cadena(e, "codigo_seguimiento").toUpperCase();
+        if (!CODIGO_PEDIDO.matcher(v).matches()) {
+            r.errores.put("codigo_seguimiento", "Código de seguimiento inválido.");
+            return;
+        }
+        r.datos.put("codigo_seguimiento", v);
     }
 
     /** Valida las líneas del pedido y recalcula el total en el servidor. */

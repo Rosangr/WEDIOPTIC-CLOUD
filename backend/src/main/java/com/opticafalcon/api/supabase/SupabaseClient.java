@@ -70,11 +70,16 @@ public final class SupabaseClient {
 
     /** Llama a una función RPC de PostgreSQL expuesta por PostgREST. */
     public String rpc(String funcion) {
+        return rpc(funcion, "{}");
+    }
+
+    /** Llama a una función RPC con argumentos JSON (ej. {"p_codigo":"OF-..."}). */
+    public String rpc(String funcion, String argumentosJson) {
         URI uri = construirUri("/rest/v1/rpc/" + validarIdentificador(funcion), null);
         return protegido("RPC " + funcion, true, () -> {
             HttpRequest request = base(uri)
                     .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString("{}"))
+                    .POST(HttpRequest.BodyPublishers.ofString(argumentosJson, StandardCharsets.UTF_8))
                     .build();
             return enviar(request);
         });

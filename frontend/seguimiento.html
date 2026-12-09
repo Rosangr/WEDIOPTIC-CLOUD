@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta el estado de tu pedido en Óptica Falcón.">
+    <title>Seguimiento de pedido | Óptica Falcón</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-page="seguimiento">
+    <main id="contenido" class="content-page">
+        <div class="container">
+            <header class="page-intro">
+                <span class="hero-eyebrow">Tu pedido</span>
+                <h1>Seguimiento de pedido</h1>
+                <p>Ingresa tu código de seguimiento para ver el estado de tu pedido y descargar tu comprobante.</p>
+            </header>
+            <div class="form-layout">
+                <section class="info-card">
+                    <h2>Buscar pedido</h2>
+                    <form class="tracking-search" id="trackingForm" novalidate>
+                        <label class="sr-only" for="trackingCode">Código de seguimiento</label>
+                        <input id="trackingCode" name="codigo" type="text" placeholder="OF-XXXXXXXX" maxlength="11" autocomplete="off" required>
+                        <button class="btn btn-primary" type="submit">Buscar</button>
+                    </form>
+                    <p class="form-status" id="trackingStatus" role="status" aria-live="polite"></p>
+                    <div id="historyBox" hidden>
+                        <h3 style="margin: 14px 0 10px; color: var(--emerald-900);">Pedidos hechos en este navegador</h3>
+                        <ul class="history-list" id="historyList"></ul>
+                    </div>
+                </section>
+                <section class="form-card tracking-card" id="trackingResult" hidden>
+                    <div class="tracking-head">
+                        <div>
+                            <span class="hero-eyebrow">Pedido</span>
+                            <h2 id="resultCode"></h2>
+                            <p id="resultMeta"></p>
+                        </div>
+                        <div class="hero-ctas no-print">
+                            <button class="btn btn-primary" type="button" id="downloadReceipt">Descargar comprobante (PDF)</button>
+                        </div>
+                    </div>
+                    <ol class="status-steps" id="statusSteps">
+                        <li data-estado="CREADO">Pedido recibido</li>
+                        <li data-estado="CONFIRMADO">Confirmado</li>
+                        <li data-estado="ENTREGADO">Entregado</li>
+                    </ol>
+                    <p class="status-cancelado" id="statusCancelled" hidden>Este pedido fue cancelado. Si tienes dudas, comunícate con la óptica.</p>
+                    <table class="order-table">
+                        <thead>
+                            <tr><th>Producto</th><th class="num">Cant.</th><th class="num">Subtotal</th></tr>
+                        </thead>
+                        <tbody id="resultItems"></tbody>
+                        <tfoot>
+                            <tr><th colspan="2">Total estimado</th><th class="num" id="resultTotal"></th></tr>
+                        </tfoot>
+                    </table>
+                    <p class="form-note" id="resultSource"></p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/carrito.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+    <script src="assets/js/comprobante.js" defer></script>
+    <script src="assets/js/seguimiento.js" defer></script>
+</body>
+</html>

@@ -97,6 +97,7 @@
                     <div class="footer-col">
                         <h4>Atención al cliente</h4>
                         <ul>
+                            <li><a href="${href("seguimiento.html")}">Seguimiento de pedido</a></li>
                             <li><a href="${href("contacto.html")}">Sucursal y horarios</a></li>
                             <li><a href="${href("nosotros.html")}">Sobre Óptica Falcón</a></li>
                             <li><a href="${href("cuenta.html")}">Mi cuenta</a></li>
@@ -201,7 +202,8 @@
         reparacion: "Solicita la revisión de tus gafas en Servicios → Reparación de gafas.",
         pagos: "Aceptamos tarjetas Visa, Mastercard, American Express, Diners y billeteras como Yape y Plin.",
         ubicacion: "Estamos en Av. Lindbergh Mz. L lote 26, Villa Alejandro, Lima. Mira el mapa en Contacto.",
-        cupones: "Revisa los cupones vigentes en el pie de página → Cupones vigentes."
+        cupones: "Revisa los cupones vigentes en el pie de página → Cupones vigentes.",
+        pedido: "Consulta el estado de tu pedido con tu código en el pie de página → Seguimiento de pedido."
     };
 
     function setChat(open) {
@@ -232,7 +234,7 @@
         mensaje(texto, "user");
         const clave = Object.keys(respuestas).find((k) => normalizar(texto).includes(k));
         mensaje(clave ? respuestas[clave]
-            : "Gracias por escribirnos. Prueba con: horarios, cita, precios, reparacion, pagos o ubicacion.", "bot");
+            : "Gracias por escribirnos. Prueba con: horarios, cita, precios, pedido, reparacion, pagos o ubicacion.", "bot");
         userInput.value = "";
         suggestions.style.display = "none";
     }

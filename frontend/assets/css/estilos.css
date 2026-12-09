@@ -1868,3 +1868,182 @@ body > main {
 .auth-aside .hero-eyebrow {
     align-self: flex-start;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+/* Pedido registrado y seguimiento */
+.order-done .hero-eyebrow,
+.tracking-card .hero-eyebrow {
+    justify-self: start;
+    background: var(--emerald-100);
+    color: var(--emerald-800);
+}
+
+.tracking-code {
+    justify-self: start;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--emerald-800);
+    color: var(--white);
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.tracking-search {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tracking-search input {
+    flex: 1;
+    min-width: 200px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tracking-card {
+    display: grid;
+    gap: 18px;
+}
+
+.tracking-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.tracking-head h2 {
+    color: var(--emerald-900);
+}
+
+.tracking-head p {
+    color: var(--ink-600);
+    font-size: 14px;
+}
+
+.status-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    list-style: none;
+    counter-reset: paso;
+}
+
+.status-steps li {
+    counter-increment: paso;
+    position: relative;
+    padding: 14px 12px 12px;
+    border-radius: var(--radius-md);
+    background: var(--ivory-50);
+    border: 1px solid var(--border);
+    color: var(--ink-600);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.status-steps li::before {
+    content: counter(paso);
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--white);
+}
+
+.status-steps li.is-done {
+    background: var(--emerald-100);
+    border-color: var(--emerald-600);
+    color: var(--emerald-900);
+}
+
+.status-steps li.is-done::before {
+    content: "✓";
+    background: var(--emerald-600);
+}
+
+.status-cancelado {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: #FDECE8;
+    color: #A12F20;
+    font-weight: 700;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.order-table th,
+.order-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.order-table th {
+    color: var(--emerald-900);
+    background: var(--emerald-100);
+}
+
+.order-table td.num,
+.order-table th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.history-list {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+}
+
+.history-list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    font-size: 14px;
+}
+
+.history-list a:hover {
+    border-color: var(--emerald-600);
+}
+
+.history-list strong {
+    white-space: nowrap;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: var(--emerald-800);
+}
+
+@media print {
+    .promo-strip, .site-header, .site-footer, #chatButton, #chatContainer, .tracking-search, .no-print, .page-intro {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .status-steps {
+        grid-template-columns: 1fr;
+    }
+}

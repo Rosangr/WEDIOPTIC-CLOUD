@@ -38,6 +38,21 @@
         }
     }
 
+    /** Muestra el código, abre el seguimiento en otra pestaña y ofrece descargar el comprobante. */
+    function mostrarPedidoRegistrado(form, pedido) {
+        const url = `seguimiento.html?codigo=${encodeURIComponent(pedido.codigo)}`;
+        const caja = document.getElementById("pedidoRegistrado");
+        if (caja) {
+            caja.hidden = false;
+            document.getElementById("pedidoCodigo").textContent = pedido.codigo;
+            document.getElementById("pedidoSeguimiento").href = url;
+            document.getElementById("pedidoComprobante").onclick = () => window.OpticaPedidos.descargar(pedido);
+            form.hidden = true;
+            caja.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        window.open(url, "_blank", "noopener");
+    }
+
     document.querySelectorAll("input[type='date'][data-min-hoy]").forEach((input) => {
         input.min = hoyISO(Number(input.dataset.minHoy) || 0);
         input.max = hoyISO(180);
@@ -70,6 +85,7 @@
                     precio_soles: Number(i.precio_soles)
                 }));
                 datos.total_soles = Number(window.OpticaCart.total().toFixed(2));
+                datos.codigo_seguimiento = window.OpticaPedidos.generarCodigo();
             }
 
             boton.disabled = true;
@@ -77,11 +93,21 @@
             pintarEstado(estado, "Enviando tu solicitud...", null);
             try {
                 const resultado = await window.OpticaApi.enviar(tipo, datos);
-                const codigo = resultado.id ? ` Código de seguimiento: #${resultado.id}.` : "";
-                pintarEstado(estado, mensajesExito[tipo] + codigo, "success");
+                pintarEstado(estado, mensajesExito[tipo], "success");
                 form.reset();
                 if (tipo === "pedidos") {
+                    const pedido = {
+                        codigo: datos.codigo_seguimiento,
+                        estado: "CREADO",
+                        nombre_cliente: datos.nombre_cliente,
+                        items: datos.items,
+                        total_soles: resultado.total_soles != null ? Number(resultado.total_soles) : datos.total_soles,
+                        notas: datos.notas || null,
+                        creado_en: new Date().toISOString()
+                    };
+                    window.OpticaPedidos.guardarEnHistorial(pedido);
                     window.OpticaCart.clear();
+                    mostrarPedidoRegistrado(form, pedido);
                 }
                 form.dispatchEvent(new CustomEvent("enviado", { detail: resultado }));
             } catch (error) {

@@ -158,3 +158,4 @@ $$;
 
 revoke all on function public.estado_servicio() from public;
 grant execute on function public.estado_servicio() to anon, authenticated;
+

@@ -24,6 +24,17 @@
                         <li><a href="catalogo.html">Seguir comprando</a></li>
                     </ul>
                 </section>
+                <section class="form-card order-done" id="pedidoRegistrado" hidden>
+                    <span class="hero-eyebrow">Pedido registrado</span>
+                    <h2>¡Gracias por tu pedido!</h2>
+                    <p>Guarda tu código de seguimiento. Con él puedes ver el estado de tu pedido en cualquier momento.</p>
+                    <p class="tracking-code" id="pedidoCodigo"></p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-emerald" id="pedidoSeguimiento" href="seguimiento.html" target="_blank" rel="noopener">Ver seguimiento</a>
+                        <button class="btn btn-secondary" type="button" id="pedidoComprobante">Descargar comprobante (PDF)</button>
+                    </div>
+                    <p class="form-note">Te contactaremos para confirmar stock, pago y entrega.</p>
+                </section>
                 <form class="form-card" data-tipo="pedidos" novalidate>
                     <h2>Datos de contacto</h2>
                     <div class="form-grid">
@@ -56,6 +67,8 @@
     <script src="assets/js/api.js" defer></script>
     <script src="assets/js/carrito.js" defer></script>
     <script src="assets/js/layout.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+    <script src="assets/js/comprobante.js" defer></script>
     <script src="assets/js/formularios.js" defer></script>
     <script src="assets/js/pedido.js" defer></script>
 </body>

@@ -91,7 +91,12 @@ public class SolicitudResource {
         }
 
         ctx.metricas().registrarSolicitud(tipo);
-        return Respuestas.json(Response.Status.CREATED, Json.objeto("ok", true, "mensaje", MENSAJES.get(tipo)));
+        Map<String, Object> respuesta = Json.objeto("ok", true, "mensaje", MENSAJES.get(tipo));
+        if ("pedidos".equals(tipo)) {
+            respuesta.put("codigo", resultado.datos().get("codigo_seguimiento"));
+            respuesta.put("total_soles", resultado.datos().get("total_soles"));
+        }
+        return Respuestas.json(Response.Status.CREATED, respuesta);
     }
 
     private static Response noDisponible() {
