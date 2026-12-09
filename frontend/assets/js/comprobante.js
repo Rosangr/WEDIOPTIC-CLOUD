@@ -12,6 +12,19 @@
         CANCELADO: "Cancelado"
     };
 
+    const textosPago = {
+        CREDITO: "Pagado con tarjeta de crédito",
+        DEBITO: "Pagado con tarjeta de débito",
+        YAPE: "Pagado con Yape",
+        EFECTIVO: "Pago en efectivo pendiente (al recoger o recibir el pedido)"
+    };
+
+    /** Texto del pago, ej. "Pagado con tarjeta de crédito: Visa •••• 4242". */
+    function describirPago(pedido) {
+        const base = textosPago[pedido.metodo_pago] || "Pago por coordinar con la óptica";
+        return pedido.pago_detalle && pedido.metodo_pago !== "EFECTIVO" ? `${base}: ${pedido.pago_detalle}` : base;
+    }
+
     function generarCodigo() {
         const bytes = new Uint8Array(8);
         window.crypto.getRandomValues(bytes);
@@ -114,8 +127,14 @@
         doc.text("Total estimado", 128, y, { align: "right" });
         doc.text(precio(pedido.total_soles), 194, y, { align: "right" });
 
+        y += 12;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.setTextColor(20, 33, 31);
+        doc.text(doc.splitTextToSize(`Pago: ${describirPago(pedido).replace(/•/g, "*")}`, 178), 16, y);
+
         if (pedido.notas) {
-            y += 12;
+            y += 8;
             doc.setFont("helvetica", "normal");
             doc.setFontSize(10);
             doc.setTextColor(...gris);
@@ -125,12 +144,13 @@
         doc.setFontSize(9);
         doc.setTextColor(...gris);
         doc.text([
-            "Este documento es un comprobante de solicitud de pedido y no reemplaza a una boleta o factura electrónica.",
+            "Este documento es un comprobante de pedido y no reemplaza a una boleta o factura electrónica.",
+            "Pago de demostración: no se realizó ningún cargo real.",
             "La óptica confirmará stock, pago y entrega. Consulta el estado en la página Seguimiento de pedido con tu código."
         ], 16, 275);
 
         doc.save(`comprobante-${pedido.codigo}.pdf`);
     }
 
-    window.OpticaPedidos = { generarCodigo, historial, guardarEnHistorial, descargar, estados, fecha };
+    window.OpticaPedidos = { generarCodigo, historial, guardarEnHistorial, descargar, describirPago, estados, fecha };
 })();

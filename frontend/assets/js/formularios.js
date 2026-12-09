@@ -45,6 +45,12 @@
         if (caja) {
             caja.hidden = false;
             document.getElementById("pedidoCodigo").textContent = pedido.codigo;
+            const pagado = pedido.estado_pago === "PAGADO";
+            document.getElementById("pedidoEtiqueta").textContent = pagado ? "Pago exitoso" : "Pedido registrado";
+            document.getElementById("pedidoTitulo").textContent = pagado
+                ? `¡Pago exitoso! Gracias por tu compra`
+                : "¡Pedido registrado! Gracias por tu compra";
+            document.getElementById("pedidoPago").textContent = window.OpticaPedidos.describirPago(pedido);
             document.getElementById("pedidoSeguimiento").href = url;
             document.getElementById("pedidoComprobante").onclick = () => window.OpticaPedidos.descargar(pedido);
             form.hidden = true;
@@ -86,12 +92,29 @@
                 }));
                 datos.total_soles = Number(window.OpticaCart.total().toFixed(2));
                 datos.codigo_seguimiento = window.OpticaPedidos.generarCodigo();
+
+                const pago = window.OpticaPago.validar();
+                if (!pago.ok) {
+                    pintarEstado(estado, pago.mensaje, "error");
+                    return;
+                }
+                Object.assign(datos, pago.datos);
+                if (datos.pago_detalle == null) {
+                    delete datos.pago_detalle;
+                }
             }
 
             boton.disabled = true;
             boton.textContent = "Enviando...";
             pintarEstado(estado, "Enviando tu solicitud...", null);
             try {
+                if (tipo === "pedidos") {
+                    boton.textContent = "Procesando pago...";
+                    pintarEstado(estado, datos.metodo_pago === "EFECTIVO" ? "Registrando tu pedido..."
+                        : datos.metodo_pago === "YAPE" ? `Cobrando ${window.OpticaCart.formatPrice(datos.total_soles)} de tu Yape...`
+                        : "Procesando tu pago, no cierres esta página...", null);
+                    await window.OpticaPago.procesar(datos);
+                }
                 const resultado = await window.OpticaApi.enviar(tipo, datos);
                 pintarEstado(estado, mensajesExito[tipo], "success");
                 form.reset();
@@ -103,10 +126,14 @@
                         items: datos.items,
                         total_soles: resultado.total_soles != null ? Number(resultado.total_soles) : datos.total_soles,
                         notas: datos.notas || null,
+                        metodo_pago: datos.metodo_pago,
+                        pago_detalle: datos.pago_detalle || null,
+                        estado_pago: datos.estado_pago,
                         creado_en: new Date().toISOString()
                     };
                     window.OpticaPedidos.guardarEnHistorial(pedido);
                     window.OpticaCart.clear();
+                    window.OpticaPago.limpiar();
                     mostrarPedidoRegistrado(form, pedido);
                 }
                 form.dispatchEvent(new CustomEvent("enviado", { detail: resultado }));
@@ -117,6 +144,9 @@
             } finally {
                 boton.disabled = false;
                 boton.textContent = textoBoton;
+                if (tipo === "pedidos" && window.OpticaPago) {
+                    window.OpticaPago.actualizarBoton();
+                }
             }
         });
     });

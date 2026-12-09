@@ -65,6 +65,7 @@ public final class Validador {
                 correo(r, entrada);
                 texto(r, entrada, "notas", 0, 500, false);
                 codigoPedido(r, entrada);
+                pago(r, entrada);
                 items(r, entrada);
                 break;
             case "suscripciones":
@@ -142,6 +143,28 @@ public final class Validador {
             return;
         }
         r.datos.put(campo, v);
+    }
+
+    /**
+     * Método de pago. Nunca se aceptan números de tarjeta: el detalle solo puede llevar
+     * la marca y como máximo 4 dígitos seguidos (ej. "Visa •••• 4242").
+     */
+    private static void pago(Resultado r, Map<String, Object> e) {
+        String metodo = cadena(e, "metodo_pago").toUpperCase();
+        if (!Set.of("CREDITO", "DEBITO", "YAPE", "EFECTIVO").contains(metodo)) {
+            r.errores.put("metodo_pago", "Elige un método de pago válido.");
+            return;
+        }
+        String detalle = cadena(e, "pago_detalle");
+        if (detalle.length() > 40 || Pattern.compile("[0-9]{5,}").matcher(detalle).find()) {
+            r.errores.put("pago_detalle", "Detalle de pago no permitido.");
+            return;
+        }
+        r.datos.put("metodo_pago", metodo);
+        if (!detalle.isEmpty() && !"EFECTIVO".equals(metodo)) {
+            r.datos.put("pago_detalle", detalle);
+        }
+        r.datos.put("estado_pago", "EFECTIVO".equals(metodo) ? "PENDIENTE" : "PAGADO");
     }
 
     private static void codigoPedido(Resultado r, Map<String, Object> e) {

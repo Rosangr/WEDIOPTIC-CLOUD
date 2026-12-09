@@ -48,6 +48,8 @@
             return tr;
         });
         document.getElementById("resultItems").replaceChildren(...filas);
+        document.getElementById("resultPago").textContent = window.OpticaPedidos.describirPago(pedido);
+        document.getElementById("resultPago").classList.toggle("is-pending", pedido.estado_pago !== "PAGADO");
         document.getElementById("resultTotal").textContent = window.OpticaCart.formatPrice(Number(pedido.total_soles));
         document.getElementById("resultSource").textContent = desdeHistorial
             ? "Sin conexión con la base de datos: se muestra la copia guardada en este navegador; el estado podría no estar actualizado."

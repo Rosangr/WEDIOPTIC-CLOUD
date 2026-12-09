@@ -152,6 +152,34 @@
     document.body.insertAdjacentHTML("afterbegin", header);
     document.body.insertAdjacentHTML("beforeend", footer + cartDrawer + chat);
 
+    /* ---------- Usuario con sesión iniciada (Supabase la guarda en el navegador) ---------- */
+    function usuarioGuardado() {
+        try {
+            const ref = new URL(window.OPTICA_CONFIG.supabaseUrl).hostname.split(".")[0];
+            const sesion = JSON.parse(window.localStorage.getItem(`sb-${ref}-auth-token`) || "null");
+            return sesion && sesion.user && sesion.user.email_confirmed_at ? sesion.user : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function pintarUsuario() {
+        const enlace = document.getElementById("accountLink");
+        const usuario = usuarioGuardado();
+        const nombre = usuario && usuario.user_metadata && usuario.user_metadata.nombre
+            ? String(usuario.user_metadata.nombre).split(" ")[0]
+            : "";
+        enlace.textContent = usuario ? `👤 ${nombre || "Mi cuenta"}` : "Mi cuenta";
+        enlace.classList.toggle("is-logged", Boolean(usuario));
+        enlace.title = usuario ? `Sesión iniciada: ${usuario.email}` : "Iniciar sesión o crear cuenta";
+    }
+
+    pintarUsuario();
+    window.addEventListener("storage", (event) => {
+        if (!event.key || event.key.includes("auth-token")) pintarUsuario();
+    });
+    window.OpticaLayout = { pintarUsuario };
+
     /* ---------- Carrito ---------- */
     window.OpticaCart.bind();
 

@@ -38,6 +38,8 @@
         auth: { persistSession: true, autoRefreshToken: true }
     });
 
+    const bienvenida = new URLSearchParams(window.location.search).get("bienvenida") === "1";
+
     function pintarSesion(user) {
         const conectado = Boolean(user);
         session.hidden = !conectado;
@@ -46,7 +48,9 @@
         registroForm.hidden = conectado || tabLogin.getAttribute("aria-selected") === "true";
         if (conectado) {
             const nombre = (user.user_metadata && user.user_metadata.nombre) || "";
-            document.getElementById("sessionGreeting").textContent = nombre ? `Hola, ${nombre}` : "¡Hola!";
+            document.getElementById("sessionGreeting").textContent = bienvenida
+                ? `¡Bienvenido${nombre ? ", " + nombre : ""}! Tu correo fue confirmado`
+                : (nombre ? `Hola, ${nombre}` : "¡Hola!");
             document.getElementById("sessionEmail").textContent = `Sesión iniciada como ${user.email}`;
         }
     }
@@ -58,6 +62,15 @@
         if (/already registered/i.test(mensaje)) return "Ese correo ya tiene una cuenta. Inicia sesión.";
         if (/password/i.test(mensaje)) return "La contraseña no cumple los requisitos mínimos.";
         return "No se pudo completar la operación. Inténtalo nuevamente.";
+    }
+
+    // Error al volver desde el enlace del correo (vencido o ya usado)
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    if (hash.get("error")) {
+        estado(hash.get("error_code") === "otp_expired"
+            ? "El enlace de confirmación venció o ya fue usado. Inicia sesión; si no puedes, crea la cuenta otra vez para recibir un enlace nuevo."
+            : "No se pudo confirmar la cuenta. Inténtalo nuevamente.", "error");
+        history.replaceState(null, "", window.location.pathname);
     }
 
     tabLogin.addEventListener("click", () => mostrarTab(false));
@@ -92,7 +105,11 @@
         const { data, error } = await client.auth.signUp({
             email: registroForm.email.value.trim(),
             password: registroForm.password.value,
-            options: { data: { nombre: registroForm.nombre.value.trim() } }
+            options: {
+                data: { nombre: registroForm.nombre.value.trim() },
+                // El enlace del correo de confirmación vuelve a esta página con la sesión iniciada
+                emailRedirectTo: new URL("cuenta.html?bienvenida=1", window.location.href).href
+            }
         });
         boton.disabled = false;
         if (error) {
@@ -100,11 +117,20 @@
             estado(traducir(error), "error");
             return;
         }
+        // Supabase no revela si el correo ya existe: devuelve un usuario sin identidades
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            mostrarTab(false);
+            estado("Ese correo ya tiene una cuenta. Inicia sesión.", "error");
+            return;
+        }
+        const correo = registroForm.email.value.trim();
         registroForm.reset();
-        estado(data.session
-            ? "¡Cuenta creada! Ya iniciaste sesión."
-            : "¡Cuenta creada! Revisa tu correo para confirmarla y luego inicia sesión.", "success");
-        if (!data.session) mostrarTab(false);
+        if (data.session) {
+            // La confirmación por correo está desactivada: la sesión ya está iniciada
+            window.location.assign("cuenta.html?bienvenida=1");
+            return;
+        }
+        window.location.assign(`confirmar-correo.html?email=${encodeURIComponent(correo)}`);
     });
 
     document.getElementById("logoutButton").addEventListener("click", async () => {
@@ -112,6 +138,9 @@
         estado("Cerraste sesión.", "success");
     });
 
-    client.auth.onAuthStateChange((_evento, sesion) => pintarSesion(sesion ? sesion.user : null));
+    client.auth.onAuthStateChange((_evento, sesion) => {
+        pintarSesion(sesion ? sesion.user : null);
+        setTimeout(() => window.OpticaLayout && window.OpticaLayout.pintarUsuario(), 0);
+    });
     client.auth.getSession().then(({ data }) => pintarSesion(data.session ? data.session.user : null));
 })();

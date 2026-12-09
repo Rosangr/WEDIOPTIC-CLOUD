@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Envía tu pedido a Óptica Falcón.">
+    <meta name="description" content="Envía y paga tu pedido en Óptica Falcón.">
     <title>Solicitar pedido | Óptica Falcón</title>
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/estilos.css">
@@ -13,8 +13,8 @@
         <div class="container">
             <header class="page-intro">
                 <span class="hero-eyebrow">Tu pedido</span>
-                <h1>Solicita tu pedido</h1>
-                <p>Revisa tu carrito y déjanos tus datos. Confirmamos stock, pago y entrega por teléfono o correo.</p>
+                <h1>Finaliza tu pedido</h1>
+                <p>Revisa tu carrito, déjanos tus datos y elige cómo quieres pagar.</p>
             </header>
             <div class="form-layout">
                 <section class="info-card">
@@ -25,18 +25,20 @@
                     </ul>
                 </section>
                 <section class="form-card order-done" id="pedidoRegistrado" hidden>
-                    <span class="hero-eyebrow">Pedido registrado</span>
-                    <h2>¡Gracias por tu pedido!</h2>
+                    <div class="pay-success-icon" aria-hidden="true">✓</div>
+                    <span class="hero-eyebrow" id="pedidoEtiqueta">Pago exitoso</span>
+                    <h2 id="pedidoTitulo">¡Pago exitoso!</h2>
+                    <p id="pedidoPago"></p>
                     <p>Guarda tu código de seguimiento. Con él puedes ver el estado de tu pedido en cualquier momento.</p>
                     <p class="tracking-code" id="pedidoCodigo"></p>
                     <div class="hero-ctas">
-                        <a class="btn btn-emerald" id="pedidoSeguimiento" href="seguimiento.html" target="_blank" rel="noopener">Ver seguimiento</a>
+                        <a class="btn btn-emerald" id="pedidoSeguimiento" href="seguimiento.html" target="_blank" rel="noopener">Pulse aquí para ver el seguimiento de su compra</a>
                         <button class="btn btn-secondary" type="button" id="pedidoComprobante">Descargar comprobante (PDF)</button>
                     </div>
-                    <p class="form-note">Te contactaremos para confirmar stock, pago y entrega.</p>
+                    <p class="form-note">Te contactaremos para coordinar la entrega.</p>
                 </section>
                 <form class="form-card" data-tipo="pedidos" novalidate>
-                    <h2>Datos de contacto</h2>
+                    <h2>1. Datos de contacto</h2>
                     <div class="form-grid">
                         <div class="form-field form-field-full">
                             <label for="pedNombre">Nombre completo</label>
@@ -55,9 +57,91 @@
                             <textarea id="pedNotas" name="notas" maxlength="500" placeholder="Dirección de entrega, medida de tus lunas, etc."></textarea>
                         </div>
                     </div>
-                    <button class="btn btn-primary" type="submit">Enviar pedido</button>
+
+                    <h2>2. Método de pago</h2>
+                    <div class="pay-options" role="radiogroup" aria-label="Método de pago">
+                        <label class="pay-option">
+                            <input type="radio" name="metodo_pago" value="CREDITO" required>
+                            <img src="assets/img/pagos/tarjetas.png" alt="">
+                            <span>Tarjeta de crédito</span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="metodo_pago" value="DEBITO">
+                            <img src="assets/img/pagos/tarjetas.png" alt="">
+                            <span>Tarjeta de débito</span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="metodo_pago" value="YAPE">
+                            <img src="assets/img/pagos/yape.png" alt="" class="pay-logo-square">
+                            <span>Yape</span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="metodo_pago" value="EFECTIVO">
+                            <img src="assets/img/pagos/efectivo.svg" alt="" class="pay-logo-square">
+                            <span>Efectivo</span>
+                        </label>
+                    </div>
+
+                    <!-- Los campos de pago no tienen "name": nunca se envían ni se guardan -->
+                    <div class="pay-panel" id="panelTarjeta" hidden>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label for="tarjetaNumero">Número de tarjeta</label>
+                                <div class="card-input">
+                                    <input id="tarjetaNumero" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23">
+                                    <img id="tarjetaMarca" src="" alt="" hidden>
+                                </div>
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label for="tarjetaTitular">Nombre del titular</label>
+                                <input id="tarjetaTitular" type="text" autocomplete="cc-name" placeholder="Como aparece en la tarjeta" maxlength="60">
+                            </div>
+                            <div class="form-field">
+                                <label for="tarjetaVence">Fecha de vencimiento</label>
+                                <input id="tarjetaVence" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-field">
+                                <label for="tarjetaCvv">Código de seguridad (CVV)</label>
+                                <input id="tarjetaCvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                        <p class="form-note">🔒 Los datos de tu tarjeta solo se validan en tu navegador: no se envían ni se guardan. Solo registramos la marca y los 4 últimos dígitos.</p>
+                    </div>
+
+                    <div class="pay-panel yape-panel" id="panelYape" hidden>
+                        <div class="yape-head">
+                            <img src="assets/img/pagos/yape.png" alt="Yape">
+                            <div>
+                                <p><strong>Paga con tu Yape</strong></p>
+                                <p class="form-note">Se cobrará <strong class="yape-monto" data-total>S/ 0.00</strong> de tu cuenta Yape.</p>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="yapeCelular">Número de celular de tu Yape</label>
+                            <input id="yapeCelular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9XX XXX XXX" maxlength="11">
+                        </div>
+                        <div class="form-field">
+                            <label>Código de aprobación</label>
+                            <div class="otp" id="yapeCodigo" role="group" aria-label="Código de aprobación de Yape">
+                                <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1" autocomplete="one-time-code">
+                                <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+                                <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+                                <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+                                <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+                                <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+                            </div>
+                            <p class="form-note">Encuéntralo en tu app Yape, en el menú <strong>«Código de aprobación»</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="pay-panel" id="panelEfectivo" hidden>
+                        <p><strong>Pagas en efectivo</strong> al recoger tu pedido en tienda (Av. Lindbergh Mz. L lote 26, Villa Alejandro) o al recibirlo en tu domicilio.</p>
+                        <p class="form-note">Tu pedido quedará con pago pendiente hasta la entrega.</p>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit" id="botonPagar">Confirmar pedido</button>
                     <p class="form-status" role="status" aria-live="polite"></p>
-                    <p class="form-note">No se realiza ningún cobro en línea. El pago se coordina con la óptica.</p>
+                    <p class="form-note">Pago de demostración: no se realiza ningún cargo real a tu tarjeta ni a tu cuenta Yape.</p>
                 </form>
             </div>
         </div>
@@ -69,6 +153,7 @@
     <script src="assets/js/layout.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
     <script src="assets/js/comprobante.js" defer></script>
+    <script src="assets/js/pago.js" defer></script>
     <script src="assets/js/formularios.js" defer></script>
     <script src="assets/js/pedido.js" defer></script>
 </body>
