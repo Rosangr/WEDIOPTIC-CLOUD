@@ -11,7 +11,7 @@
 
     const lineas = { HOMBRE: "Hombres", MUJER: "Mujeres", KIDS: "Niños", TODOS: "Todos los productos" };
     const categoriaInicial = params.get("categoria") || "";
-    // Sin línea elegida: Catálogo general (UNISEX). Con ?categoria= sin línea: se busca en todas las líneas.
+    // Sin línea elegida: Catálogo general con todos los productos.
     const segmento = Object.prototype.hasOwnProperty.call(lineas, params.get("segmento"))
         ? params.get("segmento")
         : (categoriaInicial ? "TODOS" : "");
@@ -24,11 +24,11 @@
     });
 
     const textos = {
-        "": ["Catálogo general", "Limpiadores, lentes de contacto, monturas unisex y accesorios."],
-        HOMBRE: ["Colección Hombres", "Monturas, gafas de sol, lentes de contacto y cuidado para él."],
-        MUJER: ["Colección Mujeres", "Monturas, gafas de sol, lentes de contacto y cuidado para ella."],
+        "": ["Catálogo general", "Todos nuestros productos de las líneas Hombres, Mujeres y Niños."],
+        HOMBRE: ["Colección Hombres", "Monturas, lentes de contacto y productos de limpieza para él."],
+        MUJER: ["Colección Mujeres", "Monturas, lentes de contacto y productos de limpieza para ella."],
         KIDS: ["Colección Niños", "Lentes resistentes, flexibles y divertidos para los más pequeños."],
-        TODOS: ["Todos los productos", "Las cuatro líneas de Óptica Falcón en un solo lugar."]
+        TODOS: ["Catálogo general", "Todos nuestros productos de las líneas Hombres, Mujeres y Niños."]
     };
     if (categoriaInicial && !params.get("segmento")) {
         textos.TODOS = [categoriaInicial, "Productos de esta categoría en todas nuestras líneas."];
@@ -37,14 +37,16 @@
     document.getElementById("catalogDescription").textContent = textos[segmento][1];
     document.title = `${textos[segmento][0]} | Óptica Falcón`;
 
+    function enLinea(p) {
+        return !segmento || segmento === "TODOS" || String(p.segmento || "").toUpperCase() === segmento;
+    }
+
     function render() {
         const query = search.value.trim().toLocaleLowerCase("es");
         const categoria = categoryFilter.value;
         const visibles = productos.filter((p) => {
             const texto = `${p.nombre} ${p.descripcion || ""}`.toLocaleLowerCase("es");
-            const seg = String(p.segmento || "UNISEX").toUpperCase();
-            const enLinea = segmento === "TODOS" || seg === (segmento || "UNISEX");
-            return enLinea
+            return enLinea(p)
                 && texto.includes(query)
                 && (!categoria || p.categoria === categoria);
         });
@@ -62,7 +64,7 @@
                 console.error(error);
             })));
         }
-        const total = productos.filter((p) => segmento === "TODOS" || String(p.segmento || "UNISEX").toUpperCase() === (segmento || "UNISEX")).length;
+        const total = productos.filter(enLinea).length;
         status.textContent = `${visibles.length} de ${total} productos`;
     }
 
@@ -73,7 +75,7 @@
             .then((resultado) => {
                 productos = resultado.items;
                 window.OpticaProductos.pintarFuente(fuente, resultado);
-                const enVista = productos.filter((p) => segmento === "TODOS" || String(p.segmento || "UNISEX").toUpperCase() === (segmento || "UNISEX"));
+                const enVista = productos.filter(enLinea);
                 const categorias = [...new Set(enVista.map((p) => p.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
                 categoryFilter.replaceChildren(new Option("Todas las categorías", ""), ...categorias.map((c) => new Option(c, c)));
                 if (categorias.includes(categoriaInicial)) {

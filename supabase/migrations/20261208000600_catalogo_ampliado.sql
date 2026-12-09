@@ -1,4 +1,4 @@
-﻿-- Óptica Falcón — Catálogo ampliado: 16 productos por sección (Hombres, Mujeres, Niños y Catálogo general)
+-- Óptica Falcón — Catálogo ampliado: productos con fotos de Hombres, Mujeres y Niños
 
 insert into public.categorias (nombre) values
     ('Monturas'),
@@ -9,86 +9,58 @@ insert into public.categorias (nombre) values
     ('Accesorios')
 on conflict (nombre) do nothing;
 
--- Reemplaza el catálogo anterior
+-- Reemplaza el catálogo anterior (los pedidos guardan sus productos en jsonb, no se ven afectados)
 delete from public.productos;
 
 insert into public.productos (id, nombre, descripcion, categoria_id, segmento, precio_soles, stock, imagen_url)
 overriding system value
 select v.id, v.nombre, v.descripcion, c.id, v.segmento, v.precio_soles, v.stock, v.imagen_url
 from (values
-    (1, 'Montura Rectangular Ejecutiva Negra', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 149.90, 18, ''),
-    (2, 'Montura Cuadrada Urban Carey', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 159.90, 14, ''),
-    (3, 'Montura Aviador Óptico Plata', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 189.90, 12, ''),
-    (4, 'Montura Browline Clásica', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 169.90, 10, ''),
-    (5, 'Montura Wayfarer Azul Noche', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 139.90, 16, ''),
-    (6, 'Montura Hexagonal Titanio', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 219.90, 8, ''),
-    (7, 'Montura Redonda Metálica Dorada', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 179.90, 11, ''),
-    (8, 'Montura Deportiva TR90 Grafito', 'Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.', 'Monturas', 'HOMBRE', 129.90, 20, ''),
-    (9, 'Gafas de Sol Aviador Polarizado', 'Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.', 'Lentes de sol', 'HOMBRE', 249.90, 9, ''),
-    (10, 'Gafas de Sol Wayfarer Negro Mate', 'Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.', 'Lentes de sol', 'HOMBRE', 199.90, 15, ''),
-    (11, 'Gafas de Sol Deportivas Espejadas', 'Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.', 'Lentes de sol', 'HOMBRE', 229.90, 10, ''),
-    (12, 'Gafas de Sol Clubmaster Carey', 'Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.', 'Lentes de sol', 'HOMBRE', 219.90, 7, ''),
-    (13, 'Lentes de Descanso Filtro Azul Hombre', 'Montura ligera para reducir la fatiga visual durante el trabajo frente a pantallas.', 'Lentes de descanso', 'HOMBRE', 119.90, 22, ''),
-    (14, 'Lentes de Contacto Mensuales HD (6 u.)', 'Lentes de contacto cómodos y fáciles de adaptar a tu rutina visual.', 'Lentes de contacto', 'HOMBRE', 99.90, 30, ''),
-    (15, 'Lentes de Contacto Tóricos para Astigmatismo (6 u.)', 'Lentes de contacto cómodos y fáciles de adaptar a tu rutina visual.', 'Lentes de contacto', 'HOMBRE', 139.90, 18, ''),
-    (16, 'Spray Limpiador Antiempañante 60 ml', 'Producto práctico para cuidar tus lentes y mantener una visión clara todos los días.', 'Limpieza y cuidado', 'HOMBRE', 29.90, 40, ''),
-    (17, 'Montura Cat-Eye Rosa Nude', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 159.90, 15, ''),
-    (18, 'Montura Cat-Eye Carey Miel', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 169.90, 12, ''),
-    (19, 'Montura Redonda Acetato Lila', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 149.90, 14, ''),
-    (20, 'Montura Oversize Cuadrada Burdeos', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 179.90, 9, ''),
-    (21, 'Montura Metálica Ovalada Oro Rosa', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 189.90, 10, ''),
-    (22, 'Montura Mariposa Transparente', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 169.90, 11, ''),
-    (23, 'Montura Geométrica Dorada', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 199.90, 8, ''),
-    (24, 'Montura Rectangular Bicolor Negro y Fucsia', 'Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.', 'Monturas', 'MUJER', 159.90, 13, ''),
-    (25, 'Gafas de Sol Cat-Eye Negro Degradado', 'Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.', 'Lentes de sol', 'MUJER', 229.90, 10, ''),
-    (26, 'Gafas de Sol Oversize Mariposa Marrón', 'Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.', 'Lentes de sol', 'MUJER', 239.90, 8, ''),
-    (27, 'Gafas de Sol Redondas Lente Rosado', 'Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.', 'Lentes de sol', 'MUJER', 199.90, 12, ''),
-    (28, 'Gafas de Sol Cuadradas Espejadas Oro', 'Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.', 'Lentes de sol', 'MUJER', 249.90, 7, ''),
-    (29, 'Lentes de Descanso Filtro Azul Mujer', 'Montura cómoda y femenina con protección contra la luz azul de las pantallas.', 'Lentes de descanso', 'MUJER', 119.90, 20, ''),
-    (30, 'Lentes de Contacto de Color Miel (2 u.)', 'Lentes de contacto de uso cómodo, seleccionables según la indicación de tu especialista.', 'Lentes de contacto', 'MUJER', 89.90, 25, ''),
-    (31, 'Lentes de Contacto Diarios Confort (30 u.)', 'Lentes de contacto de uso cómodo, seleccionables según la indicación de tu especialista.', 'Lentes de contacto', 'MUJER', 119.90, 28, ''),
-    (32, 'Solución Multipropósito 360 ml', 'Solución práctica para limpiar y conservar tus lentes de forma segura.', 'Limpieza y cuidado', 'MUJER', 39.90, 35, ''),
-    (33, 'Montura Flexible Kids Azul Cielo', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 99.90, 20, ''),
-    (34, 'Montura Kids Rosada con Brillos', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 99.90, 18, ''),
-    (35, 'Montura Redonda Kids Verde Lima', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 94.90, 16, ''),
-    (36, 'Montura Rectangular Kids Rojo', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 94.90, 15, ''),
-    (37, 'Montura Kids Amarilla Sol', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 94.90, 14, ''),
-    (38, 'Montura Kids Morado Galaxia', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 104.90, 12, ''),
-    (39, 'Montura Bebé de Silicona con Banda (0-3 años)', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 119.90, 10, ''),
-    (40, 'Montura Kids Bicolor Naranja y Azul', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 99.90, 13, ''),
-    (41, 'Montura Kids Deportiva con Elástico', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 129.90, 11, ''),
-    (42, 'Montura Kids Transparente Celeste', 'Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.', 'Monturas', 'KIDS', 99.90, 15, ''),
-    (43, 'Gafas de Sol Kids Polarizadas Azul', 'Gafas infantiles con protección UV400, diseño divertido y ajuste seguro para jugar.', 'Lentes de sol', 'KIDS', 89.90, 18, ''),
-    (44, 'Gafas de Sol Kids Corazón Rosa', 'Gafas infantiles con protección UV400, diseño divertido y ajuste seguro para jugar.', 'Lentes de sol', 'KIDS', 79.90, 20, ''),
-    (45, 'Gafas de Sol Kids Deportivas Naranja', 'Gafas infantiles con protección UV400, diseño divertido y ajuste seguro para jugar.', 'Lentes de sol', 'KIDS', 99.90, 12, ''),
-    (46, 'Limpiador de Lentes Kids sin Alcohol 60 ml', 'Producto pensado para el cuidado visual infantil, fácil de usar y seguro.', 'Limpieza y cuidado', 'KIDS', 24.90, 30, ''),
-    (47, 'Estuche Infantil Rígido Verde', 'Accesorio infantil práctico para proteger los lentes y facilitar su uso diario.', 'Accesorios', 'KIDS', 34.90, 25, ''),
-    (48, 'Cordón Ajustable Kids', 'Accesorio infantil práctico para proteger los lentes y facilitar su uso diario.', 'Accesorios', 'KIDS', 19.90, 40, ''),
-    (49, 'Limpiador de Lentes en Spray 120 ml', 'Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.', 'Limpieza y cuidado', 'UNISEX', 34.90, 50, ''),
-    (50, 'Toallitas Limpiadoras Monodosis (52 u.)', 'Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.', 'Limpieza y cuidado', 'UNISEX', 29.90, 45, ''),
-    (51, 'Paño de Microfibra Premium', 'Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.', 'Limpieza y cuidado', 'UNISEX', 12.90, 80, ''),
-    (52, 'Kit de Limpieza Completo', 'Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.', 'Limpieza y cuidado', 'UNISEX', 44.90, 30, ''),
-    (53, 'Solución Salina para Lentes de Contacto 500 ml', 'Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.', 'Limpieza y cuidado', 'UNISEX', 32.90, 35, ''),
-    (54, 'Gotas Lubricantes Oculares 10 ml', 'Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.', 'Limpieza y cuidado', 'UNISEX', 27.90, 40, ''),
-    (55, 'Lentes de Contacto Diarios (30 u.)', 'Lentes de contacto de uso diario o periódico, seleccionables según tu receta.', 'Lentes de contacto', 'UNISEX', 109.90, 30, ''),
-    (56, 'Lentes de Contacto Quincenales (6 u.)', 'Lentes de contacto de uso diario o periódico, seleccionables según tu receta.', 'Lentes de contacto', 'UNISEX', 84.90, 26, ''),
-    (57, 'Lentes de Contacto de Color Gris (2 u.)', 'Lentes de contacto de uso diario o periódico, seleccionables según tu receta.', 'Lentes de contacto', 'UNISEX', 89.90, 20, ''),
-    (58, 'Estuche para Lentes de Contacto', 'Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.', 'Accesorios', 'UNISEX', 9.90, 60, ''),
-    (59, 'Montura Unisex Redonda Negra', 'Montura versátil y cómoda, con diseño actual para acompañarte en cualquier ocasión.', 'Monturas', 'UNISEX', 139.90, 16, ''),
-    (60, 'Montura Unisex Rectangular Transparente', 'Montura versátil y cómoda, con diseño actual para acompañarte en cualquier ocasión.', 'Monturas', 'UNISEX', 139.90, 14, ''),
-    (61, 'Montura Unisex Metálica Plateada', 'Montura versátil y cómoda, con diseño actual para acompañarte en cualquier ocasión.', 'Monturas', 'UNISEX', 159.90, 12, ''),
-    (62, 'Estuche Rígido Clásico', 'Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.', 'Accesorios', 'UNISEX', 29.90, 40, ''),
-    (63, 'Cordón Sujetador Metálico', 'Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.', 'Accesorios', 'UNISEX', 24.90, 30, ''),
-    (64, 'Kit de Reparación con Destornillador', 'Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.', 'Accesorios', 'UNISEX', 14.90, 50, '')
+    (1, 'Montura Metálica Rectangular Negra', 'Montura metálica delgada y ligera, de líneas rectas para el uso diario.', 'Monturas', 'HOMBRE', 149.90, 18, 'assets/img/productos/hombres/hombre3.jpg'),
+    (2, 'Montura de Titanio Rectangular Gris', 'Titanio ultraliviano e hipoalergénico con plaquetas ajustables.', 'Monturas', 'HOMBRE', 229.90, 10, 'assets/img/productos/hombres/hombre7.jpg'),
+    (3, 'Montura al Aire Rectangular sin Aro', 'Lunas sin aro con varillas negras: discreta y elegante.', 'Monturas', 'HOMBRE', 199.90, 8, 'assets/img/productos/hombres/hombre16.jpg'),
+    (4, 'Montura Semi al Aire Negra con Plateado', 'Ceja negra y aro inferior metálico plateado.', 'Monturas', 'HOMBRE', 169.90, 14, 'assets/img/productos/hombres/hombre4.jpg'),
+    (5, 'Montura Browline Negra y Plateada con Estuche', 'Estilo browline clásico; incluye estuche de regalo.', 'Monturas', 'HOMBRE', 179.90, 12, 'assets/img/productos/hombres/hombre14.jpg'),
+    (6, 'Montura Clubmaster Metálica Negra', 'Metal negro mate de estilo clubmaster, ligera y resistente.', 'Monturas', 'HOMBRE', 159.90, 15, 'assets/img/productos/hombres/hombre13.jpg'),
+    (7, 'Montura Aviador Doble Puente Negra', 'Acetato negro brillante con doble puente de estilo aviador.', 'Monturas', 'HOMBRE', 169.90, 13, 'assets/img/productos/hombres/hombre15.jpg'),
+    (8, 'Montura Hexagonal Doble Puente Negra y Dorada', 'Aro hexagonal negro con detalles dorados y doble puente.', 'Monturas', 'HOMBRE', 219.90, 9, 'assets/img/productos/hombres/hombre11.jpg'),
+    (9, 'Montura Hexagonal Doble Puente (Negro, Gris o Rosa)', 'Disponible en tres colores; indica el color al confirmar tu pedido.', 'Monturas', 'HOMBRE', 209.90, 11, 'assets/img/productos/hombres/hombre12.jpg'),
+    (10, 'Montura Metálica Geométrica Plateada', 'Aro geométrico plateado, liviano y moderno.', 'Monturas', 'HOMBRE', 159.90, 16, 'assets/img/productos/hombres/hombre8.jpg'),
+    (11, 'Lentes de Contacto Mensuales Transparentes (6 u.)', 'Lentes blandos de uso mensual con alta hidratación.', 'Lentes de contacto', 'HOMBRE', 99.90, 30, 'assets/img/productos/hombres/hombre2.jpg'),
+    (12, 'Lentes de Contacto de Color Azul (2 u.)', 'Tono azul natural, con o sin medida.', 'Lentes de contacto', 'HOMBRE', 89.90, 20, 'assets/img/productos/hombres/hombre6.jpg'),
+    (13, 'Lentes de Contacto de Color Tonos Naturales (2 u.)', 'Tonos miel, avellana y gris; elige el tuyo al confirmar.', 'Lentes de contacto', 'HOMBRE', 89.90, 20, 'assets/img/productos/hombres/hombre10.jpg'),
+    (14, 'Limpiador de Bolsillo 45 ml con Paño', 'Spray compacto para llevar y paño de microfibra.', 'Limpieza y cuidado', 'HOMBRE', 34.90, 35, 'assets/img/productos/hombres/hombre1.jpg'),
+    (15, 'Limpiador de Lentes en Spray (Pack x2)', 'Dos frascos de spray limpiador para lunas y pantallas.', 'Limpieza y cuidado', 'HOMBRE', 39.90, 30, 'assets/img/productos/hombres/hombre9.jpg'),
+    (16, 'Kit de Limpieza para Lentes 30 ml', 'Spray limpiador de 30 ml en caja de regalo.', 'Limpieza y cuidado', 'HOMBRE', 44.90, 25, 'assets/img/productos/hombres/hombre5.jpg'),
+    (17, 'Montura Cuadrada Oversize Negra', 'Acetato negro brillante en formato grande, moderno y favorecedor.', 'Monturas', 'MUJER', 159.90, 15, 'assets/img/productos/mujeres/mujer16.jpg'),
+    (18, 'Montura Metálica Geométrica Dorada y Negra', 'Aro geométrico fino en negro con varillas doradas.', 'Monturas', 'MUJER', 179.90, 12, 'assets/img/productos/mujeres/mujer15.jpg'),
+    (19, 'Montura Cat-Eye Metálica Rosa (2 tonos)', 'Silueta cat-eye en metal rosa; disponible en rosa palo y nude.', 'Monturas', 'MUJER', 189.90, 10, 'assets/img/productos/mujeres/mujer13.jpg'),
+    (20, 'Montura Metálica Oro Rosa con Varillas Crema', 'Aro oro rosa ultradelgado y varillas color crema.', 'Monturas', 'MUJER', 169.90, 14, 'assets/img/productos/mujeres/mujer12.jpg'),
+    (21, 'Montura Cat-Eye Dorada y Nude', 'Metal dorado con detalles nude y varillas suaves.', 'Monturas', 'MUJER', 179.90, 11, 'assets/img/productos/mujeres/mujer10.jpg'),
+    (22, 'Montura Cat-Eye Lila con Brillantes', 'Ceja lila con brillantes en las esquinas y aro dorado.', 'Monturas', 'MUJER', 199.90, 9, 'assets/img/productos/mujeres/mujer8.jpg'),
+    (23, 'Montura Cat-Eye Negra y Plateada', 'Cat-eye metálica negra con aro plateado, elegante y ligera.', 'Monturas', 'MUJER', 179.90, 12, 'assets/img/productos/mujeres/mujer5.jpg'),
+    (24, 'Montura Cat-Eye Negra y Dorada', 'Acetato negro con varillas doradas de estilo vintage.', 'Monturas', 'MUJER', 169.90, 13, 'assets/img/productos/mujeres/mujer4.jpg'),
+    (25, 'Lentes de Contacto Blandos Transparentes (6 u.)', 'Hidrogel suave de uso mensual, cómodos todo el día.', 'Lentes de contacto', 'MUJER', 99.90, 28, 'assets/img/productos/mujeres/mujer14.jpg'),
+    (26, 'Lentes de Contacto Mensuales Confort (6 u.)', 'Alta oxigenación para usuarias de lentes de contacto y gafas.', 'Lentes de contacto', 'MUJER', 109.90, 25, 'assets/img/productos/mujeres/mujer11.jpg'),
+    (27, 'Lentes de Contacto de Color Azul Cielo (2 u.)', 'Tono azul cielo natural, con o sin medida.', 'Lentes de contacto', 'MUJER', 89.90, 20, 'assets/img/productos/mujeres/mujer6.jpg'),
+    (28, 'Lentes de Contacto de Color Tonos Miel (2 u.)', 'Tonos miel, avellana y gris; elige el tuyo al confirmar.', 'Lentes de contacto', 'MUJER', 89.90, 20, 'assets/img/productos/mujeres/mujer2.jpg'),
+    (29, 'Spray Limpiador Antiempañante (Pack x2)', 'Limpia, evita el empañado y la estática de las lunas.', 'Limpieza y cuidado', 'MUJER', 39.90, 30, 'assets/img/productos/mujeres/mujer9.jpg'),
+    (30, 'Limpiador de Bolsillo con Paño Morado', 'Spray compacto antirreflejo con paño de microfibra.', 'Limpieza y cuidado', 'MUJER', 34.90, 35, 'assets/img/productos/mujeres/mujer7.jpg'),
+    (31, 'Solución Limpiadora Profesional (Pack x3) con Paños', 'Tres frascos de solución limpiadora y paños de microfibra de colores.', 'Limpieza y cuidado', 'MUJER', 54.90, 20, 'assets/img/productos/mujeres/mujer3.jpg'),
+    (32, 'Limpiador Spray para Lentes (Pack x2)', 'Spray limpiador transparente y azul para el cuidado diario.', 'Limpieza y cuidado', 'MUJER', 39.90, 30, 'assets/img/productos/mujeres/mujer1.jpg'),
+    (33, 'Montura Kids Escolar (Amarilla, Negra o Turquesa)', 'Montura flexible con varillas antideslizantes; indica el color al confirmar tu pedido.', 'Monturas', 'KIDS', 99.90, 18, 'assets/img/productos/ninos/nino8.jpg'),
+    (34, 'Montura Kids Flexible de Silicona (Rosa o Azul)', 'Silicona suave con plaquetas integradas, resistente a dobleces y caídas.', 'Monturas', 'KIDS', 109.90, 15, 'assets/img/productos/ninos/nino7.jpg'),
+    (35, 'Montura Kids Ovalada Azul', 'Acetato azul translúcido con varillas celestes, ligera y cómoda.', 'Monturas', 'KIDS', 99.90, 14, 'assets/img/productos/ninos/nino6.jpg'),
+    (36, 'Montura Bebé Flexible Rosa con Banda', 'Sin tornillos y con banda ajustable para los más pequeños.', 'Monturas', 'KIDS', 119.90, 10, 'assets/img/productos/ninos/nino4.jpg'),
+    (37, 'Montura Kids Cuadrada Transparente (4 colores)', 'Disponible en negro, cristal, celeste y rosa; muy liviana.', 'Monturas', 'KIDS', 94.90, 20, 'assets/img/productos/ninos/nino2.jpg'),
+    (38, 'Montura Kids Browline Translúcida (Celeste o Gris)', 'Estilo browline con aro inferior metálico y acetato translúcido.', 'Monturas', 'KIDS', 94.90, 16, 'assets/img/productos/ninos/nino9.jpg'),
+    (39, 'Montura Carey con Spray Limpiador y Paño', 'Montura de carey que incluye spray limpiador y paño de microfibra.', 'Monturas', 'KIDS', 129.90, 12, 'assets/img/productos/ninos/nino1.jpg'),
+    (40, 'Gafas de Sol Kids Redondas Rosa', 'Filtro UV400 y montura rosa mate de forma redonda.', 'Lentes de sol', 'KIDS', 79.90, 18, 'assets/img/productos/ninos/nino3.jpg'),
+    (41, 'Gafas de Sol Kids Cuadradas Negro Mate', 'Filtro UV400 con lunas oscuras y montura negra mate.', 'Lentes de sol', 'KIDS', 84.90, 18, 'assets/img/productos/ninos/nino5.jpg'),
+    (42, 'Lentes de Contacto Blandos para Adolescentes (6 u.)', 'Hidrogel suave y transparente; solo con receta del especialista.', 'Lentes de contacto', 'KIDS', 99.90, 20, 'assets/img/productos/ninos/nino10.jpg'),
+    (43, 'Limpiador de Lentes Antiempañante (Pack x2)', 'Spray para lunas de plástico y vidrio: antiempañante y antiestático.', 'Limpieza y cuidado', 'KIDS', 39.90, 30, 'assets/img/productos/ninos/nino11.jpg'),
+    (44, 'Kit Limpiador de Lentes 30 ml con Caja', 'Spray limpiador de 30 ml en caja, ideal para la mochila.', 'Limpieza y cuidado', 'KIDS', 44.90, 25, 'assets/img/productos/ninos/nino12.jpg')
 ) as v(id, nombre, descripcion, categoria, segmento, precio_soles, stock, imagen_url)
 join public.categorias c on c.nombre = v.categoria;
 
 select setval(pg_get_serial_sequence('public.productos', 'id'), (select max(id) from public.productos));
-
-
-
-
-
-
-
-

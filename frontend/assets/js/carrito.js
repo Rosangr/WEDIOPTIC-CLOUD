@@ -38,9 +38,6 @@
         if (/^https?:\/\//i.test(value)) {
             return value;
         }
-        if (/^assets\/img\/productos\//i.test(value)) {
-            return "";
-        }
         if (value.includes(":")) {
             return "";
         }
@@ -106,13 +103,9 @@
         state.items.forEach((item) => {
             const line = document.createElement("article");
             line.className = "cart-line";
-            const imageUrl = urlImagen(item.imagen_url);
-            if (imageUrl) {
-                const img = document.createElement("img");
-                img.src = imageUrl;
-                img.alt = "";
-                line.append(img);
-            }
+            const img = document.createElement("img");
+            img.src = urlImagen(item.imagen_url);
+            img.alt = "";
             const info = document.createElement("div");
             info.className = "cart-line-info";
             const name = document.createElement("strong");

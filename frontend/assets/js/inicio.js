@@ -46,7 +46,7 @@
     window.OpticaApi.getProductos()
         .then((resultado) => {
             window.OpticaProductos.pintarFuente(fuente, resultado);
-            const ids = [9, 17, 44, 55];
+            const ids = [5, 19, 33, 31];
             const destacados = ids.map((id) => resultado.items.find((p) => Number(p.id) === id)).filter(Boolean);
             if (destacados.length < 4) {
                 destacados.push(...resultado.items.filter((p) => !destacados.includes(p)).slice(0, 4 - destacados.length));

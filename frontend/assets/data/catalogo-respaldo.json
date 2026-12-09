@@ -1,642 +1,442 @@
-﻿[
-    {
-        "id":  1,
-        "nombre":  "Montura Rectangular Ejecutiva Negra",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  149.9,
-        "stock":  18,
-        "imagen_url":  ""
-    },
-    {
-        "id":  2,
-        "nombre":  "Montura Cuadrada Urban Carey",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  159.9,
-        "stock":  14,
-        "imagen_url":  ""
-    },
-    {
-        "id":  3,
-        "nombre":  "Montura Aviador Óptico Plata",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  189.9,
-        "stock":  12,
-        "imagen_url":  ""
-    },
-    {
-        "id":  4,
-        "nombre":  "Montura Browline Clásica",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  169.9,
-        "stock":  10,
-        "imagen_url":  ""
-    },
-    {
-        "id":  5,
-        "nombre":  "Montura Wayfarer Azul Noche",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  139.9,
-        "stock":  16,
-        "imagen_url":  ""
-    },
-    {
-        "id":  6,
-        "nombre":  "Montura Hexagonal Titanio",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  219.9,
-        "stock":  8,
-        "imagen_url":  ""
-    },
-    {
-        "id":  7,
-        "nombre":  "Montura Redonda Metálica Dorada",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  179.9,
-        "stock":  11,
-        "imagen_url":  ""
-    },
-    {
-        "id":  8,
-        "nombre":  "Montura Deportiva TR90 Grafito",
-        "descripcion":  "Montura clásica de líneas limpias y ajuste cómodo, pensada para el uso diario y profesional.",
-        "categoria":  "Monturas",
-        "segmento":  "HOMBRE",
-        "precio_soles":  129.9,
-        "stock":  20,
-        "imagen_url":  ""
-    },
-    {
-        "id":  9,
-        "nombre":  "Gafas de Sol Aviador Polarizado",
-        "descripcion":  "Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "HOMBRE",
-        "precio_soles":  249.9,
-        "stock":  9,
-        "imagen_url":  ""
-    },
-    {
-        "id":  10,
-        "nombre":  "Gafas de Sol Wayfarer Negro Mate",
-        "descripcion":  "Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "HOMBRE",
-        "precio_soles":  199.9,
-        "stock":  15,
-        "imagen_url":  ""
-    },
-    {
-        "id":  11,
-        "nombre":  "Gafas de Sol Deportivas Espejadas",
-        "descripcion":  "Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "HOMBRE",
-        "precio_soles":  229.9,
-        "stock":  10,
-        "imagen_url":  ""
-    },
-    {
-        "id":  12,
-        "nombre":  "Gafas de Sol Clubmaster Carey",
-        "descripcion":  "Protección solar con estilo urbano, lentes UV400 y diseño cómodo para uso exterior.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "HOMBRE",
-        "precio_soles":  219.9,
-        "stock":  7,
-        "imagen_url":  ""
-    },
-    {
-        "id":  13,
-        "nombre":  "Lentes de Descanso Filtro Azul Hombre",
-        "descripcion":  "Montura ligera para reducir la fatiga visual durante el trabajo frente a pantallas.",
-        "categoria":  "Lentes de descanso",
-        "segmento":  "HOMBRE",
-        "precio_soles":  119.9,
-        "stock":  22,
-        "imagen_url":  ""
-    },
-    {
-        "id":  14,
-        "nombre":  "Lentes de Contacto Mensuales HD (6 u.)",
-        "descripcion":  "Lentes de contacto cómodos y fáciles de adaptar a tu rutina visual.",
-        "categoria":  "Lentes de contacto",
-        "segmento":  "HOMBRE",
-        "precio_soles":  99.9,
-        "stock":  30,
-        "imagen_url":  ""
-    },
-    {
-        "id":  15,
-        "nombre":  "Lentes de Contacto Tóricos para Astigmatismo (6 u.)",
-        "descripcion":  "Lentes de contacto cómodos y fáciles de adaptar a tu rutina visual.",
-        "categoria":  "Lentes de contacto",
-        "segmento":  "HOMBRE",
-        "precio_soles":  139.9,
-        "stock":  18,
-        "imagen_url":  ""
-    },
-    {
-        "id":  16,
-        "nombre":  "Spray Limpiador Antiempañante 60 ml",
-        "descripcion":  "Producto práctico para cuidar tus lentes y mantener una visión clara todos los días.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "HOMBRE",
-        "precio_soles":  29.9,
-        "stock":  40,
-        "imagen_url":  ""
-    },
-    {
-        "id":  17,
-        "nombre":  "Montura Cat-Eye Rosa Nude",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  159.9,
-        "stock":  15,
-        "imagen_url":  ""
-    },
-    {
-        "id":  18,
-        "nombre":  "Montura Cat-Eye Carey Miel",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  169.9,
-        "stock":  12,
-        "imagen_url":  ""
-    },
-    {
-        "id":  19,
-        "nombre":  "Montura Redonda Acetato Lila",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  149.9,
-        "stock":  14,
-        "imagen_url":  ""
-    },
-    {
-        "id":  20,
-        "nombre":  "Montura Oversize Cuadrada Burdeos",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  179.9,
-        "stock":  9,
-        "imagen_url":  ""
-    },
-    {
-        "id":  21,
-        "nombre":  "Montura Metálica Ovalada Oro Rosa",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  189.9,
-        "stock":  10,
-        "imagen_url":  ""
-    },
-    {
-        "id":  22,
-        "nombre":  "Montura Mariposa Transparente",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  169.9,
-        "stock":  11,
-        "imagen_url":  ""
-    },
-    {
-        "id":  23,
-        "nombre":  "Montura Geométrica Dorada",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  199.9,
-        "stock":  8,
-        "imagen_url":  ""
-    },
-    {
-        "id":  24,
-        "nombre":  "Montura Rectangular Bicolor Negro y Fucsia",
-        "descripcion":  "Montura elegante y ligera con diseño femenino, ideal para darle personalidad a tu mirada.",
-        "categoria":  "Monturas",
-        "segmento":  "MUJER",
-        "precio_soles":  159.9,
-        "stock":  13,
-        "imagen_url":  ""
-    },
-    {
-        "id":  25,
-        "nombre":  "Gafas de Sol Cat-Eye Negro Degradado",
-        "descripcion":  "Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "MUJER",
-        "precio_soles":  229.9,
-        "stock":  10,
-        "imagen_url":  ""
-    },
-    {
-        "id":  26,
-        "nombre":  "Gafas de Sol Oversize Mariposa Marrón",
-        "descripcion":  "Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "MUJER",
-        "precio_soles":  239.9,
-        "stock":  8,
-        "imagen_url":  ""
-    },
-    {
-        "id":  27,
-        "nombre":  "Gafas de Sol Redondas Lente Rosado",
-        "descripcion":  "Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "MUJER",
-        "precio_soles":  199.9,
-        "stock":  12,
-        "imagen_url":  ""
-    },
-    {
-        "id":  28,
-        "nombre":  "Gafas de Sol Cuadradas Espejadas Oro",
-        "descripcion":  "Gafas solares con protección UV400 y un diseño moderno que combina con cada ocasión.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "MUJER",
-        "precio_soles":  249.9,
-        "stock":  7,
-        "imagen_url":  ""
-    },
-    {
-        "id":  29,
-        "nombre":  "Lentes de Descanso Filtro Azul Mujer",
-        "descripcion":  "Montura cómoda y femenina con protección contra la luz azul de las pantallas.",
-        "categoria":  "Lentes de descanso",
-        "segmento":  "MUJER",
-        "precio_soles":  119.9,
-        "stock":  20,
-        "imagen_url":  ""
-    },
-    {
-        "id":  30,
-        "nombre":  "Lentes de Contacto de Color Miel (2 u.)",
-        "descripcion":  "Lentes de contacto de uso cómodo, seleccionables según la indicación de tu especialista.",
-        "categoria":  "Lentes de contacto",
-        "segmento":  "MUJER",
-        "precio_soles":  89.9,
-        "stock":  25,
-        "imagen_url":  ""
-    },
-    {
-        "id":  31,
-        "nombre":  "Lentes de Contacto Diarios Confort (30 u.)",
-        "descripcion":  "Lentes de contacto de uso cómodo, seleccionables según la indicación de tu especialista.",
-        "categoria":  "Lentes de contacto",
-        "segmento":  "MUJER",
-        "precio_soles":  119.9,
-        "stock":  28,
-        "imagen_url":  ""
-    },
-    {
-        "id":  32,
-        "nombre":  "Solución Multipropósito 360 ml",
-        "descripcion":  "Solución práctica para limpiar y conservar tus lentes de forma segura.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "MUJER",
-        "precio_soles":  39.9,
-        "stock":  35,
-        "imagen_url":  ""
-    },
-    {
-        "id":  33,
-        "nombre":  "Montura Flexible Kids Azul Cielo",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  99.9,
-        "stock":  20,
-        "imagen_url":  ""
-    },
-    {
-        "id":  34,
-        "nombre":  "Montura Kids Rosada con Brillos",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  99.9,
-        "stock":  18,
-        "imagen_url":  ""
-    },
-    {
-        "id":  35,
-        "nombre":  "Montura Redonda Kids Verde Lima",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  94.9,
-        "stock":  16,
-        "imagen_url":  ""
-    },
-    {
-        "id":  36,
-        "nombre":  "Montura Rectangular Kids Rojo",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  94.9,
-        "stock":  15,
-        "imagen_url":  ""
-    },
-    {
-        "id":  37,
-        "nombre":  "Montura Kids Amarilla Sol",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  94.9,
-        "stock":  14,
-        "imagen_url":  ""
-    },
-    {
-        "id":  38,
-        "nombre":  "Montura Kids Morado Galaxia",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  104.9,
-        "stock":  12,
-        "imagen_url":  ""
-    },
-    {
-        "id":  39,
-        "nombre":  "Montura Bebé de Silicona con Banda (0-3 años)",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  119.9,
-        "stock":  10,
-        "imagen_url":  ""
-    },
-    {
-        "id":  40,
-        "nombre":  "Montura Kids Bicolor Naranja y Azul",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  99.9,
-        "stock":  13,
-        "imagen_url":  ""
-    },
-    {
-        "id":  41,
-        "nombre":  "Montura Kids Deportiva con Elástico",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  129.9,
-        "stock":  11,
-        "imagen_url":  ""
-    },
-    {
-        "id":  42,
-        "nombre":  "Montura Kids Transparente Celeste",
-        "descripcion":  "Montura infantil ligera y resistente, diseñada para brindar comodidad y seguridad todo el día.",
-        "categoria":  "Monturas",
-        "segmento":  "KIDS",
-        "precio_soles":  99.9,
-        "stock":  15,
-        "imagen_url":  ""
-    },
-    {
-        "id":  43,
-        "nombre":  "Gafas de Sol Kids Polarizadas Azul",
-        "descripcion":  "Gafas infantiles con protección UV400, diseño divertido y ajuste seguro para jugar.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "KIDS",
-        "precio_soles":  89.9,
-        "stock":  18,
-        "imagen_url":  ""
-    },
-    {
-        "id":  44,
-        "nombre":  "Gafas de Sol Kids Corazón Rosa",
-        "descripcion":  "Gafas infantiles con protección UV400, diseño divertido y ajuste seguro para jugar.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "KIDS",
-        "precio_soles":  79.9,
-        "stock":  20,
-        "imagen_url":  ""
-    },
-    {
-        "id":  45,
-        "nombre":  "Gafas de Sol Kids Deportivas Naranja",
-        "descripcion":  "Gafas infantiles con protección UV400, diseño divertido y ajuste seguro para jugar.",
-        "categoria":  "Lentes de sol",
-        "segmento":  "KIDS",
-        "precio_soles":  99.9,
-        "stock":  12,
-        "imagen_url":  ""
-    },
-    {
-        "id":  46,
-        "nombre":  "Limpiador de Lentes Kids sin Alcohol 60 ml",
-        "descripcion":  "Producto pensado para el cuidado visual infantil, fácil de usar y seguro.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "KIDS",
-        "precio_soles":  24.9,
-        "stock":  30,
-        "imagen_url":  ""
-    },
-    {
-        "id":  47,
-        "nombre":  "Estuche Infantil Rígido Verde",
-        "descripcion":  "Accesorio infantil práctico para proteger los lentes y facilitar su uso diario.",
-        "categoria":  "Accesorios",
-        "segmento":  "KIDS",
-        "precio_soles":  34.9,
-        "stock":  25,
-        "imagen_url":  ""
-    },
-    {
-        "id":  48,
-        "nombre":  "Cordón Ajustable Kids",
-        "descripcion":  "Accesorio infantil práctico para proteger los lentes y facilitar su uso diario.",
-        "categoria":  "Accesorios",
-        "segmento":  "KIDS",
-        "precio_soles":  19.9,
-        "stock":  40,
-        "imagen_url":  ""
-    },
-    {
-        "id":  49,
-        "nombre":  "Limpiador de Lentes en Spray 120 ml",
-        "descripcion":  "Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "UNISEX",
-        "precio_soles":  34.9,
-        "stock":  50,
-        "imagen_url":  ""
-    },
-    {
-        "id":  50,
-        "nombre":  "Toallitas Limpiadoras Monodosis (52 u.)",
-        "descripcion":  "Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "UNISEX",
-        "precio_soles":  29.9,
-        "stock":  45,
-        "imagen_url":  ""
-    },
-    {
-        "id":  51,
-        "nombre":  "Paño de Microfibra Premium",
-        "descripcion":  "Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "UNISEX",
-        "precio_soles":  12.9,
-        "stock":  80,
-        "imagen_url":  ""
-    },
-    {
-        "id":  52,
-        "nombre":  "Kit de Limpieza Completo",
-        "descripcion":  "Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "UNISEX",
-        "precio_soles":  44.9,
-        "stock":  30,
-        "imagen_url":  ""
-    },
-    {
-        "id":  53,
-        "nombre":  "Solución Salina para Lentes de Contacto 500 ml",
-        "descripcion":  "Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "UNISEX",
-        "precio_soles":  32.9,
-        "stock":  35,
-        "imagen_url":  ""
-    },
-    {
-        "id":  54,
-        "nombre":  "Gotas Lubricantes Oculares 10 ml",
-        "descripcion":  "Cuidado esencial para mantener tus lentes limpios, seguros y en buen estado.",
-        "categoria":  "Limpieza y cuidado",
-        "segmento":  "UNISEX",
-        "precio_soles":  27.9,
-        "stock":  40,
-        "imagen_url":  ""
-    },
-    {
-        "id":  55,
-        "nombre":  "Lentes de Contacto Diarios (30 u.)",
-        "descripcion":  "Lentes de contacto de uso diario o periódico, seleccionables según tu receta.",
-        "categoria":  "Lentes de contacto",
-        "segmento":  "UNISEX",
-        "precio_soles":  109.9,
-        "stock":  30,
-        "imagen_url":  ""
-    },
-    {
-        "id":  56,
-        "nombre":  "Lentes de Contacto Quincenales (6 u.)",
-        "descripcion":  "Lentes de contacto de uso diario o periódico, seleccionables según tu receta.",
-        "categoria":  "Lentes de contacto",
-        "segmento":  "UNISEX",
-        "precio_soles":  84.9,
-        "stock":  26,
-        "imagen_url":  ""
-    },
-    {
-        "id":  57,
-        "nombre":  "Lentes de Contacto de Color Gris (2 u.)",
-        "descripcion":  "Lentes de contacto de uso diario o periódico, seleccionables según tu receta.",
-        "categoria":  "Lentes de contacto",
-        "segmento":  "UNISEX",
-        "precio_soles":  89.9,
-        "stock":  20,
-        "imagen_url":  ""
-    },
-    {
-        "id":  58,
-        "nombre":  "Estuche para Lentes de Contacto",
-        "descripcion":  "Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.",
-        "categoria":  "Accesorios",
-        "segmento":  "UNISEX",
-        "precio_soles":  9.9,
-        "stock":  60,
-        "imagen_url":  ""
-    },
-    {
-        "id":  59,
-        "nombre":  "Montura Unisex Redonda Negra",
-        "descripcion":  "Montura versátil y cómoda, con diseño actual para acompañarte en cualquier ocasión.",
-        "categoria":  "Monturas",
-        "segmento":  "UNISEX",
-        "precio_soles":  139.9,
-        "stock":  16,
-        "imagen_url":  ""
-    },
-    {
-        "id":  60,
-        "nombre":  "Montura Unisex Rectangular Transparente",
-        "descripcion":  "Montura versátil y cómoda, con diseño actual para acompañarte en cualquier ocasión.",
-        "categoria":  "Monturas",
-        "segmento":  "UNISEX",
-        "precio_soles":  139.9,
-        "stock":  14,
-        "imagen_url":  ""
-    },
-    {
-        "id":  61,
-        "nombre":  "Montura Unisex Metálica Plateada",
-        "descripcion":  "Montura versátil y cómoda, con diseño actual para acompañarte en cualquier ocasión.",
-        "categoria":  "Monturas",
-        "segmento":  "UNISEX",
-        "precio_soles":  159.9,
-        "stock":  12,
-        "imagen_url":  ""
-    },
-    {
-        "id":  62,
-        "nombre":  "Estuche Rígido Clásico",
-        "descripcion":  "Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.",
-        "categoria":  "Accesorios",
-        "segmento":  "UNISEX",
-        "precio_soles":  29.9,
-        "stock":  40,
-        "imagen_url":  ""
-    },
-    {
-        "id":  63,
-        "nombre":  "Cordón Sujetador Metálico",
-        "descripcion":  "Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.",
-        "categoria":  "Accesorios",
-        "segmento":  "UNISEX",
-        "precio_soles":  24.9,
-        "stock":  30,
-        "imagen_url":  ""
-    },
-    {
-        "id":  64,
-        "nombre":  "Kit de Reparación con Destornillador",
-        "descripcion":  "Accesorio útil para proteger, limpiar o transportar tus lentes con facilidad.",
-        "categoria":  "Accesorios",
-        "segmento":  "UNISEX",
-        "precio_soles":  14.9,
-        "stock":  50,
-        "imagen_url":  ""
-    }
+[
+  {
+    "id": 1,
+    "nombre": "Montura Metálica Rectangular Negra",
+    "descripcion": "Montura metálica delgada y ligera, de líneas rectas para el uso diario.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 149.9,
+    "stock": 18,
+    "imagen_url": "assets/img/productos/hombres/hombre3.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Montura de Titanio Rectangular Gris",
+    "descripcion": "Titanio ultraliviano e hipoalergénico con plaquetas ajustables.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 229.9,
+    "stock": 10,
+    "imagen_url": "assets/img/productos/hombres/hombre7.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Montura al Aire Rectangular sin Aro",
+    "descripcion": "Lunas sin aro con varillas negras: discreta y elegante.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 199.9,
+    "stock": 8,
+    "imagen_url": "assets/img/productos/hombres/hombre16.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Montura Semi al Aire Negra con Plateado",
+    "descripcion": "Ceja negra y aro inferior metálico plateado.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 169.9,
+    "stock": 14,
+    "imagen_url": "assets/img/productos/hombres/hombre4.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Montura Browline Negra y Plateada con Estuche",
+    "descripcion": "Estilo browline clásico; incluye estuche de regalo.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 179.9,
+    "stock": 12,
+    "imagen_url": "assets/img/productos/hombres/hombre14.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Montura Clubmaster Metálica Negra",
+    "descripcion": "Metal negro mate de estilo clubmaster, ligera y resistente.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 159.9,
+    "stock": 15,
+    "imagen_url": "assets/img/productos/hombres/hombre13.jpg"
+  },
+  {
+    "id": 7,
+    "nombre": "Montura Aviador Doble Puente Negra",
+    "descripcion": "Acetato negro brillante con doble puente de estilo aviador.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 169.9,
+    "stock": 13,
+    "imagen_url": "assets/img/productos/hombres/hombre15.jpg"
+  },
+  {
+    "id": 8,
+    "nombre": "Montura Hexagonal Doble Puente Negra y Dorada",
+    "descripcion": "Aro hexagonal negro con detalles dorados y doble puente.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 219.9,
+    "stock": 9,
+    "imagen_url": "assets/img/productos/hombres/hombre11.jpg"
+  },
+  {
+    "id": 9,
+    "nombre": "Montura Hexagonal Doble Puente (Negro, Gris o Rosa)",
+    "descripcion": "Disponible en tres colores; indica el color al confirmar tu pedido.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 209.9,
+    "stock": 11,
+    "imagen_url": "assets/img/productos/hombres/hombre12.jpg"
+  },
+  {
+    "id": 10,
+    "nombre": "Montura Metálica Geométrica Plateada",
+    "descripcion": "Aro geométrico plateado, liviano y moderno.",
+    "categoria": "Monturas",
+    "segmento": "HOMBRE",
+    "precio_soles": 159.9,
+    "stock": 16,
+    "imagen_url": "assets/img/productos/hombres/hombre8.jpg"
+  },
+  {
+    "id": 11,
+    "nombre": "Lentes de Contacto Mensuales Transparentes (6 u.)",
+    "descripcion": "Lentes blandos de uso mensual con alta hidratación.",
+    "categoria": "Lentes de contacto",
+    "segmento": "HOMBRE",
+    "precio_soles": 99.9,
+    "stock": 30,
+    "imagen_url": "assets/img/productos/hombres/hombre2.jpg"
+  },
+  {
+    "id": 12,
+    "nombre": "Lentes de Contacto de Color Azul (2 u.)",
+    "descripcion": "Tono azul natural, con o sin medida.",
+    "categoria": "Lentes de contacto",
+    "segmento": "HOMBRE",
+    "precio_soles": 89.9,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/hombres/hombre6.jpg"
+  },
+  {
+    "id": 13,
+    "nombre": "Lentes de Contacto de Color Tonos Naturales (2 u.)",
+    "descripcion": "Tonos miel, avellana y gris; elige el tuyo al confirmar.",
+    "categoria": "Lentes de contacto",
+    "segmento": "HOMBRE",
+    "precio_soles": 89.9,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/hombres/hombre10.jpg"
+  },
+  {
+    "id": 14,
+    "nombre": "Limpiador de Bolsillo 45 ml con Paño",
+    "descripcion": "Spray compacto para llevar y paño de microfibra.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "HOMBRE",
+    "precio_soles": 34.9,
+    "stock": 35,
+    "imagen_url": "assets/img/productos/hombres/hombre1.jpg"
+  },
+  {
+    "id": 15,
+    "nombre": "Limpiador de Lentes en Spray (Pack x2)",
+    "descripcion": "Dos frascos de spray limpiador para lunas y pantallas.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "HOMBRE",
+    "precio_soles": 39.9,
+    "stock": 30,
+    "imagen_url": "assets/img/productos/hombres/hombre9.jpg"
+  },
+  {
+    "id": 16,
+    "nombre": "Kit de Limpieza para Lentes 30 ml",
+    "descripcion": "Spray limpiador de 30 ml en caja de regalo.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "HOMBRE",
+    "precio_soles": 44.9,
+    "stock": 25,
+    "imagen_url": "assets/img/productos/hombres/hombre5.jpg"
+  },
+  {
+    "id": 17,
+    "nombre": "Montura Cuadrada Oversize Negra",
+    "descripcion": "Acetato negro brillante en formato grande, moderno y favorecedor.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 159.9,
+    "stock": 15,
+    "imagen_url": "assets/img/productos/mujeres/mujer16.jpg"
+  },
+  {
+    "id": 18,
+    "nombre": "Montura Metálica Geométrica Dorada y Negra",
+    "descripcion": "Aro geométrico fino en negro con varillas doradas.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 179.9,
+    "stock": 12,
+    "imagen_url": "assets/img/productos/mujeres/mujer15.jpg"
+  },
+  {
+    "id": 19,
+    "nombre": "Montura Cat-Eye Metálica Rosa (2 tonos)",
+    "descripcion": "Silueta cat-eye en metal rosa; disponible en rosa palo y nude.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 189.9,
+    "stock": 10,
+    "imagen_url": "assets/img/productos/mujeres/mujer13.jpg"
+  },
+  {
+    "id": 20,
+    "nombre": "Montura Metálica Oro Rosa con Varillas Crema",
+    "descripcion": "Aro oro rosa ultradelgado y varillas color crema.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 169.9,
+    "stock": 14,
+    "imagen_url": "assets/img/productos/mujeres/mujer12.jpg"
+  },
+  {
+    "id": 21,
+    "nombre": "Montura Cat-Eye Dorada y Nude",
+    "descripcion": "Metal dorado con detalles nude y varillas suaves.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 179.9,
+    "stock": 11,
+    "imagen_url": "assets/img/productos/mujeres/mujer10.jpg"
+  },
+  {
+    "id": 22,
+    "nombre": "Montura Cat-Eye Lila con Brillantes",
+    "descripcion": "Ceja lila con brillantes en las esquinas y aro dorado.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 199.9,
+    "stock": 9,
+    "imagen_url": "assets/img/productos/mujeres/mujer8.jpg"
+  },
+  {
+    "id": 23,
+    "nombre": "Montura Cat-Eye Negra y Plateada",
+    "descripcion": "Cat-eye metálica negra con aro plateado, elegante y ligera.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 179.9,
+    "stock": 12,
+    "imagen_url": "assets/img/productos/mujeres/mujer5.jpg"
+  },
+  {
+    "id": 24,
+    "nombre": "Montura Cat-Eye Negra y Dorada",
+    "descripcion": "Acetato negro con varillas doradas de estilo vintage.",
+    "categoria": "Monturas",
+    "segmento": "MUJER",
+    "precio_soles": 169.9,
+    "stock": 13,
+    "imagen_url": "assets/img/productos/mujeres/mujer4.jpg"
+  },
+  {
+    "id": 25,
+    "nombre": "Lentes de Contacto Blandos Transparentes (6 u.)",
+    "descripcion": "Hidrogel suave de uso mensual, cómodos todo el día.",
+    "categoria": "Lentes de contacto",
+    "segmento": "MUJER",
+    "precio_soles": 99.9,
+    "stock": 28,
+    "imagen_url": "assets/img/productos/mujeres/mujer14.jpg"
+  },
+  {
+    "id": 26,
+    "nombre": "Lentes de Contacto Mensuales Confort (6 u.)",
+    "descripcion": "Alta oxigenación para usuarias de lentes de contacto y gafas.",
+    "categoria": "Lentes de contacto",
+    "segmento": "MUJER",
+    "precio_soles": 109.9,
+    "stock": 25,
+    "imagen_url": "assets/img/productos/mujeres/mujer11.jpg"
+  },
+  {
+    "id": 27,
+    "nombre": "Lentes de Contacto de Color Azul Cielo (2 u.)",
+    "descripcion": "Tono azul cielo natural, con o sin medida.",
+    "categoria": "Lentes de contacto",
+    "segmento": "MUJER",
+    "precio_soles": 89.9,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/mujeres/mujer6.jpg"
+  },
+  {
+    "id": 28,
+    "nombre": "Lentes de Contacto de Color Tonos Miel (2 u.)",
+    "descripcion": "Tonos miel, avellana y gris; elige el tuyo al confirmar.",
+    "categoria": "Lentes de contacto",
+    "segmento": "MUJER",
+    "precio_soles": 89.9,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/mujeres/mujer2.jpg"
+  },
+  {
+    "id": 29,
+    "nombre": "Spray Limpiador Antiempañante (Pack x2)",
+    "descripcion": "Limpia, evita el empañado y la estática de las lunas.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "MUJER",
+    "precio_soles": 39.9,
+    "stock": 30,
+    "imagen_url": "assets/img/productos/mujeres/mujer9.jpg"
+  },
+  {
+    "id": 30,
+    "nombre": "Limpiador de Bolsillo con Paño Morado",
+    "descripcion": "Spray compacto antirreflejo con paño de microfibra.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "MUJER",
+    "precio_soles": 34.9,
+    "stock": 35,
+    "imagen_url": "assets/img/productos/mujeres/mujer7.jpg"
+  },
+  {
+    "id": 31,
+    "nombre": "Solución Limpiadora Profesional (Pack x3) con Paños",
+    "descripcion": "Tres frascos de solución limpiadora y paños de microfibra de colores.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "MUJER",
+    "precio_soles": 54.9,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/mujeres/mujer3.jpg"
+  },
+  {
+    "id": 32,
+    "nombre": "Limpiador Spray para Lentes (Pack x2)",
+    "descripcion": "Spray limpiador transparente y azul para el cuidado diario.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "MUJER",
+    "precio_soles": 39.9,
+    "stock": 30,
+    "imagen_url": "assets/img/productos/mujeres/mujer1.jpg"
+  },
+  {
+    "id": 33,
+    "nombre": "Montura Kids Escolar (Amarilla, Negra o Turquesa)",
+    "descripcion": "Montura flexible con varillas antideslizantes; indica el color al confirmar tu pedido.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 99.9,
+    "stock": 18,
+    "imagen_url": "assets/img/productos/ninos/nino8.jpg"
+  },
+  {
+    "id": 34,
+    "nombre": "Montura Kids Flexible de Silicona (Rosa o Azul)",
+    "descripcion": "Silicona suave con plaquetas integradas, resistente a dobleces y caídas.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 109.9,
+    "stock": 15,
+    "imagen_url": "assets/img/productos/ninos/nino7.jpg"
+  },
+  {
+    "id": 35,
+    "nombre": "Montura Kids Ovalada Azul",
+    "descripcion": "Acetato azul translúcido con varillas celestes, ligera y cómoda.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 99.9,
+    "stock": 14,
+    "imagen_url": "assets/img/productos/ninos/nino6.jpg"
+  },
+  {
+    "id": 36,
+    "nombre": "Montura Bebé Flexible Rosa con Banda",
+    "descripcion": "Sin tornillos y con banda ajustable para los más pequeños.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 119.9,
+    "stock": 10,
+    "imagen_url": "assets/img/productos/ninos/nino4.jpg"
+  },
+  {
+    "id": 37,
+    "nombre": "Montura Kids Cuadrada Transparente (4 colores)",
+    "descripcion": "Disponible en negro, cristal, celeste y rosa; muy liviana.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 94.9,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/ninos/nino2.jpg"
+  },
+  {
+    "id": 38,
+    "nombre": "Montura Kids Browline Translúcida (Celeste o Gris)",
+    "descripcion": "Estilo browline con aro inferior metálico y acetato translúcido.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 94.9,
+    "stock": 16,
+    "imagen_url": "assets/img/productos/ninos/nino9.jpg"
+  },
+  {
+    "id": 39,
+    "nombre": "Montura Carey con Spray Limpiador y Paño",
+    "descripcion": "Montura de carey que incluye spray limpiador y paño de microfibra.",
+    "categoria": "Monturas",
+    "segmento": "KIDS",
+    "precio_soles": 129.9,
+    "stock": 12,
+    "imagen_url": "assets/img/productos/ninos/nino1.jpg"
+  },
+  {
+    "id": 40,
+    "nombre": "Gafas de Sol Kids Redondas Rosa",
+    "descripcion": "Filtro UV400 y montura rosa mate de forma redonda.",
+    "categoria": "Lentes de sol",
+    "segmento": "KIDS",
+    "precio_soles": 79.9,
+    "stock": 18,
+    "imagen_url": "assets/img/productos/ninos/nino3.jpg"
+  },
+  {
+    "id": 41,
+    "nombre": "Gafas de Sol Kids Cuadradas Negro Mate",
+    "descripcion": "Filtro UV400 con lunas oscuras y montura negra mate.",
+    "categoria": "Lentes de sol",
+    "segmento": "KIDS",
+    "precio_soles": 84.9,
+    "stock": 18,
+    "imagen_url": "assets/img/productos/ninos/nino5.jpg"
+  },
+  {
+    "id": 42,
+    "nombre": "Lentes de Contacto Blandos para Adolescentes (6 u.)",
+    "descripcion": "Hidrogel suave y transparente; solo con receta del especialista.",
+    "categoria": "Lentes de contacto",
+    "segmento": "KIDS",
+    "precio_soles": 99.9,
+    "stock": 20,
+    "imagen_url": "assets/img/productos/ninos/nino10.jpg"
+  },
+  {
+    "id": 43,
+    "nombre": "Limpiador de Lentes Antiempañante (Pack x2)",
+    "descripcion": "Spray para lunas de plástico y vidrio: antiempañante y antiestático.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "KIDS",
+    "precio_soles": 39.9,
+    "stock": 30,
+    "imagen_url": "assets/img/productos/ninos/nino11.jpg"
+  },
+  {
+    "id": 44,
+    "nombre": "Kit Limpiador de Lentes 30 ml con Caja",
+    "descripcion": "Spray limpiador de 30 ml en caja, ideal para la mochila.",
+    "categoria": "Limpieza y cuidado",
+    "segmento": "KIDS",
+    "precio_soles": 44.9,
+    "stock": 25,
+    "imagen_url": "assets/img/productos/ninos/nino12.jpg"
+  }
 ]

@@ -1,6 +1,6 @@
 -- Óptica Falcón — Método de pago de los pedidos
 
--- Nunca se guarda el número completo de la tarjeta ni el CVV
+-- Nunca se guarda el número completo de la tarjeta ni el CVV: solo la marca y los 4 últimos dígitos
 alter table public.pedidos
     add column if not exists metodo_pago varchar(10) not null default 'EFECTIVO'
         check (metodo_pago in ('CREDITO', 'DEBITO', 'YAPE', 'EFECTIVO')),
