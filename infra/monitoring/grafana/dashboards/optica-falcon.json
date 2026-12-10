@@ -254,7 +254,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "100 * sum(rate(optica_http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(optica_http_requests_total[5m])), 0.001)",
+          "expr": "100 * (sum(rate(optica_http_requests_total{status=~\"5..\"}[5m])) or vector(0)) / clamp_min(sum(rate(optica_http_requests_total[5m])), 0.001)",
           "instant": true
         }
       ],
@@ -466,7 +466,53 @@
             }
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "2.."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "4.."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "5.."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -574,6 +620,24 @@
           },
           "expr": "100 * sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"optica-.*\"}[1m]))",
           "legendFormat": "{{name}}"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "100 * optica_proceso_cpu_uso",
+          "legendFormat": "API {{replica}}",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "100 * rate(process_cpu_seconds_total{job=~\"prometheus|loki\"}[1m])",
+          "legendFormat": "{{job}}",
+          "refId": "C"
         }
       ],
       "fieldConfig": {
@@ -624,6 +688,24 @@
           },
           "expr": "sum by (name) (container_memory_working_set_bytes{name=~\"optica-.*\"})",
           "legendFormat": "{{name}}"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "optica_jvm_heap_bytes{tipo=\"comprometida\"}",
+          "legendFormat": "API {{replica}}",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "process_resident_memory_bytes{job=~\"prometheus|loki\"}",
+          "legendFormat": "{{job}}",
+          "refId": "C"
         }
       ],
       "fieldConfig": {
@@ -733,6 +815,15 @@
           },
           "expr": "sum by (name) (rate(container_network_receive_bytes_total{name=~\"optica-.*\"}[1m]))",
           "legendFormat": "{{name}}"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "rate(process_network_receive_bytes_total{job=~\"prometheus|loki\"}[1m])",
+          "legendFormat": "{{job}}",
+          "refId": "B"
         }
       ],
       "fieldConfig": {
@@ -790,7 +881,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "prometheus_tsdb_storage_blocks_bytes",
+          "expr": "prometheus_tsdb_head_chunks_storage_size_bytes + prometheus_tsdb_wal_storage_size_bytes + prometheus_tsdb_storage_blocks_bytes",
           "legendFormat": "TSDB Prometheus"
         }
       ],
@@ -840,7 +931,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (tipo) (increase(optica_solicitudes_registradas_total[1h]))",
+          "expr": "sum by (tipo) (increase(optica_solicitudes_registradas_total[1h])) or vector(0)",
           "legendFormat": "{{tipo}}"
         }
       ],
